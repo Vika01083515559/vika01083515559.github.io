@@ -1,17 +1,18 @@
 /* ==========================================================================
    Овечка из букле и фетра — интерактивная логика страницы мастер-класса
    Мультиязычность (RU / EN / DE / ES), калькулятор 4 размеров и сохранение прогресса
-   Версия: v1.1.5
+   Версия: v1.1.6
    ========================================================================== */
 
 (() => {
   'use strict';
 
-  const APP_VERSION = '1.1.5';
+  const APP_VERSION = '1.1.6';
   const YM_COUNTER_ID = 114926101;
   const STORAGE_KEY = 'ovechka_podushka_state_v1';
   const SUPPORTED_LANGS = ['ru', 'en', 'de', 'es'];
   const PINTEREST_PROFILE_URL = 'https://www.pinterest.com/craftynookhome/';
+  const DZEN_CHANNEL_URL = 'https://dzen.ru/id/6b1dd7db43a3a02f49623752';
 
   function buildRelHref(basePath, lang) {
     let target = basePath;
@@ -611,6 +612,11 @@
     setText('footer-tagline', t.footer.tagline);
     setText('footer-top-link', t.footer.backToTop);
 
+    const isRu = normalized === 'ru';
+    document.querySelectorAll('[data-ru-only]').forEach((el) => {
+      el.hidden = !isRu;
+    });
+
     // Динамические секции
     renderIdeasSection();
     renderStepsSection();
@@ -774,6 +780,15 @@
     if (printBtn) {
       printBtn.addEventListener('click', () => window.print());
     }
+
+    document.querySelectorAll('[data-dzen-link]').forEach((link) => {
+      link.setAttribute('href', DZEN_CHANNEL_URL);
+      link.addEventListener('click', () => {
+        if (typeof ym === 'function') {
+          ym(YM_COUNTER_ID, 'reachGoal', 'click_dzen');
+        }
+      });
+    });
 
     setText('app-version', `v${APP_VERSION}`);
   }

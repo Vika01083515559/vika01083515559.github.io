@@ -1,18 +1,20 @@
 /* ==========================================================================
    CraftyNook Home — Логика каталога, статей-советов, RU/EN и фильтров
-   Версия: v1.1.4
+   Версия: v1.1.5
    ========================================================================== */
 
 (function () {
   'use strict';
 
-  const APP_VERSION = 'v1.1.4';
+  const APP_VERSION = 'v1.1.5';
+  const YM_COUNTER_ID = 114926101;
   const STORAGE_LANG_KEY = 'craftynook_home_lang_v1';
   const SUPPORTED_LANGS = ['ru', 'en'];
 
   // Ссылка на профиль Pinterest. После смены ника достаточно заменить адрес здесь
   // (и при желании в атрибутах href в HTML-файлах для работы без JavaScript).
   const PINTEREST_PROFILE_URL = 'https://www.pinterest.com/craftynookhome/';
+  const DZEN_CHANNEL_URL = 'https://dzen.ru/id/6b1dd7db43a3a02f49623752';
 
   const I18N = {
     ru: {
@@ -223,6 +225,17 @@
     });
   }
 
+  function applyDzenLinks() {
+    document.querySelectorAll('[data-dzen-link]').forEach((link) => {
+      link.setAttribute('href', DZEN_CHANNEL_URL);
+      link.addEventListener('click', () => {
+        if (typeof ym === 'function') {
+          ym(YM_COUNTER_ID, 'reachGoal', 'click_dzen');
+        }
+      });
+    });
+  }
+
   function updateLocalizedLinks(lang) {
     document.querySelectorAll('a[data-base-href]').forEach((link) => {
       const baseHref = link.getAttribute('data-base-href');
@@ -347,6 +360,12 @@
       btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
     });
 
+    // Блок и ссылка на Дзен отображаются только при активном русском языке
+    const isRu = normalized === 'ru';
+    document.querySelectorAll('[data-ru-only]').forEach((el) => {
+      el.hidden = !isRu;
+    });
+
     // Динамическая подстановка ?lang=ru или ?lang=en ко всем ссылкам каталога и навигации
     updateLocalizedLinks(normalized);
 
@@ -356,6 +375,7 @@
 
   function init() {
     applyPinterestLinks();
+    applyDzenLinks();
 
     const versionEl = document.getElementById('app-version');
     if (versionEl) {

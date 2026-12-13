@@ -1,17 +1,18 @@
 /* ==========================================================================
    Квадратная подушка-овечка из букле и вельвета — логика страницы
    Мультиязычность (RU / EN / DE / ES), 3 размера (30/40/45 см) и аналитика
-   Версия: v1.0.3
+   Версия: v1.0.4
    ========================================================================== */
 
 (() => {
   'use strict';
 
-  const APP_VERSION = '1.0.3';
+  const APP_VERSION = '1.0.4';
   const YM_COUNTER_ID = 114926101;
   const STORAGE_KEY = 'square_sheep_pillow_state_v1';
   const SUPPORTED_LANGS = ['ru', 'en', 'de', 'es'];
   const PINTEREST_PROFILE_URL = 'https://www.pinterest.com/craftynookhome/';
+  const DZEN_CHANNEL_URL = 'https://dzen.ru/id/6b1dd7db43a3a02f49623752';
 
   function buildRelHref(basePath, lang) {
     let target = basePath;
@@ -606,6 +607,11 @@
     setText('footer-tagline', t.footer.tagline);
     setText('footer-top-link', t.footer.backToTop);
 
+    const isRu = normalized === 'ru';
+    document.querySelectorAll('[data-ru-only]').forEach((el) => {
+      el.hidden = !isRu;
+    });
+
     renderStepsSection();
     renderFaqSection();
     setActiveSize(state.size);
@@ -716,6 +722,15 @@
     if (printBtn) {
       printBtn.addEventListener('click', () => window.print());
     }
+
+    document.querySelectorAll('[data-dzen-link]').forEach((link) => {
+      link.setAttribute('href', DZEN_CHANNEL_URL);
+      link.addEventListener('click', () => {
+        if (typeof ym === 'function') {
+          ym(YM_COUNTER_ID, 'reachGoal', 'click_dzen');
+        }
+      });
+    });
 
     setText('app-version', `v${APP_VERSION}`);
   }

@@ -2,7 +2,7 @@
    CraftyNook Home — Главная страница-каталог и статьи-советы по шитью
    Дизайн-система: тёплая уютная палитра (кремовый, мягкий беж, кофейный #3B2F2F),
    крупная высококонтрастная типографика (45+ и мобильные устройства).
-   Версия: v1.1.4
+   Версия: v1.1.5
    ========================================================================== */
 
 :root {
@@ -1031,6 +1031,115 @@ button:focus-visible {
 }
 
 /* ==========================================================================
+   Блок-приглашение на канал в Дзене (RU only)
+   ========================================================================== */
+
+[hidden],
+[data-ru-only][hidden] {
+  display: none !important;
+}
+
+.dzen-cta {
+  margin-top: 38px;
+  padding: 28px 32px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, #F6EFE5 0%, #EFE4D4 100%);
+  border: 1.5px solid var(--accent-line);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.dzen-cta-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 66ch;
+}
+
+.dzen-cta-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  align-self: flex-start;
+  padding: 5px 13px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 253, 251, 0.9);
+  border: 1px solid var(--accent-line);
+  color: var(--accent-primary-hover);
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.dzen-cta-title {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(25px, 2.8vw, 31px);
+  font-weight: 700;
+  line-height: 1.18;
+  color: #3B2F2F;
+}
+
+.dzen-cta-text {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #3B2F2F;
+}
+
+.dzen-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 28px;
+  min-height: 54px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-primary);
+  color: #FFFFFF;
+  font-size: 18px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 10px 22px -12px rgba(112, 76, 43, 0.55);
+  transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.dzen-cta-btn:hover {
+  background: var(--accent-primary-hover);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+  box-shadow: 0 14px 26px -12px rgba(112, 76, 43, 0.65);
+}
+
+.footer-dzen {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  min-height: 46px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-strong);
+  color: #3B2F2F;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.footer-dzen svg {
+  color: var(--accent-primary);
+  flex-shrink: 0;
+}
+
+.footer-dzen:hover {
+  background: var(--bg-accent-soft);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary-hover);
+}
+
+/* ==========================================================================
    Адаптивность (планшеты и смартфоны, без горизонтальной прокрутки)
    ========================================================================== */
 
@@ -1154,5 +1263,30 @@ button:focus-visible {
   .footer-inner {
     flex-direction: column;
     gap: 18px;
+  }
+
+  .dzen-cta {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+    padding: 22px 18px;
+    margin-top: 28px;
+    border-radius: var(--radius-md);
+  }
+
+  .dzen-cta-title {
+    font-size: 25px;
+  }
+
+  .dzen-cta-text {
+    font-size: 17px;
+  }
+
+  .dzen-cta-btn {
+    width: 100%;
+    justify-content: center;
+    font-size: 17px;
+    white-space: normal;
+    text-align: center;
   }
 }
