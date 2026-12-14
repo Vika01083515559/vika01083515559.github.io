@@ -1,13 +1,13 @@
 /* ==========================================================================
    Овечка из фетра — символ 2027 года (CraftyNook Home)
    Переключение языков RU | EN, передача ?lang=, Дзен (RU only) и Яндекс.Метрика
-   Версия: v1.0.2
+   Версия: v1.1.0
    ========================================================================== */
 
 (function () {
   'use strict';
 
-  const APP_VERSION = 'v1.0.2';
+  const APP_VERSION = 'v1.1.0';
   const YM_COUNTER_ID = 114926101;
   const STORAGE_LANG_KEY = 'craftynook_home_lang_v1';
   const SUPPORTED_LANGS = ['ru', 'en'];
