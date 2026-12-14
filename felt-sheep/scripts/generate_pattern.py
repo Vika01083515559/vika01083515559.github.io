@@ -185,71 +185,73 @@ def build_bangs_cloud(inset_mm=0.0):
     return [((x - cx) * sx, (y - cy) * sy) for x, y in pts]
 
 
-def build_face(width_mm=44.0, height_mm=43.0, inset_mm=0.0, steps=260):
-    """
-    3. Мордочка (~44 × 43 мм) — точная форма с фото и схемы:
-    полого-скруглённый более узкий верх (~34 мм, уходит слегка под чёлочку),
-    плавно расширяющиеся бока к пухлым щёчкам в нижней половине (~44 мм)
-    и мягкий широкий подбородок внизу.
-    """
-    # При inset_mm > 0 равномерно уменьшаем ширину и высоту на 2*inset_mm
-    w = width_mm - 2.0 * inset_mm
-    h = height_mm - 2.0 * inset_mm
-    hw = w / 2.0
-    hh = h / 2.0
-
+def cubic_bezier(p0, p1, p2, p3, n=40):
+    """Возвращает точки кубической кривой Безье (без конечной точки p3)."""
     pts = []
-    for i in range(steps):
-        ang = math.pi / 2.0 + 2.0 * math.pi * (i / steps)
-        ca = math.cos(ang)
-        sa = math.sin(ang)
-        sgn_x = 1.0 if ca >= 0 else -1.0
-        sgn_y = 1.0 if sa >= 0 else -1.0
-
-        if sa >= 0:
-            # Верхняя часть: пологая дуга (squircle-верх) и сужение кверху (~0.77 от макс. ширины)
-            u = abs(sa)
-            taper = 1.0 - 0.22 * (u ** 1.15)
-            x = sgn_x * hw * taper * (abs(ca) ** 0.72)
-            y = hh * (u ** 0.76)
-        else:
-            # Нижняя часть: широкие мягкие щёчки (пик ширины при sa ≈ -0.25) и плавный округлый низ
-            u = abs(sa)
-            cheek = 1.0 + 0.03 * math.sin(u * math.pi)
-            x = sgn_x * hw * cheek * (abs(ca) ** 0.86)
-            y = sgn_y * hh * (u ** 0.90)
+    for i in range(n):
+        t = i / n
+        mt = 1.0 - t
+        x = (mt ** 3) * p0[0] + 3.0 * (mt ** 2) * t * p1[0] + 3.0 * mt * (t ** 2) * p2[0] + (t ** 3) * p3[0]
+        y = (mt ** 3) * p0[1] + 3.0 * (mt ** 2) * t * p1[1] + 3.0 * mt * (t ** 2) * p2[1] + (t ** 3) * p3[1]
         pts.append((x, y))
-    return normalize_bbox(pts, target_w=w, target_h=h)
+    return pts
 
 
-def build_ear(length_mm=23.5, width_mm=14.2, inset_mm=0.0, steps=160):
+def build_face(width_mm=45.0, height_mm=44.0, inset_mm=0.0):
     """
-    4. Ушко (~23.5 × 14.2 мм) — точная мягкая форма с фото и схемы:
-    прямой срез основания слева (x = -L/2), плавные слегка сходящиеся стороны
-    и ШИРОКИЙ МЯГКИЙ ПОЛУКРУГЛЫЙ КОНЧИК справа (без острого угла!).
+    3. Мордочка (45.0 × 44.0 мм) — точный силуэт с фото и схемы (кубические кривые Безье):
+    полого-плоский верх под чёлочку, мягкие скруглённые верхние уголки («плечики»),
+    плавно расширяющиеся книзу бока и широкие пухлые щёчки с округлым подбородком.
+    """
+    hw = (width_mm - 2.0 * inset_mm) / 2.0
+    hh = (height_mm - 2.0 * inset_mm) / 2.0
+
+    # Правая половина по часовой стрелке от верхнего центра (0, hh) к нижнему (0, -hh)
+    p0 = (0.0, hh)
+    p1 = (0.46 * hw, hh)
+    p2 = (0.72 * hw, 0.96 * hh)
+    p3 = (0.79 * hw, 0.72 * hh)
+
+    p4 = (0.89 * hw, 0.42 * hh)
+    p5 = (1.00 * hw, 0.06 * hh)
+    p6 = (1.00 * hw, -0.22 * hh)
+
+    p7 = (1.00 * hw, -0.66 * hh)
+    p8 = (0.58 * hw, -hh)
+    p9 = (0.0, -hh)
+
+    right = (
+        cubic_bezier(p0, p1, p2, p3, 36)
+        + cubic_bezier(p3, p4, p5, p6, 36)
+        + cubic_bezier(p6, p7, p8, p9, 44)
+        + [p9]
+    )
+    left = [(-x, y) for (x, y) in reversed(right[1:-1])]
+    return right + left
+
+
+def build_ear(length_mm=23.5, width_mm=13.4, inset_mm=0.0, steps=160):
+    """
+    4. Ушко (23.5 × 13.4 мм) — точная мягкая форма с фото и схемы:
+    прямой срез основания слева (x = -L/2), плавно сужающиеся стороны
+    и мягкий полукруглый (не острый) кончик справа.
     """
     L = length_mm - 2.0 * inset_mm
     W = width_mm - 2.0 * inset_mm
     half_l = L / 2.0
-    # Высота у основания чуть больше (~W/2), на полукруглом кончике радиус r_tip ≈ 0.43 * W
-    r_base = W * 0.50
-    r_tip = W * 0.43
-    x_tip_center = half_l - r_tip  # центр полуокружности кончика
+    r_base = W * 0.49
+    r_tip = W * 0.36
+    x_tip_center = half_l - r_tip
 
-    # Точка сопряжения верхней касательной к окружности кончика
     pts = []
-    # Прямое основание слева со слегка скруглёнными уголками (радиус 1.5 мм)
     pts.append((-half_l, -r_base * 0.96))
-    # Нижняя сторона плавно переходит в полуокружность кончика
     n_side = 28
     for i in range(1, n_side + 1):
         t = i / n_side
         x = -half_l + (x_tip_center - (-half_l)) * t
-        # Лёгкая приятная выпуклость к середине ушка
-        y = -(r_base * (1.0 - t) + r_tip * t + 0.65 * math.sin(t * math.pi))
+        y = -(r_base * (1.0 - t) + r_tip * t + 0.55 * math.sin(t * math.pi))
         pts.append((x, y))
 
-    # Полуокружность мягкого тупого кончика (от -pi/2 до +pi/2)
     n_tip = 64
     for i in range(1, n_tip):
         ang = -math.pi / 2.0 + math.pi * (i / n_tip)
@@ -257,11 +259,10 @@ def build_ear(length_mm=23.5, width_mm=14.2, inset_mm=0.0, steps=160):
         y = r_tip * math.sin(ang)
         pts.append((x, y))
 
-    # Верхняя сторона обратно к основанию
     for i in range(n_side, -1, -1):
         t = i / n_side
         x = -half_l + (x_tip_center - (-half_l)) * t
-        y = (r_base * (1.0 - t) + r_tip * t + 0.65 * math.sin(t * math.pi))
+        y = (r_base * (1.0 - t) + r_tip * t + 0.55 * math.sin(t * math.pi))
         pts.append((x, y))
 
     return normalize_bbox(pts, target_w=L, target_h=W)
@@ -388,7 +389,7 @@ def draw_header_and_footer(c):
     c.drawRightString(
         200 * mm,
         9.5 * mm,
-        "Только для личного творчества / For personal use only  •  v1.0.1"
+        "Только для личного творчества / For personal use only  •  v1.0.2"
     )
     c.restoreState()
 
@@ -453,7 +454,7 @@ def draw_assembly_mini_guide(c, cx_mm, cy_mm, scale=0.38):
     c.setLineWidth(1.2)
     c.roundRect((cx_mm - 2.0) * mm, (oy + 16.2) * mm, 4.0 * mm, 9.0 * mm, 1.8 * mm, stroke=1, fill=0)
 
-    # Ножки (точно под 2 нижними фестонами туловища: x = ±13.5 мм в 1:1, y = -50.5 мм в 1:1)
+    # Ножки (точно под 2 нижними фестонами туловища)
     leg_pts = [(x * scale, y * scale) for x, y in build_leg()]
     c.setFillColor(COL_CARAMEL_FILL)
     c.setStrokeColor(COL_INK)
@@ -468,58 +469,58 @@ def draw_assembly_mini_guide(c, cx_mm, cy_mm, scale=0.38):
     c.setLineWidth(0.85)
     draw_closed_polygon(c, body_pts, cx_mm, oy, fill=1, stroke=1)
 
-    # Ушки — мягкие округлые, лежат ВНУТРИ облачка по бокам верхней части мордочки (как на фото!)
-    ear_r_raw = rotate_pts(build_ear(), -28.0)
+    # Ушки — мягкие округлые, выходят из-под верхних боков мордочки (как на фото!)
+    ear_r_raw = rotate_pts(build_ear(), -22.0)
     ear_r = [(x * scale, y * scale) for x, y in ear_r_raw]
     ear_l = [(-x, y) for x, y in ear_r]
     c.setFillColor(COL_CARAMEL_FILL)
     c.setStrokeColor(COL_INK)
     c.setLineWidth(0.7)
-    draw_closed_polygon(c, ear_l, cx_mm - 25.0 * scale, oy + 12.0 * scale, fill=1, stroke=1)
-    draw_closed_polygon(c, ear_r, cx_mm + 25.0 * scale, oy + 12.0 * scale, fill=1, stroke=1)
+    draw_closed_polygon(c, ear_l, cx_mm - 27.5 * scale, oy + 7.5 * scale, fill=1, stroke=1)
+    draw_closed_polygon(c, ear_r, cx_mm + 27.5 * scale, oy + 7.5 * scale, fill=1, stroke=1)
 
-    # Мордочка (грушевидно-округлая, чуть выше центра облачка, как на фото)
+    # Мордочка (пологий верх + широкие щёчки, точно по фото)
     face_pts = [(x * scale, y * scale) for x, y in build_face()]
     c.setFillColor(COL_CARAMEL_FILL)
     c.setStrokeColor(COL_INK)
     c.setLineWidth(0.75)
-    draw_closed_polygon(c, face_pts, cx_mm, oy + 1.5 * scale, fill=1, stroke=1)
+    draw_closed_polygon(c, face_pts, cx_mm, oy - 2.5 * scale, fill=1, stroke=1)
 
     # Чёлочка (8 кудряшек, перекрывает верх мордочки, как на фото)
     bangs_pts = [(x * scale, y * scale) for x, y in build_bangs_cloud()]
     c.setFillColor(COL_CREAM_FILL)
     c.setStrokeColor(COL_INK)
     c.setLineWidth(0.75)
-    draw_closed_polygon(c, bangs_pts, cx_mm, oy + 22.2 * scale, fill=1, stroke=1)
+    draw_closed_polygon(c, bangs_pts, cx_mm, oy + 21.0 * scale, fill=1, stroke=1)
 
-    # Глаза и зрачки (близко друг к другу, точный масштаб 12.6×15.8 мм и 7.8×8.8 мм)
-    eye_pts = [(x * scale, y * scale) for x, y in build_ellipse(6.3, 7.9)]
-    pupil_pts = [(x * scale, y * scale) for x, y in build_ellipse(3.9, 4.4)]
-    for dx_1to1, p_shift in ((-7.4, 0.8), (7.4, -0.8)):
+    # Глаза и зрачки (13.4×16.6 мм и 8.2×9.2 мм, точно по фото)
+    eye_pts = [(x * scale, y * scale) for x, y in build_ellipse(6.7, 8.3)]
+    pupil_pts = [(x * scale, y * scale) for x, y in build_ellipse(4.1, 4.6)]
+    for dx_1to1, p_shift in ((-7.7, 0.9), (7.7, -0.9)):
         ex = cx_mm + dx_1to1 * scale
-        ey = oy + 5.2 * scale
+        ey = oy + 0.5 * scale
         c.setFillColor(COL_WHITE)
         c.setStrokeColor(COL_INK)
         c.setLineWidth(0.55)
         draw_closed_polygon(c, eye_pts, ex, ey, fill=1, stroke=1)
         c.setFillColor(COL_PUPIL)
-        draw_closed_polygon(c, pupil_pts, ex + p_shift * scale, ey - 0.8 * scale, fill=1, stroke=0)
+        draw_closed_polygon(c, pupil_pts, ex + p_shift * scale, ey - 1.0 * scale, fill=1, stroke=0)
         c.setFillColor(COL_WHITE)
-        c.circle((ex + (p_shift - 1.2) * scale) * mm, (ey + 0.8 * scale) * mm, 0.45 * mm, stroke=0, fill=1)
+        c.circle((ex + (p_shift - 1.3) * scale) * mm, (ey + 0.8 * scale) * mm, 0.45 * mm, stroke=0, fill=1)
 
     # Y-ротик
     c.setStrokeColor(COL_INK)
     c.setLineWidth(0.65)
-    my = oy - 9.2 * scale
-    c.line(cx_mm * mm, (my + 2.0 * scale) * mm, cx_mm * mm, (my - 3.2 * scale) * mm)
-    c.line(cx_mm * mm, (my + 2.0 * scale) * mm, (cx_mm - 3.2 * scale) * mm, (my + 4.4 * scale) * mm)
-    c.line(cx_mm * mm, (my + 2.0 * scale) * mm, (cx_mm + 3.2 * scale) * mm, (my + 4.4 * scale) * mm)
+    my = oy - 13.5 * scale
+    c.line(cx_mm * mm, (my + 2.0 * scale) * mm, cx_mm * mm, (my - 3.4 * scale) * mm)
+    c.line(cx_mm * mm, (my + 2.0 * scale) * mm, (cx_mm - 3.3 * scale) * mm, (my + 4.4 * scale) * mm)
+    c.line(cx_mm * mm, (my + 2.0 * scale) * mm, (cx_mm + 3.3 * scale) * mm, (my + 4.4 * scale) * mm)
     p_smile = c.beginPath()
-    p_smile.moveTo((cx_mm - 4.6 * scale) * mm, (my - 2.0 * scale) * mm)
+    p_smile.moveTo((cx_mm - 4.8 * scale) * mm, (my - 2.0 * scale) * mm)
     p_smile.curveTo(
         (cx_mm - 1.8 * scale) * mm, (my - 4.8 * scale) * mm,
         (cx_mm + 1.8 * scale) * mm, (my - 4.8 * scale) * mm,
-        (cx_mm + 4.6 * scale) * mm, (my - 2.0 * scale) * mm
+        (cx_mm + 4.8 * scale) * mm, (my - 2.0 * scale) * mm
     )
     c.drawPath(p_smile, stroke=1, fill=0)
 
@@ -527,7 +528,7 @@ def draw_assembly_mini_guide(c, cx_mm, cy_mm, scale=0.38):
     c.setFillColor(COL_PINK)
     c.setStrokeColor(COL_ACCENT)
     c.setLineWidth(0.55)
-    bx, by = cx_mm - 16.5 * scale, oy + 21.0 * scale
+    bx, by = cx_mm - 16.5 * scale, oy + 19.5 * scale
     bow_l = rotate_pts([(0, 0), (-11.0 * scale, 5.2 * scale), (-11.0 * scale, -5.2 * scale)], 22)
     bow_r = rotate_pts([(0, 0), (11.0 * scale, 5.2 * scale), (11.0 * scale, -5.2 * scale)], 22)
     draw_closed_polygon(c, bow_l, bx, by, fill=1, stroke=1)
@@ -623,7 +624,7 @@ def generate_pdf():
     c.restoreState()
 
     # ------------------------------------------------------------------------
-    # ДЕТАЛЬ 3: МОРДОЧКА (44 × 43 мм, узкий пологий верх + пухлые щёчки)
+    # ДЕТАЛЬ 3: МОРДОЧКА (45.0 × 44.0 мм, пологий верх + широкие щёчки)
     # ------------------------------------------------------------------------
     face_cx, face_cy = 158.0, 185.0
     face_pts = build_face(inset_mm=0.0)
@@ -643,7 +644,7 @@ def generate_pdf():
     c.setDash()
     c.setStrokeColor(COL_INK)
     c.setLineWidth(1.0)
-    my = face_cy - 10.5
+    my = face_cy - 11.2
     c.line(face_cx * mm, (my + 2.0) * mm, face_cx * mm, (my - 3.4) * mm)
     c.line(face_cx * mm, (my + 2.0) * mm, (face_cx - 3.5) * mm, (my + 4.5) * mm)
     c.line(face_cx * mm, (my + 2.0) * mm, (face_cx + 3.5) * mm, (my + 4.5) * mm)
@@ -652,21 +653,21 @@ def generate_pdf():
     p_m.curveTo((face_cx - 1.8) * mm, (my - 4.8) * mm, (face_cx + 1.8) * mm, (my - 4.8) * mm, (face_cx + 4.8) * mm, (my - 2.1) * mm)
     c.drawPath(p_m, stroke=1, fill=0)
 
-    # Пунктирные метки позиции глаз (точно 12.6 × 15.8 мм, близко друг к другу)
+    # Пунктирные метки позиции глаз (точно 13.4 × 16.6 мм, близко друг к другу, y_center = +3.0 мм)
     c.setStrokeColor(COL_STITCH_GUIDE)
     c.setLineWidth(0.45)
     c.setDash(1.5, 1.5)
-    c.ellipse((face_cx - 13.7) * mm, (face_cy - 3.6) * mm, (face_cx - 1.1) * mm, (face_cy + 12.2) * mm, stroke=1, fill=0)
-    c.ellipse((face_cx + 1.1) * mm, (face_cy - 3.6) * mm, (face_cx + 13.7) * mm, (face_cy + 12.2) * mm, stroke=1, fill=0)
+    c.ellipse((face_cx - 14.4) * mm, (face_cy - 5.3) * mm, (face_cx - 1.0) * mm, (face_cy + 11.3) * mm, stroke=1, fill=0)
+    c.ellipse((face_cx + 1.0) * mm, (face_cy - 5.3) * mm, (face_cx + 14.4) * mm, (face_cy + 11.3) * mm, stroke=1, fill=0)
     c.setDash()
 
     c.setFillColor(COL_INK)
     c.setFont("DejaVuBold", 8.2)
-    c.drawCentredString(face_cx * mm, (face_cy - 27.0) * mm, "3. МОРДОЧКА / FACE")
+    c.drawCentredString(face_cx * mm, (face_cy - 27.5) * mm, "3. МОРДОЧКА / FACE")
     c.setFont("DejaVu", 7.0)
-    c.drawCentredString(face_cx * mm, (face_cy - 31.3) * mm, "1 дет. (бежево-карамельный)")
+    c.drawCentredString(face_cx * mm, (face_cy - 31.8) * mm, "1 дет. (бежево-карамельный)")
     c.setFillColor(COL_MUTED)
-    c.drawCentredString(face_cx * mm, (face_cy - 35.3) * mm, "Cut 1 (caramel-beige felt)")
+    c.drawCentredString(face_cx * mm, (face_cy - 35.8) * mm, "Cut 1 (caramel-beige felt)")
     c.restoreState()
 
     # ------------------------------------------------------------------------
@@ -732,27 +733,27 @@ def generate_pdf():
     c.drawCentredString(leg_cx * mm, (row_y - 20.3) * mm, "Cut 4 in pairs (caramel-beige)")
     c.restoreState()
 
-    # --- 6. ГЛАЗА (2 белых овала 12.6×15.8 мм + 2 чёрных зрачка 7.8×8.8 мм) ---
+    # --- 6. ГЛАЗА (2 белых овала 13.4×16.6 мм + 2 чёрных зрачка 8.2×9.2 мм) ---
     eye_cx = 162.0
-    white_eye_pts = build_ellipse(rx_mm=6.3, ry_mm=7.9)
-    pupil_pts = build_ellipse(rx_mm=3.9, ry_mm=4.4)
+    white_eye_pts = build_ellipse(rx_mm=6.7, ry_mm=8.3)
+    pupil_pts = build_ellipse(rx_mm=4.1, ry_mm=4.6)
 
     c.saveState()
     c.setFillColor(COL_WHITE)
     c.setStrokeColor(COL_INK)
     c.setLineWidth(1.2)
-    draw_closed_polygon(c, white_eye_pts, eye_cx - 13.5, row_y + 3.5, fill=1, stroke=1)
+    draw_closed_polygon(c, white_eye_pts, eye_cx - 13.8, row_y + 3.5, fill=1, stroke=1)
     draw_closed_polygon(c, white_eye_pts, eye_cx + 2.0, row_y + 3.5, fill=1, stroke=1)
 
     c.setFillColor(COL_PUPIL)
     c.setStrokeColor(COL_INK)
     c.setLineWidth(0.9)
-    draw_closed_polygon(c, pupil_pts, eye_cx + 17.0, row_y + 8.5, fill=1, stroke=1)
-    draw_closed_polygon(c, pupil_pts, eye_cx + 17.0, row_y - 2.0, fill=1, stroke=1)
+    draw_closed_polygon(c, pupil_pts, eye_cx + 17.5, row_y + 8.5, fill=1, stroke=1)
+    draw_closed_polygon(c, pupil_pts, eye_cx + 17.5, row_y - 2.0, fill=1, stroke=1)
     c.setStrokeColor(COL_WHITE)
     c.setLineWidth(1.0)
     for py in (row_y + 9.8, row_y - 0.7):
-        c.line((eye_cx + 15.5) * mm, py * mm, (eye_cx + 16.5) * mm, (py + 1.2) * mm)
+        c.line((eye_cx + 16.0) * mm, py * mm, (eye_cx + 17.0) * mm, (py + 1.2) * mm)
 
     c.setFillColor(COL_INK)
     c.setFont("DejaVuBold", 8.2)
