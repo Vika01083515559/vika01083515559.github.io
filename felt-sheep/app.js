@@ -1,13 +1,13 @@
 /* ==========================================================================
    Овечка из фетра — символ 2027 года (CraftyNook Home)
    Переключение языков RU | EN, передача ?lang=, Дзен (RU only) и Яндекс.Метрика
-   Версия: v1.1.0
+   Версия: v1.1.1
    ========================================================================== */
 
 (function () {
   'use strict';
 
-  const APP_VERSION = 'v1.1.0';
+  const APP_VERSION = 'v1.1.1';
   const YM_COUNTER_ID = 114926101;
   const STORAGE_LANG_KEY = 'craftynook_home_lang_v1';
   const SUPPORTED_LANGS = ['ru', 'en'];
@@ -109,7 +109,7 @@
       pdfPill2: 'Масштаб 1:1',
       pdfPill3: 'Без припусков',
       pdfPill4: 'Высота ~10–11 см',
-      downloadBtn: '↓ Скачать выкройку PDF (A4, 1 лист)',
+      downloadBtn: 'Выкройка обновляется — скоро вернётся',
       printHelpLead: 'Нужна подсказка по настройкам принтера?',
       printHelpLink: 'Шпаргалка по печати PDF A4 →',
 
@@ -283,7 +283,7 @@
       pdfPill2: 'True 1:1 Scale',
       pdfPill3: 'No Seam Allowance',
       pdfPill4: 'Finished ~10–11 cm',
-      downloadBtn: '↓ Download Free PDF Pattern (A4, 1 Sheet)',
+      downloadBtn: 'Pattern is being updated — back soon',
       printHelpLead: 'Need help with home printer settings?',
       printHelpLink: 'A4 PDF Printing Cheat Sheet →',
 
@@ -496,6 +496,9 @@
     const downloadBtn = document.getElementById('download-pdf-btn');
     if (downloadBtn) {
       downloadBtn.addEventListener('click', () => {
+        if (downloadBtn.disabled || downloadBtn.getAttribute('aria-disabled') === 'true') {
+          return;
+        }
         if (typeof ym === 'function') {
           ym(YM_COUNTER_ID, 'reachGoal', 'download_pdf', {
             pattern: 'felt-sheep',

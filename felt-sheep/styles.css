@@ -1,7 +1,7 @@
 /* ==========================================================================
    Овечка из фетра — символ 2027 года (PDF A4, 1:1)
    Единый тёплый стиль CraftyNook Home (крупный шрифт 17–18 px под мобильные)
-   Версия: v1.0.0
+   Версия: v1.1.1
    ========================================================================== */
 
 :root {
@@ -276,6 +276,27 @@ a:hover {
   padding: 16px 32px;
   min-height: 58px;
   font-size: 18.5px;
+}
+
+.btn:disabled,
+.btn.is-disabled,
+.btn[aria-disabled="true"] {
+  background: #c9baa9;
+  color: #5c4d48;
+  border-color: rgba(92, 77, 72, 0.22);
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+  opacity: 0.92;
+}
+
+.btn:disabled:hover,
+.btn.is-disabled:hover,
+.btn[aria-disabled="true"]:hover {
+  background: #c9baa9;
+  color: #5c4d48;
+  box-shadow: none;
+  transform: none;
 }
 
 /* ==========================================================================
