@@ -2,7 +2,7 @@
    CraftyNook Home — Главная страница-каталог и статьи-советы по шитью
    Дизайн-система: тёплая уютная палитра (кремовый, мягкий беж, кофейный #3B2F2F),
    крупная высококонтрастная типографика (45+ и мобильные устройства).
-   Версия: v1.1.5
+   Версия: v1.1.6
    ========================================================================== */
 
 :root {
@@ -466,8 +466,8 @@ button:focus-visible {
 
 .catalog-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
 }
 
 .tips-grid {
@@ -1154,6 +1154,7 @@ button:focus-visible {
     aspect-ratio: 16 / 9;
   }
 
+  .catalog-grid,
   .tips-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
