@@ -1,0 +1,1585 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CraftyNook Pattern Studio — Редактор выкроек из фетра A4 (1:1)</title>
+  <style>
+    :root {
+      --bg: #F6EFE5;
+      --panel: #FFFFFF;
+      --panel-soft: #FAF6F0;
+      --ink: #3B2F2F;
+      --muted: #6E5D53;
+      --accent: #8B623B;
+      --accent-hover: #734E2C;
+      --border: #E2D6C8;
+      --danger: #C0392B;
+      --danger-soft: #FDEDEC;
+      --ok: #2E7D32;
+      --ok-soft: #EAF6EC;
+      --warn: #B7791F;
+      --warn-soft: #FEF7E6;
+      --radius: 10px;
+      --font: "Segoe UI", "DejaVu Sans", system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--bg);
+      font-size: 14px;
+    }
+
+    .app {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .version-badge {
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-group {
+      display: inline-flex;
+      background: var(--panel-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--ink);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { background: var(--panel-soft); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-danger {
+      color: var(--danger);
+      border-color: #E8B6B0;
+      background: #FFF9F8;
+    }
+    .btn-danger:hover { background: var(--danger-soft); }
+    .btn-sm { padding: 4px 8px; font-size: 12px; }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 375px 1fr;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .sidebar {
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--panel-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+    }
+    .card h2 {
+      margin: 0 0 8px 0;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--accent);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin-bottom: 8px;
+    }
+    .field:last-child { margin-bottom: 0; }
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .field input[type="text"],
+    .field input[type="number"],
+    .field select {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .row2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .row3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+    }
+
+    .checkline {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      margin: 6px 0;
+    }
+    .checkline input { width: 16px; height: 16px; accent-color: var(--accent); }
+
+    .parts-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 230px;
+      overflow-y: auto;
+    }
+    .part-item {
+      display: grid;
+      grid-template-columns: 38px 1fr auto;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .part-item.selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(139, 98, 59, 0.2);
+      background: #FFFDF9;
+    }
+    .part-item.has-error {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+    .part-thumb {
+      width: 36px;
+      height: 36px;
+      background: var(--panel-soft);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .part-meta {
+      min-width: 0;
+    }
+    .part-title {
+      font-weight: 700;
+      font-size: 13px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .part-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 4px 0 8px 0;
+      align-items: center;
+    }
+    .swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      cursor: pointer;
+    }
+    .swatch.active { border-color: var(--ink); transform: scale(1.1); }
+
+    .stage-wrap {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow: hidden;
+      background: #ECE4D9;
+    }
+
+    .status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 14px;
+      background: var(--panel-soft);
+      border-bottom: 1px solid var(--border);
+      font-size: 12.5px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 12px;
+    }
+    .pill-ok { background: var(--ok-soft); color: var(--ok); }
+    .pill-warn { background: var(--warn-soft); color: var(--warn); }
+    .pill-err { background: var(--danger-soft); color: var(--danger); }
+
+    .canvases {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      padding: 14px;
+      overflow: auto;
+      align-items: start;
+      justify-items: center;
+    }
+    .canvases.split {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .canvas-pane {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .canvas-pane.hidden { display: none; }
+    .pane-head {
+      width: 100%;
+      max-width: 640px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .svg-board {
+      width: 100%;
+      max-width: 640px;
+      background: #fff;
+      border-radius: 6px;
+      box-shadow: 0 8px 24px rgba(59, 47, 47, 0.14);
+      user-select: none;
+      touch-action: none;
+      display: block;
+    }
+    .canvases.split .svg-board { max-width: 560px; }
+
+    .draggable-part { cursor: grab; }
+    .draggable-part:active { cursor: grabbing; }
+
+    .handle-scale, .handle-rotate {
+      cursor: pointer;
+    }
+    .handle-scale { cursor: nwse-resize; }
+    .handle-rotate { cursor: grab; }
+
+    .issues-box {
+      padding: 6px 14px;
+      background: var(--danger-soft);
+      border-bottom: 1px solid #F2C9C4;
+      color: var(--danger);
+      font-size: 12px;
+      display: none;
+    }
+    .issues-box.show { display: block; }
+
+    .export-banner {
+      padding: 8px 14px;
+      background: var(--ok-soft);
+      border-bottom: 1px solid #BFE3C4;
+      color: var(--ok);
+      font-size: 12.5px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .export-banner.show { display: flex; }
+
+    .muted-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    @media (max-width: 1020px) {
+      .workspace { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+      .sidebar { max-height: 44vh; border-right: 0; border-bottom: 1px solid var(--border); }
+      .canvases.split { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <h1>CraftyNook Pattern Studio</h1>
+        <span class="version-badge" id="studio-version">v1.0.0</span>
+        <span class="muted-hint">Цифровой редактор выкроек из фетра A4 (1:1)</span>
+      </div>
+
+      <div class="top-actions">
+        <div class="tab-group" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="assembly">1. Сборка игрушки</button>
+          <button type="button" class="tab-btn" data-tab="sheet">2. Лист A4 (1:1)</button>
+          <button type="button" class="tab-btn" data-tab="split">Оба окна рядом</button>
+        </div>
+        <button type="button" class="btn" id="btn-auto-layout" title="Автоматически разложить детали внутри поля A4">Авто-раскладка A4</button>
+        <button type="button" class="btn btn-primary" id="btn-export-pdf">Сохранить PDF A4 (1:1)</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar">
+        <!-- 1. Загрузка и авто-трассировка -->
+        <section class="card">
+          <h2>1. Ч/Б чертёж → SVG</h2>
+          <div class="field">
+            <label for="file-blueprint">Картинка-чертеж (.png / .jpg / .webp)</label>
+            <input type="file" id="file-blueprint" accept="image/png,image/jpeg,image/webp" />
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="inp-main-width">Ширина главной детали (мм)</label>
+              <input type="number" id="inp-main-width" min="15" max="185" step="1" value="100" />
+            </div>
+            <div class="field">
+              <label for="inp-smoothness">Сглаживание (<span id="lbl-smooth">1.0</span>)</label>
+              <input type="range" id="inp-smoothness" min="0.5" max="2.2" step="0.1" value="1.0" />
+            </div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:4px;">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-trace">Авто-трассировать в SVG</button>
+            <label class="btn btn-sm" for="file-svg" style="cursor:pointer;">+ Добавить SVG</label>
+            <input type="file" id="file-svg" accept=".svg,image/svg+xml" style="display:none;" />
+            <a id="link-trace-preview" href="/workspace/trace_preview.png" target="_blank" class="btn btn-sm" style="display:none; text-decoration:none;">Превью трассировки</a>
+          </div>
+        </section>
+
+        <!-- 2. Параметры выкройки и путь сохранения -->
+        <section class="card">
+          <h2>2. Шапка листа и вывод PDF</h2>
+          <div class="field">
+            <label for="inp-title-ru">Название (RU)</label>
+            <input type="text" id="inp-title-ru" />
+          </div>
+          <div class="field">
+            <label for="inp-title-en">Название (EN)</label>
+            <input type="text" id="inp-title-en" />
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="inp-out-dir">Папка сохранения</label>
+              <input type="text" id="inp-out-dir" placeholder="felt-sheep/patterns" />
+            </div>
+            <div class="field">
+              <label for="inp-pdf-name">Имя файла PDF</label>
+              <input type="text" id="inp-pdf-name" placeholder="felt-pattern-a4.pdf" />
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="inp-pat-ver">Версия выкройки</label>
+              <input type="text" id="inp-pat-ver" placeholder="v1.0.0" />
+            </div>
+            <div class="field">
+              <label for="inp-load-path">Открыть project.json</label>
+              <div style="display:flex; gap:4px;">
+                <input type="text" id="inp-load-path" placeholder="work/project.json" />
+                <button type="button" class="btn btn-sm" id="btn-load-project">Ок</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Список деталей -->
+        <section class="card">
+          <h2>3. Детали выкройки (<span id="parts-count">0</span>)</h2>
+          <div class="parts-list" id="parts-list"></div>
+          <p class="muted-hint" style="margin:6px 0 0 0;">
+            Кликните деталь в списке или прямо на холсте, чтобы подвинуть, повернуть или изменить масштаб.
+          </p>
+        </section>
+
+        <!-- 4. Редактор выбранной детали -->
+        <section class="card" id="part-editor" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <h2 style="margin:0;">Деталь №<span id="ed-num">1</span></h2>
+            <div style="display:flex; gap:4px;">
+              <button type="button" class="btn btn-sm" id="btn-flip-x" title="Отзеркалить деталь по горизонтали">Отзеркалить</button>
+              <button type="button" class="btn btn-sm" id="btn-dup-part" title="Создать копию детали">Копия</button>
+              <button type="button" class="btn btn-danger btn-sm" id="btn-del-part" title="Удалить лишнюю деталь">Удалить</button>
+            </div>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="ed-name-ru">Название (RU)</label>
+              <input type="text" id="ed-name-ru" />
+            </div>
+            <div class="field">
+              <label for="ed-name-en">Название (EN)</label>
+              <input type="text" id="ed-name-en" />
+            </div>
+          </div>
+
+          <div class="row3">
+            <div class="field">
+              <label for="ed-qty">Кол-во</label>
+              <input type="number" id="ed-qty" min="1" max="50" step="1" />
+            </div>
+            <div class="field">
+              <label for="ed-qty-ru">Текст (RU)</label>
+              <input type="text" id="ed-qty-ru" />
+            </div>
+            <div class="field">
+              <label for="ed-qty-en">Текст (EN)</label>
+              <input type="text" id="ed-qty-en" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Цвет фетра (быстрый выбор + свой оттенок)</label>
+            <div class="swatches" id="felt-swatches">
+              <input type="color" id="ed-fill-hex" title="Свой цвет" style="width:28px;height:24px;padding:0;border:0;background:none;cursor:pointer;" />
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="ed-color-ru">Цвет фетра (RU)</label>
+              <input type="text" id="ed-color-ru" />
+            </div>
+            <div class="field">
+              <label for="ed-color-en">Цвет фетра (EN)</label>
+              <input type="text" id="ed-color-en" />
+            </div>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="ed-scale">Масштаб 1:1 (<span id="ed-scale-val">1.00</span>)</label>
+              <input type="range" id="ed-scale" min="0.40" max="2.00" step="0.01" />
+            </div>
+            <div class="field">
+              <label for="ed-rot">Поворот (°)</label>
+              <input type="number" id="ed-rot" min="-180" max="180" step="1" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="ed-guide-on">Пунктир разметки на детали (глаза / аппликация)</label>
+            <select id="ed-guide-on"></select>
+          </div>
+
+          <div style="border-top:1px solid var(--border); margin-top:8px; padding-top:6px;">
+            <label class="checkline">
+              <input type="checkbox" id="ed-tuck-enabled" />
+              Добавить пунктир втачивания (6 / 8 / 10 мм)
+            </label>
+            <div class="row2" id="tuck-opts">
+              <div class="field">
+                <label for="ed-tuck-offset">Глубина (мм)</label>
+                <select id="ed-tuck-offset">
+                  <option value="6">6 мм (ушки / мелкие)</option>
+                  <option value="8">8 мм (ножки / лапки)</option>
+                  <option value="10">10 мм (крупные)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="ed-tuck-side">Сторона</label>
+                <select id="ed-tuck-side">
+                  <option value="top">Сверху</option>
+                  <option value="bottom">Снизу</option>
+                  <option value="left">Слева</option>
+                  <option value="right">Справа</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div style="border-top:1px solid var(--border); margin-top:8px; padding-top:6px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+              <label class="checkline" style="margin:0;">
+                <input type="checkbox" id="ed-mirror-pair" />
+                Зеркальная пара в сборке
+              </label>
+              <label class="checkline" style="margin:0;">
+                <input type="checkbox" id="ed-asm-visible" />
+                В сборке
+              </label>
+            </div>
+            <div style="display:flex; gap:6px; margin-top:6px;">
+              <button type="button" class="btn btn-sm" id="btn-z-up">▲ Слой выше</button>
+              <button type="button" class="btn btn-sm" id="btn-z-down">▼ Слой ниже</button>
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <main class="stage-wrap">
+        <div class="status-bar">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="pill pill-ok" id="pill-valid">Проверка A4: ОК</span>
+            <span id="lbl-toy-size" style="font-weight:600; color:var(--ink);">Готовая игрушка: —</span>
+          </div>
+          <span class="muted-hint">
+            Перетаскивайте детали мышкой • Угол рамки в сборке меняет масштаб • Верхний маркер крутит (Shift — шаг 5°)
+          </span>
+        </div>
+
+        <div class="issues-box" id="issues-box"></div>
+        <div class="export-banner" id="export-banner">
+          <span id="export-msg"></span>
+          <div style="display:flex; gap:8px;">
+            <a id="link-open-pdf" href="#" target="_blank" class="btn btn-sm" style="text-decoration:none;">Открыть PDF</a>
+            <a id="link-open-preview" href="#" target="_blank" class="btn btn-sm" style="text-decoration:none;">Открыть preview.png</a>
+          </div>
+        </div>
+
+        <div class="canvases" id="canvases">
+          <!-- Вкладка 1: Сборка игрушки -->
+          <div class="canvas-pane" id="pane-assembly">
+            <div class="pane-head">
+              <span>1. Сборка игрушки (наклейки • 100% синхронно с листом 1:1)</span>
+              <span id="asm-dims-badge">—</span>
+            </div>
+            <svg id="svg-assembly" class="svg-board" viewBox="15 45 180 200" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+
+          <!-- Вкладка 2: Лист A4 (1:1) -->
+          <div class="canvas-pane hidden" id="pane-sheet">
+            <div class="pane-head">
+              <span>2. Печатный лист A4 (210 × 297 мм, масштаб 1:1, поля ≥ 12 мм)</span>
+              <span id="sheet-parts-badge">0 дет.</span>
+            </div>
+            <svg id="svg-sheet" class="svg-board" viewBox="0 0 210 297" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+      const STATE = {
+        project: null,
+        validation: { ok: true, error_count: 0, warning_count: 0, issues: [], problem_part_ids: [] },
+        feltPresets: [],
+        selectedId: null,
+        activeTab: 'assembly', // 'assembly' | 'sheet' | 'split'
+        drag: null,
+        validateTimer: null,
+      };
+
+      const el = (id) => document.getElementById(id);
+
+      function svgEl(tag, attrs = {}, text = null) {
+        const node = document.createElementNS(SVG_NS, tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          if (v !== null && v !== undefined) node.setAttribute(k, String(v));
+        }
+        if (text !== null) node.textContent = text;
+        return node;
+      }
+
+      function selectedPart() {
+        if (!STATE.project || !STATE.project.parts) return null;
+        return STATE.project.parts.find((p) => p.id === STATE.selectedId) || null;
+      }
+
+      async function api(url, method = 'GET', payload = null) {
+        const opts = { method, headers: {} };
+        if (payload !== null) {
+          opts.headers['Content-Type'] = 'application/json; charset=utf-8';
+          opts.body = JSON.stringify(payload);
+        }
+        const resp = await fetch(url, opts);
+        const data = await resp.json();
+        if (!resp.ok || data.error) {
+          throw new Error(data.error || `HTTP ${resp.status}`);
+        }
+        return data;
+      }
+
+      function applyServerState(data) {
+        if (data.project) STATE.project = data.project;
+        if (data.validation) STATE.validation = data.validation;
+        if (STATE.project && STATE.project.parts && STATE.project.parts.length > 0) {
+          if (!selectedPart()) {
+            STATE.selectedId = STATE.project.parts[0].id;
+          }
+        } else {
+          STATE.selectedId = null;
+        }
+        if (data.trace_preview_url || data.trace_preview_exists) {
+          const link = el('link-trace-preview');
+          link.style.display = 'inline-flex';
+          if (data.trace_preview_url) link.href = data.trace_preview_url;
+        }
+        syncHeaderInputs();
+        renderPartsList();
+        renderPartEditor();
+        renderValidationBanner();
+        renderCanvases();
+      }
+
+      function scheduleValidate(delayMs = 260) {
+        if (STATE.validateTimer) clearTimeout(STATE.validateTimer);
+        STATE.validateTimer = setTimeout(async () => {
+          if (!STATE.project) return;
+          try {
+            const res = await api('/api/validate', 'POST', { project: STATE.project });
+            // Сохраняем геометрию и валидацию без сброса фокуса в полях ввода
+            STATE.project = res.project;
+            STATE.validation = res.validation;
+            renderValidationBanner();
+            renderPartsList();
+            renderCanvases();
+          } catch (err) {
+            console.error(err);
+          }
+        }, delayMs);
+      }
+
+      function syncHeaderInputs() {
+        const p = STATE.project;
+        if (!p) return;
+        el('inp-title-ru').value = p.title_ru || '';
+        el('inp-title-en').value = p.title_en || '';
+        el('inp-pat-ver').value = p.version || 'v1.0.0';
+        const out = p.output || {};
+        el('inp-out-dir').value = out.dir || 'felt-sheep/patterns';
+        el('inp-pdf-name').value = out.pdf_name || 'felt-pattern-a4.pdf';
+      }
+
+      function renderSwatches() {
+        const box = el('felt-swatches');
+        const picker = el('ed-fill-hex');
+        box.innerHTML = '';
+        for (const preset of STATE.feltPresets) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'swatch';
+          b.style.background = preset.hex;
+          b.title = `${preset.name_ru} / ${preset.name_en}`;
+          b.dataset.hex = preset.hex;
+          b.addEventListener('click', () => {
+            const part = selectedPart();
+            if (!part) return;
+            part.fill_hex = preset.hex;
+            part.felt_color_ru = preset.name_ru;
+            part.felt_color_en = preset.name_en;
+            renderPartEditor();
+            renderPartsList();
+            renderCanvases();
+            scheduleValidate(120);
+          });
+          box.appendChild(b);
+        }
+        box.appendChild(picker);
+      }
+
+      function renderPartsList() {
+        const list = el('parts-list');
+        const parts = (STATE.project && STATE.project.parts) || [];
+        el('parts-count').textContent = String(parts.length);
+        el('sheet-parts-badge').textContent = `${parts.length} дет.`;
+        list.innerHTML = '';
+
+        const errSet = new Set(STATE.validation.problem_part_ids || []);
+        for (const part of parts) {
+          const item = document.createElement('div');
+          item.className = 'part-item' + (part.id === STATE.selectedId ? ' selected' : '') + (errSet.has(part.id) ? ' has-error' : '');
+          item.addEventListener('click', () => {
+            STATE.selectedId = part.id;
+            renderPartsList();
+            renderPartEditor();
+            renderCanvases();
+          });
+
+          const thumb = document.createElement('div');
+          thumb.className = 'part-thumb';
+          const geom = part._geom || {};
+          const w = Math.max(1, geom.width_mm || part.width_mm || 20);
+          const h = Math.max(1, geom.height_mm || part.height_mm || 20);
+          const pad = Math.max(w, h) * 0.65;
+          const tSvg = svgEl('svg', {
+            width: 30,
+            height: 30,
+            viewBox: `${-pad} ${-pad} ${pad * 2} ${pad * 2}`,
+          });
+          if (geom.d_centered) {
+            tSvg.appendChild(svgEl('path', {
+              d: geom.d_centered,
+              fill: part.fill_hex || '#FAF6F0',
+              stroke: '#3B2F2F',
+              'stroke-width': Math.max(0.8, pad * 0.08),
+              transform: part.flip_x ? 'scale(-1, 1)' : '',
+            }));
+          }
+          thumb.appendChild(tSvg);
+
+          const meta = document.createElement('div');
+          meta.className = 'part-meta';
+          const sc = Number(part.scale || 1);
+          const sw = ((w * sc) / 10).toFixed(1);
+          const sh = ((h * sc) / 10).toFixed(1);
+          meta.innerHTML = `<div class="part-title">${part.number}. ${part.name_ru || 'Деталь'}</div>
+            <div class="part-sub">${sw} × ${sh} см • ${part.qty_ru || (part.qty + ' дет.')}</div>`;
+
+          const badge = document.createElement('span');
+          badge.className = 'muted-hint';
+          badge.textContent = part.tuck_line && part.tuck_line.enabled ? `${part.tuck_line.offset_mm}мм` : '';
+
+          item.append(thumb, meta, badge);
+          list.appendChild(item);
+        }
+      }
+
+      function renderPartEditor() {
+        const part = selectedPart();
+        const card = el('part-editor');
+        if (!part) {
+          card.style.display = 'none';
+          return;
+        }
+        card.style.display = 'block';
+        el('ed-num').textContent = String(part.number);
+        el('ed-name-ru').value = part.name_ru || '';
+        el('ed-name-en').value = part.name_en || '';
+        el('ed-qty').value = String(part.qty || 1);
+        el('ed-qty-ru').value = part.qty_ru || '';
+        el('ed-qty-en').value = part.qty_en || '';
+        el('ed-fill-hex').value = part.fill_hex || '#FAF6F0';
+        el('ed-color-ru').value = part.felt_color_ru || '';
+        el('ed-color-en').value = part.felt_color_en || '';
+
+        const sc = Number(part.scale || 1.0);
+        el('ed-scale').value = sc.toFixed(2);
+        el('ed-scale-val').textContent = sc.toFixed(2);
+
+        const isSheetMode = STATE.activeTab === 'sheet';
+        const rot = isSheetMode ? (part.sheet?.rotation_deg || 0) : (part.assembly?.rotation_deg || 0);
+        el('ed-rot').value = String(Math.round(rot));
+
+        document.querySelectorAll('#felt-swatches .swatch').forEach((sw) => {
+          sw.classList.toggle('active', sw.dataset.hex.toLowerCase() === (part.fill_hex || '').toLowerCase());
+        });
+
+        const guideSel = el('ed-guide-on');
+        guideSel.innerHTML = '<option value="">Не проецировать пунктир</option>';
+        for (const other of STATE.project.parts || []) {
+          if (other.id === part.id) continue;
+          const opt = document.createElement('option');
+          opt.value = other.id;
+          opt.textContent = `На деталь №${other.number}: ${other.name_ru}`;
+          guideSel.appendChild(opt);
+        }
+        guideSel.value = part.placement_guide_on || '';
+
+        const tuck = part.tuck_line || { enabled: false, offset_mm: 6, side: 'left' };
+        el('ed-tuck-enabled').checked = Boolean(tuck.enabled);
+        el('ed-tuck-offset').value = String(tuck.offset_mm || 6);
+        el('ed-tuck-side').value = tuck.side || 'left';
+        el('tuck-opts').style.opacity = tuck.enabled ? '1' : '0.45';
+
+        el('ed-mirror-pair').checked = Boolean(part.assembly && part.assembly.mirror_pair);
+        el('ed-asm-visible').checked = !part.assembly || part.assembly.visible !== false;
+      }
+
+      function renderValidationBanner() {
+        const v = STATE.validation;
+        const pill = el('pill-valid');
+        const box = el('issues-box');
+        if (v.error_count > 0) {
+          pill.className = 'pill pill-err';
+          pill.textContent = `Ошибки A4: ${v.error_count}` + (v.warning_count ? ` (предупр.: ${v.warning_count})` : '');
+        } else if (v.warning_count > 0) {
+          pill.className = 'pill pill-warn';
+          pill.textContent = `Предупреждений A4: ${v.warning_count}`;
+        } else {
+          pill.className = 'pill pill-ok';
+          pill.textContent = 'Проверка A4 (поля 12 мм, без нахлёстов): ОК';
+        }
+
+        if (v.issues && v.issues.length > 0) {
+          box.innerHTML = v.issues.map((i) => `• ${i.message}`).join('<br>');
+          box.classList.add('show');
+        } else {
+          box.classList.remove('show');
+        }
+      }
+
+      // ====================================================================
+      // Рендер SVG-холстов: 1) Сборка игрушки и 2) Лист A4 (1:1)
+      // ====================================================================
+
+      function getAssemblyRenderList() {
+        const parts = ((STATE.project && STATE.project.parts) || [])
+          .filter((p) => !p.assembly || p.assembly.visible !== false)
+          .slice()
+          .sort((a, b) => ((a.assembly?.z_index || 10) - (b.assembly?.z_index || 10)) || (a.number - b.number));
+
+        if (!parts.length) return { items: [], wMm: 0, hMm: 0, cx: 105, cy: 145 };
+        const anchors = parts.filter((p) => !p.assembly?.mirror_pair);
+        const pool = anchors.length ? anchors : parts;
+        const mainPart = pool.slice().sort((a, b) => {
+          const areaA = (a.width_mm || 0) * (a.height_mm || 0) * Math.pow(Number(a.scale || 1), 2);
+          const areaB = (b.width_mm || 0) * (b.height_mm || 0) * Math.pow(Number(b.scale || 1), 2);
+          return areaB - areaA;
+        })[0];
+        const axisX = Number(mainPart.assembly?.x_mm ?? 105);
+
+        const items = [];
+        let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+        for (const p of parts) {
+          const g = p._geom || {};
+          if (!g.d_centered) continue;
+          const sc = Number(p.scale || 1);
+          const fl = Boolean(p.flip_x);
+          const ax = Number(p.assembly?.x_mm ?? 105);
+          const ay = Number(p.assembly?.y_mm ?? 145);
+          const rot = Number(p.assembly?.rotation_deg ?? 0);
+
+          const hw = ((g.width_mm || 20) * sc) / 2;
+          const hh = ((g.height_mm || 20) * sc) / 2;
+          const rad = (rot * Math.PI) / 180;
+          const bhw = Math.abs(hw * Math.cos(rad)) + Math.abs(hh * Math.sin(rad));
+          const bhh = Math.abs(hw * Math.sin(rad)) + Math.abs(hh * Math.cos(rad));
+
+          items.push({ part: p, x: ax, y: ay, rot, sc, fl, isMirrorCopy: false, bhw, bhh });
+          minX = Math.min(minX, ax - bhw);
+          maxX = Math.max(maxX, ax + bhw);
+          minY = Math.min(minY, ay - bhh);
+          maxY = Math.max(maxY, ay + bhh);
+
+          if (p.assembly?.mirror_pair && Math.abs(ax - axisX) > 0.5) {
+            const mx = 2 * axisX - ax;
+            items.push({ part: p, x: mx, y: ay, rot: -rot, sc, fl: !fl, isMirrorCopy: true, bhw, bhh });
+            minX = Math.min(minX, mx - bhw);
+            maxX = Math.max(maxX, mx + bhw);
+          }
+        }
+        const wMm = Number.isFinite(minX) ? maxX - minX : 0;
+        const hMm = Number.isFinite(minY) ? maxY - minY : 0;
+        const cx = Number.isFinite(minX) ? (minX + maxX) / 2 : 105;
+        const cy = Number.isFinite(minY) ? (minY + maxY) / 2 : 145;
+        return { items, wMm, hMm, cx, cy, axisX };
+      }
+
+      function renderAssemblyCanvas() {
+        const svg = el('svg-assembly');
+        svg.innerHTML = '';
+
+        // Фоновая сетка 5 мм
+        const defs = svgEl('defs');
+        const pat = svgEl('pattern', { id: 'asmGrid', width: 5, height: 5, patternUnits: 'userSpaceOnUse' });
+        pat.appendChild(svgEl('path', { d: 'M 5 0 L 0 0 0 5', fill: 'none', stroke: '#EFE8DE', 'stroke-width': 0.25 }));
+        defs.appendChild(pat);
+        svg.appendChild(defs);
+        svg.appendChild(svgEl('rect', { x: 15, y: 45, width: 180, height: 200, fill: 'url(#asmGrid)' }));
+
+        const asm = getAssemblyRenderList();
+        const sizeLabel = asm.wMm > 0 ? `${(asm.wMm / 10).toFixed(1)} × ${(asm.hMm / 10).toFixed(1)} см` : '—';
+        el('lbl-toy-size').textContent = `Готовая игрушка: ${sizeLabel}`;
+        el('asm-dims-badge').textContent = sizeLabel;
+
+        if (asm.axisX !== undefined) {
+          svg.appendChild(svgEl('line', {
+            x1: asm.axisX, y1: 50, x2: asm.axisX, y2: 240,
+            stroke: '#E2D6C8', 'stroke-width': 0.4, 'stroke-dasharray': '2 2',
+          }));
+        }
+
+        for (const it of asm.items) {
+          const sx = it.fl ? -it.sc : it.sc;
+          const grp = svgEl('g', {
+            transform: `translate(${it.x}, ${it.y}) rotate(${it.rot})`,
+            class: it.isMirrorCopy ? '' : 'draggable-part',
+            opacity: it.isMirrorCopy ? '0.92' : '1',
+          });
+          grp.appendChild(svgEl('path', {
+            d: it.part._geom.d_centered,
+            transform: `scale(${sx}, ${it.sc})`,
+            fill: it.part.fill_hex || '#FAF6F0',
+            stroke: '#3B2F2F',
+            'stroke-width': 0.55,
+            'stroke-linecap': 'round',
+            'stroke-linejoin': 'round',
+          }));
+          if (!it.isMirrorCopy) {
+            grp.addEventListener('pointerdown', (ev) => startDrag(ev, 'assembly', 'move', it.part));
+          }
+          svg.appendChild(grp);
+        }
+
+        // Рамка выделения и ручки масштаба/поворота в сборке
+        const sel = selectedPart();
+        if (sel && sel._geom && sel._geom.d_centered && (!sel.assembly || sel.assembly.visible !== false)) {
+          const sc = Number(sel.scale || 1);
+          const ax = Number(sel.assembly?.x_mm ?? 105);
+          const ay = Number(sel.assembly?.y_mm ?? 145);
+          const rot = Number(sel.assembly?.rotation_deg ?? 0);
+          const hw = ((sel._geom.width_mm || 20) * sc) / 2 + 2;
+          const hh = ((sel._geom.height_mm || 20) * sc) / 2 + 2;
+
+          const box = svgEl('g', { transform: `translate(${ax}, ${ay}) rotate(${rot})` });
+          box.appendChild(svgEl('rect', {
+            x: -hw, y: -hh, width: hw * 2, height: hh * 2,
+            fill: 'none', stroke: '#8B623B', 'stroke-width': 0.55, 'stroke-dasharray': '2 1.5',
+          }));
+          // Линия и ручка поворота сверху
+          box.appendChild(svgEl('line', { x1: 0, y1: -hh, x2: 0, y2: -hh - 9, stroke: '#8B623B', 'stroke-width': 0.5 }));
+          const rotH = svgEl('circle', {
+            cx: 0, cy: -hh - 9, r: 2.6, fill: '#8B623B', stroke: '#fff', 'stroke-width': 0.6, class: 'handle-rotate',
+          });
+          rotH.addEventListener('pointerdown', (ev) => startDrag(ev, 'assembly', 'rotate', sel));
+          box.appendChild(rotH);
+
+          // Ручка масштабирования в правом нижнем углу
+          const scH = svgEl('rect', {
+            x: hw - 2.3, y: hh - 2.3, width: 4.6, height: 4.6, rx: 1,
+            fill: '#fff', stroke: '#8B623B', 'stroke-width': 0.8, class: 'handle-scale',
+          });
+          scH.addEventListener('pointerdown', (ev) => startDrag(ev, 'assembly', 'scale', sel));
+          box.appendChild(scH);
+
+          svg.appendChild(box);
+        }
+      }
+
+      function renderSheetCanvas() {
+        const svg = el('svg-sheet');
+        svg.innerHTML = '';
+        const p = STATE.project || {};
+
+        // 1. Фон и 5 мм сетка
+        const defs = svgEl('defs');
+        const pat = svgEl('pattern', { id: 'sheetGrid5', width: 5, height: 5, patternUnits: 'userSpaceOnUse' });
+        pat.appendChild(svgEl('path', { d: 'M 5 0 L 0 0 0 5', fill: 'none', stroke: '#EFE8DE', 'stroke-width': 0.22 }));
+        defs.appendChild(pat);
+        svg.appendChild(defs);
+
+        svg.appendChild(svgEl('rect', { x: 12, y: 33, width: 186, height: 244.5, fill: 'url(#sheetGrid5)', stroke: '#8B623B', 'stroke-width': 0.45 }));
+        // Подсказка безопасных полей 12 мм
+        svg.appendChild(svgEl('rect', {
+          x: 12, y: 12, width: 186, height: 273, fill: 'none',
+          stroke: '#D9B6A8', 'stroke-width': 0.35, 'stroke-dasharray': '2.5 2.5',
+        }));
+
+        // 2. Шапка листа
+        svg.appendChild(svgEl('rect', {
+          x: 12, y: 12, width: 186, height: 19, rx: 2.8,
+          fill: '#F6EFE5', stroke: '#8B623B', 'stroke-width': 0.4,
+        }));
+        svg.appendChild(svgEl('text', {
+          x: 16.5, y: 18.5, 'font-size': 4.1, 'font-weight': 700, fill: '#3B2F2F',
+        }, `${p.title_ru || ''} / ${p.title_en || ''}`));
+        svg.appendChild(svgEl('text', {
+          x: 16.5, y: 23.8, 'font-size': 2.7, fill: '#6E5D53',
+        }, p.subtitle_ru || '1 лист A4 без склейки • Без припусков (вырезайте по сплошной линии)'));
+        svg.appendChild(svgEl('text', {
+          x: 16.5, y: 27.6, 'font-size': 2.6, fill: '#6E5D53',
+        }, p.subtitle_en || '1 A4 sheet, no taping • No seam allowance (cut on solid line)'));
+
+        svg.appendChild(svgEl('rect', { x: 171.5, y: 15.2, width: 23, height: 12.6, rx: 2.2, fill: '#8B623B' }));
+        svg.appendChild(svgEl('text', { x: 183, y: 21.0, 'text-anchor': 'middle', 'font-size': 3.8, 'font-weight': 700, fill: '#fff' }, '100%'));
+        svg.appendChild(svgEl('text', { x: 183, y: 25.4, 'text-anchor': 'middle', 'font-size': 2.3, fill: '#fff' }, 'A4 · 1:1'));
+
+        // 3. Нижние фиксированные блоки
+        // Контрольный квадрат 50 x 50 мм
+        svg.appendChild(svgEl('text', { x: 40, y: 218.5, 'text-anchor': 'middle', 'font-size': 2.6, 'font-weight': 700, fill: '#8B623B' }, 'Проверка масштаба / Scale'));
+        svg.appendChild(svgEl('text', { x: 40, y: 221.8, 'text-anchor': 'middle', 'font-size': 2.1, fill: '#6E5D53' }, 'измерьте линейкой / measure'));
+        svg.appendChild(svgEl('rect', { x: 15, y: 224, width: 50, height: 50, fill: '#fff', stroke: '#3B2F2F', 'stroke-width': 0.5 }));
+        svg.appendChild(svgEl('text', { x: 40, y: 240, 'text-anchor': 'middle', 'font-size': 3.6, 'font-weight': 700, fill: '#3B2F2F' }, '5 × 5 см'));
+        svg.appendChild(svgEl('text', { x: 40, y: 246, 'text-anchor': 'middle', 'font-size': 2.5, 'font-weight': 700, fill: '#3B2F2F' }, 'Контрольный квадрат'));
+        svg.appendChild(svgEl('text', { x: 40, y: 250.5, 'text-anchor': 'middle', 'font-size': 2.3, fill: '#6E5D53' }, 'Test Square (50×50 mm)'));
+        svg.appendChild(svgEl('text', { x: 40, y: 259, 'text-anchor': 'middle', 'font-size': 2.1, fill: '#6E5D53' }, 'Print 100% / Actual Size'));
+
+        // Памятка / Quick Notes
+        svg.appendChild(svgEl('rect', { x: 70, y: 221, width: 64, height: 55, rx: 2.5, fill: '#fff', stroke: '#8B623B', 'stroke-width': 0.35 }));
+        svg.appendChild(svgEl('text', { x: 73.5, y: 226.8, 'font-size': 2.7, 'font-weight': 700, fill: '#3B2F2F' }, 'Памятка / Quick Notes'));
+        svg.appendChild(svgEl('line', { x1: 73.5, y1: 233, x2: 83.5, y2: 233, stroke: '#3B2F2F', 'stroke-width': 0.6 }));
+        svg.appendChild(svgEl('text', { x: 85.2, y: 233.6, 'font-size': 2.2, fill: '#3B2F2F' }, 'Линия реза (без припусков)'));
+        svg.appendChild(svgEl('line', { x1: 73.5, y1: 242, x2: 83.5, y2: 242, stroke: '#7C6858', 'stroke-width': 0.45, 'stroke-dasharray': '2.2 1.8' }));
+        svg.appendChild(svgEl('text', { x: 85.2, y: 242.6, 'font-size': 2.1, fill: '#3B2F2F' }, 'Разметка глаз / втачивание'));
+        svg.appendChild(svgEl('text', { x: 73.5, y: 251, 'font-size': 2.1, 'font-weight': 700, fill: '#8B623B' }, '• Фетр 1–1.2 мм / Stiff felt'));
+
+        // Живая миниатюра «Схема сборки / Assembly Guide» из вкладки 1
+        svg.appendChild(svgEl('rect', { x: 138, y: 221, width: 57, height: 55, rx: 2.5, fill: '#fff', stroke: '#8B623B', 'stroke-width': 0.35 }));
+        svg.appendChild(svgEl('text', { x: 166.5, y: 226.2, 'text-anchor': 'middle', 'font-size': 2.5, 'font-weight': 700, fill: '#3B2F2F' }, 'Схема сборки / Assembly'));
+        const asm = getAssemblyRenderList();
+        if (asm.items.length > 0 && asm.wMm > 0) {
+          const fit = Math.min(49 / Math.max(1, asm.wMm), 39 / Math.max(1, asm.hMm), 0.72);
+          const asmBox = svgEl('g', { transform: `translate(166.5, 249) scale(${fit}) translate(${-asm.cx}, ${-asm.cy})` });
+          for (const it of asm.items) {
+            const sx = it.fl ? -it.sc : it.sc;
+            asmBox.appendChild(svgEl('path', {
+              d: it.part._geom.d_centered,
+              transform: `translate(${it.x}, ${it.y}) rotate(${it.rot}) scale(${sx}, ${it.sc})`,
+              fill: it.part.fill_hex || '#FAF6F0',
+              stroke: '#3B2F2F',
+              'stroke-width': 0.45 / fit,
+            }));
+          }
+          svg.appendChild(asmBox);
+          svg.appendChild(svgEl('text', {
+            x: 166.5, y: 273.5, 'text-anchor': 'middle', 'font-size': 2.0, fill: '#6E5D53',
+          }, `≈ ${(asm.wMm / 10).toFixed(1)}×${(asm.hMm / 10).toFixed(1)} см`));
+        }
+
+        // Подвал
+        svg.appendChild(svgEl('text', { x: 12, y: 283.2, 'font-size': 2.8, 'font-weight': 700, fill: '#6E5D53' }, 'CraftyNook Home • vika01083515559.github.io'));
+        svg.appendChild(svgEl('text', { x: 198, y: 283.2, 'text-anchor': 'end', 'font-size': 2.5, fill: '#6E5D53' },
+          `Только для личного творчества / For personal use only • ${p.version || 'v1.0.0'}`));
+
+        // 4. Детали на листе A4 (1:1)
+        const errSet = new Set(STATE.validation.problem_part_ids || []);
+        for (const part of p.parts || []) {
+          const g = part._geom || {};
+          if (!g.d_centered) continue;
+          const sc = Number(part.scale || 1);
+          const fl = Boolean(part.flip_x);
+          const sx = fl ? -sc : sc;
+          const sh = part.sheet || {};
+          const cx = Number(sh.x_mm ?? 105);
+          const cy = Number(sh.y_mm ?? 120);
+          const rot = Number(sh.rotation_deg ?? 0);
+
+          const grp = svgEl('g', {
+            transform: `translate(${cx}, ${cy}) rotate(${rot})`,
+            class: 'draggable-part',
+          });
+          grp.appendChild(svgEl('path', {
+            d: g.d_centered,
+            transform: `scale(${sx}, ${sc})`,
+            fill: part.fill_hex || '#FAF6F0',
+            stroke: errSet.has(part.id) ? '#C0392B' : '#3B2F2F',
+            'stroke-width': errSet.has(part.id) ? 0.85 : 0.55,
+            'stroke-linecap': 'round',
+            'stroke-linejoin': 'round',
+          }));
+
+          // Пунктиры разметки глаз / аппликации
+          for (const gd of g.guide_ds_local || []) {
+            grp.appendChild(svgEl('path', {
+              d: gd,
+              fill: 'none',
+              stroke: '#7C6858',
+              'stroke-width': 0.35,
+              'stroke-dasharray': '2.2 1.8',
+            }));
+          }
+
+          // Пунктиры втачивания
+          for (const seg of g.tuck_segments_local || []) {
+            grp.appendChild(svgEl('line', {
+              x1: seg[0][0], y1: seg[0][1], x2: seg[1][0], y2: seg[1][1],
+              stroke: '#7C6858', 'stroke-width': 0.38, 'stroke-dasharray': '2.2 1.8',
+            }));
+          }
+
+          grp.addEventListener('pointerdown', (ev) => startDrag(ev, 'sheet', 'move', part));
+          svg.appendChild(grp);
+
+          // Подпись детали
+          if (g.label_info) {
+            const lbl = g.label_info;
+            lbl.lines.forEach((line, i) => {
+              svg.appendChild(svgEl('text', {
+                x: lbl.cx_mm,
+                y: lbl.top_y_mm + i * 3.8,
+                'text-anchor': 'middle',
+                'font-size': i === 0 ? (lbl.inside ? 3.0 : 2.7) : (i === 1 ? 2.5 : 2.2),
+                'font-weight': i === 0 ? 700 : 400,
+                fill: i <= 1 ? '#3B2F2F' : '#6E5D53',
+                'pointer-events': 'none',
+              }, line));
+            });
+          }
+        }
+
+        // Рамка выделения на листе A4
+        const sel = selectedPart();
+        if (sel && sel._geom && sel._geom.d_centered) {
+          const sc = Number(sel.scale || 1);
+          const cx = Number(sel.sheet?.x_mm ?? 105);
+          const cy = Number(sel.sheet?.y_mm ?? 120);
+          const rot = Number(sel.sheet?.rotation_deg ?? 0);
+          const hw = ((sel._geom.width_mm || 20) * sc) / 2 + 2;
+          const hh = ((sel._geom.height_mm || 20) * sc) / 2 + 2;
+
+          const box = svgEl('g', { transform: `translate(${cx}, ${cy}) rotate(${rot})` });
+          box.appendChild(svgEl('rect', {
+            x: -hw, y: -hh, width: hw * 2, height: hh * 2,
+            fill: 'none', stroke: '#8B623B', 'stroke-width': 0.5, 'stroke-dasharray': '2 1.5',
+          }));
+          box.appendChild(svgEl('line', { x1: 0, y1: -hh, x2: 0, y2: -hh - 8, stroke: '#8B623B', 'stroke-width': 0.45 }));
+          const rotH = svgEl('circle', {
+            cx: 0, cy: -hh - 8, r: 2.6, fill: '#8B623B', stroke: '#fff', 'stroke-width': 0.6, class: 'handle-rotate',
+          });
+          rotH.addEventListener('pointerdown', (ev) => startDrag(ev, 'sheet', 'rotate', sel));
+          box.appendChild(rotH);
+          svg.appendChild(box);
+        }
+      }
+
+      function renderCanvases() {
+        renderAssemblyCanvas();
+        renderSheetCanvas();
+      }
+
+      // ====================================================================
+      // Перетаскивание, масштабирование и поворот мышкой (Pointer Events)
+      // ====================================================================
+
+      function clientToSvgMm(svg, clientX, clientY) {
+        const pt = svg.createSVGPoint();
+        pt.x = clientX;
+        pt.y = clientY;
+        const ctm = svg.getScreenCTM();
+        if (!ctm) return { x: 0, y: 0 };
+        const res = pt.matrixTransform(ctm.inverse());
+        return { x: res.x, y: res.y };
+      }
+
+      function startDrag(ev, canvasKind, mode, part) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        STATE.selectedId = part.id;
+        renderPartsList();
+        renderPartEditor();
+
+        const svg = canvasKind === 'assembly' ? el('svg-assembly') : el('svg-sheet');
+        const startPt = clientToSvgMm(svg, ev.clientX, ev.clientY);
+        const targetObj = canvasKind === 'assembly' ? part.assembly : part.sheet;
+
+        STATE.drag = {
+          canvasKind,
+          mode,
+          part,
+          svg,
+          startPt,
+          origX: Number(targetObj.x_mm || 105),
+          origY: Number(targetObj.y_mm || 120),
+          origRot: Number(targetObj.rotation_deg || 0),
+          origScale: Number(part.scale || 1),
+          baseRadius: Math.max(8, Math.hypot(
+            ((part._geom?.width_mm || 20) * Number(part.scale || 1)) / 2,
+            ((part._geom?.height_mm || 20) * Number(part.scale || 1)) / 2
+          )),
+        };
+      }
+
+      window.addEventListener('pointermove', (ev) => {
+        const d = STATE.drag;
+        if (!d) return;
+        const pt = clientToSvgMm(d.svg, ev.clientX, ev.clientY);
+        const targetObj = d.canvasKind === 'assembly' ? d.part.assembly : d.part.sheet;
+
+        if (d.mode === 'move') {
+          targetObj.x_mm = Number((d.origX + (pt.x - d.startPt.x)).toFixed(2));
+          targetObj.y_mm = Number((d.origY + (pt.y - d.startPt.y)).toFixed(2));
+        } else if (d.mode === 'rotate') {
+          const ang = Math.atan2(pt.y - d.origY, pt.x - d.origX) * (180 / Math.PI) + 90;
+          const norm = ((ang + 180) % 360 + 360) % 360 - 180;
+          targetObj.rotation_deg = ev.shiftKey ? Math.round(norm / 5) * 5 : Math.round(norm);
+          el('ed-rot').value = String(targetObj.rotation_deg);
+        } else if (d.mode === 'scale') {
+          const dist = Math.hypot(pt.x - d.origX, pt.y - d.origY);
+          const ratio = Math.max(0.4, Math.min(2.0, d.origScale * (dist / d.baseRadius)));
+          d.part.scale = Number(ratio.toFixed(2));
+          el('ed-scale').value = d.part.scale.toFixed(2);
+          el('ed-scale-val').textContent = d.part.scale.toFixed(2);
+        }
+        renderCanvases();
+      });
+
+      window.addEventListener('pointerup', () => {
+        if (!STATE.drag) return;
+        STATE.drag = null;
+        renderPartsList();
+        scheduleValidate(80);
+      });
+
+      // ====================================================================
+      // Привязка элементов интерфейса
+      // ====================================================================
+
+      function setTab(tab) {
+        STATE.activeTab = tab;
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
+        const wrap = el('canvases');
+        const pAsm = el('pane-assembly');
+        const pSheet = el('pane-sheet');
+        if (tab === 'split') {
+          wrap.classList.add('split');
+          pAsm.classList.remove('hidden');
+          pSheet.classList.remove('hidden');
+        } else if (tab === 'assembly') {
+          wrap.classList.remove('split');
+          pAsm.classList.remove('hidden');
+          pSheet.classList.add('hidden');
+        } else {
+          wrap.classList.remove('split');
+          pAsm.classList.add('hidden');
+          pSheet.classList.remove('hidden');
+        }
+        renderPartEditor();
+      }
+
+      function bindUI() {
+        document.querySelectorAll('.tab-btn').forEach((b) => {
+          b.addEventListener('click', () => setTab(b.dataset.tab));
+        });
+
+        el('inp-smoothness').addEventListener('input', (e) => {
+          el('lbl-smooth').textContent = Number(e.target.value).toFixed(1);
+        });
+
+        // Шапка / вывод
+        const syncProjectMeta = () => {
+          if (!STATE.project) return;
+          STATE.project.title_ru = el('inp-title-ru').value;
+          STATE.project.title_en = el('inp-title-en').value;
+          STATE.project.version = el('inp-pat-ver').value || 'v1.0.0';
+          STATE.project.output = STATE.project.output || {};
+          STATE.project.output.dir = el('inp-out-dir').value.trim() || 'felt-sheep/patterns';
+          STATE.project.output.pdf_name = el('inp-pdf-name').value.trim() || 'felt-pattern-a4.pdf';
+          renderSheetCanvas();
+          scheduleValidate(350);
+        };
+        ['inp-title-ru', 'inp-title-en', 'inp-pat-ver', 'inp-out-dir', 'inp-pdf-name'].forEach((id) => {
+          el(id).addEventListener('input', syncProjectMeta);
+        });
+
+        // Трассировка Ч/Б картинки
+        el('btn-trace').addEventListener('click', async () => {
+          const fileInput = el('file-blueprint');
+          const file = fileInput.files && fileInput.files[0];
+          if (!file) {
+            alert('Сначала выберите чёрно-белую картинку-чертеж (.png / .jpg / .webp).');
+            return;
+          }
+          const btn = el('btn-trace');
+          btn.disabled = true;
+          btn.textContent = 'Трассировка...';
+          try {
+            const b64 = await new Promise((resolve, reject) => {
+              const rd = new FileReader();
+              rd.onload = () => resolve(rd.result);
+              rd.onerror = reject;
+              rd.readAsDataURL(file);
+            });
+            const res = await api('/api/trace', 'POST', {
+              filename: file.name,
+              image_base64: b64,
+              main_width_mm: Number(el('inp-main-width').value || 100),
+              smoothness: Number(el('inp-smoothness').value || 1.0),
+              title_ru: el('inp-title-ru').value || 'Игрушка из фетра — выкройка',
+              title_en: el('inp-title-en').value || 'Felt Toy — Sewing Pattern',
+            });
+            STATE.selectedId = null;
+            applyServerState(res);
+          } catch (err) {
+            alert('Ошибка трассировки: ' + err.message);
+          } finally {
+            btn.disabled = false;
+            btn.textContent = 'Авто-трассировать в SVG';
+          }
+        });
+
+        // Добавление готового SVG
+        el('file-svg').addEventListener('change', async (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          try {
+            const svgText = await file.text();
+            const res = await api('/api/import-svg', 'POST', { filename: file.name, svg_text: svgText });
+            const parts = res.project?.parts || [];
+            if (parts.length) STATE.selectedId = parts[parts.length - 1].id;
+            applyServerState(res);
+          } catch (err) {
+            alert('Ошибка импорта SVG: ' + err.message);
+          } finally {
+            e.target.value = '';
+          }
+        });
+
+        // Открытие project.json
+        el('btn-load-project').addEventListener('click', async () => {
+          const path = el('inp-load-path').value.trim();
+          if (!path) return;
+          try {
+            const res = await api('/api/load-project', 'POST', { project_path: path });
+            STATE.selectedId = null;
+            applyServerState(res);
+          } catch (err) {
+            alert('Не удалось открыть проект: ' + err.message);
+          }
+        });
+
+        // Поля редактора выбранной детали
+        const updateSelectedField = (fn) => {
+          const part = selectedPart();
+          if (!part) return;
+          fn(part);
+          renderPartsList();
+          renderCanvases();
+          scheduleValidate(220);
+        };
+
+        el('ed-name-ru').addEventListener('input', (e) => updateSelectedField((p) => { p.name_ru = e.target.value; }));
+        el('ed-name-en').addEventListener('input', (e) => updateSelectedField((p) => { p.name_en = e.target.value; }));
+        el('ed-qty').addEventListener('input', (e) => updateSelectedField((p) => {
+          const q = Math.max(1, parseInt(e.target.value || '1', 10));
+          p.qty = q;
+          p.qty_ru = `${q} дет.`;
+          p.qty_en = `Cut ${q}`;
+          el('ed-qty-ru').value = p.qty_ru;
+          el('ed-qty-en').value = p.qty_en;
+        }));
+        el('ed-qty-ru').addEventListener('input', (e) => updateSelectedField((p) => { p.qty_ru = e.target.value; }));
+        el('ed-qty-en').addEventListener('input', (e) => updateSelectedField((p) => { p.qty_en = e.target.value; }));
+        el('ed-fill-hex').addEventListener('input', (e) => updateSelectedField((p) => { p.fill_hex = e.target.value; }));
+        el('ed-color-ru').addEventListener('input', (e) => updateSelectedField((p) => { p.felt_color_ru = e.target.value; }));
+        el('ed-color-en').addEventListener('input', (e) => updateSelectedField((p) => { p.felt_color_en = e.target.value; }));
+
+        el('ed-scale').addEventListener('input', (e) => updateSelectedField((p) => {
+          p.scale = Number(e.target.value);
+          el('ed-scale-val').textContent = p.scale.toFixed(2);
+        }));
+        el('ed-rot').addEventListener('input', (e) => updateSelectedField((p) => {
+          const deg = Number(e.target.value || 0);
+          if (STATE.activeTab === 'sheet') {
+            p.sheet.rotation_deg = deg;
+          } else {
+            p.assembly.rotation_deg = deg;
+          }
+        }));
+        el('ed-guide-on').addEventListener('change', (e) => updateSelectedField((p) => {
+          p.placement_guide_on = e.target.value || null;
+        }));
+
+        const syncTuck = () => updateSelectedField((p) => {
+          const en = el('ed-tuck-enabled').checked;
+          const off = Number(el('ed-tuck-offset').value || 6);
+          const side = el('ed-tuck-side').value || 'left';
+          p.tuck_line = {
+            enabled: en,
+            offset_mm: off,
+            side,
+            label_ru: `${off} мм`,
+            label_en: `tuck ${off} mm`,
+          };
+          el('tuck-opts').style.opacity = en ? '1' : '0.45';
+        });
+        el('ed-tuck-enabled').addEventListener('change', syncTuck);
+        el('ed-tuck-offset').addEventListener('change', syncTuck);
+        el('ed-tuck-side').addEventListener('change', syncTuck);
+
+        el('ed-mirror-pair').addEventListener('change', (e) => updateSelectedField((p) => {
+          p.assembly = p.assembly || {};
+          p.assembly.mirror_pair = e.target.checked;
+        }));
+        el('ed-asm-visible').addEventListener('change', (e) => updateSelectedField((p) => {
+          p.assembly = p.assembly || {};
+          p.assembly.visible = e.target.checked;
+        }));
+
+        el('btn-flip-x').addEventListener('click', () => updateSelectedField((p) => {
+          p.flip_x = !p.flip_x;
+        }));
+
+        el('btn-z-up').addEventListener('click', () => updateSelectedField((p) => {
+          p.assembly = p.assembly || {};
+          p.assembly.z_index = Number(p.assembly.z_index || 10) + 5;
+        }));
+        el('btn-z-down').addEventListener('click', () => updateSelectedField((p) => {
+          p.assembly = p.assembly || {};
+          p.assembly.z_index = Math.max(0, Number(p.assembly.z_index || 10) - 5);
+        }));
+
+        el('btn-dup-part').addEventListener('click', () => {
+          const part = selectedPart();
+          if (!part || !STATE.project) return;
+          const nextNum = Math.max(...STATE.project.parts.map((x) => x.number), 0) + 1;
+          const clone = JSON.parse(JSON.stringify(part));
+          clone.id = `part_${String(nextNum).padStart(2, '0')}_${Math.random().toString(36).slice(2, 5)}`;
+          clone.number = nextNum;
+          clone.name_ru = `${part.name_ru} (копия)`;
+          clone.name_en = `${part.name_en} (copy)`;
+          clone.sheet.x_mm = Math.min(180, (part.sheet?.x_mm || 100) + 14);
+          clone.sheet.y_mm = Math.min(200, (part.sheet?.y_mm || 100) + 14);
+          clone.assembly.x_mm = (part.assembly?.x_mm || 105) + 12;
+          clone.assembly.z_index = (part.assembly?.z_index || 10) + 2;
+          STATE.project.parts.push(clone);
+          STATE.selectedId = clone.id;
+          renderPartEditor();
+          scheduleValidate(50);
+        });
+
+        el('btn-del-part').addEventListener('click', () => {
+          const part = selectedPart();
+          if (!part || !STATE.project) return;
+          STATE.project.parts = STATE.project.parts.filter((x) => x.id !== part.id);
+          STATE.project.parts.forEach((x, idx) => { x.number = idx + 1; });
+          STATE.selectedId = STATE.project.parts[0]?.id || null;
+          renderPartEditor();
+          scheduleValidate(50);
+        });
+
+        // Авто-раскладка A4
+        el('btn-auto-layout').addEventListener('click', async () => {
+          if (!STATE.project) return;
+          try {
+            const res = await api('/api/auto-layout', 'POST', { project: STATE.project });
+            applyServerState(res);
+          } catch (err) {
+            alert('Ошибка авто-раскладки: ' + err.message);
+          }
+        });
+
+        // Экспорт PDF A4 (1:1)
+        el('btn-export-pdf').addEventListener('click', async () => {
+          if (!STATE.project) return;
+          const btn = el('btn-export-pdf');
+          btn.disabled = true;
+          btn.textContent = 'Сборка PDF...';
+          try {
+            const res = await api('/api/export-pdf', 'POST', {
+              project: STATE.project,
+              out_dir: el('inp-out-dir').value.trim(),
+              pdf_name: el('inp-pdf-name').value.trim(),
+            });
+            STATE.validation = res.validation;
+            renderValidationBanner();
+            const banner = el('export-banner');
+            const kb = (res.pdf_size_bytes / 1024).toFixed(1);
+            el('export-msg').textContent = `Сохранено: ${res.pdf_path} (${kb} КБ) + preview.png`;
+            el('link-open-pdf').href = res.pdf_url;
+            el('link-open-preview').href = res.preview_url;
+            banner.classList.add('show');
+          } catch (err) {
+            alert('Ошибка сохранения PDF: ' + err.message);
+          } finally {
+            btn.disabled = false;
+            btn.textContent = 'Сохранить PDF A4 (1:1)';
+          }
+        });
+      }
+
+      async function boot() {
+        bindUI();
+        try {
+          const info = await api('/api/info');
+          el('studio-version').textContent = info.version || 'v1.0.0';
+          STATE.feltPresets = info.felt_presets || [];
+          renderSwatches();
+
+          const data = await api('/api/project');
+          applyServerState(data);
+        } catch (err) {
+          alert('Ошибка подключения к локальному серверу Studio: ' + err.message);
+        }
+      }
+
+      boot();
+    })();
+  </script>
+</body>
+</html>
