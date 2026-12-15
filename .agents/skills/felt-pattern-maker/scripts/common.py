@@ -1106,8 +1106,9 @@ def auto_layout_sheet(
     cache: Optional[Dict[str, Dict[str, Any]]] = None,
 ) -> Dict[str, Any]:
     """
-    Аккуратная полочная (shelf) раскладка всех деталей внутри рабочей зоны A4,
-    учитывающая ширину и высоту двуязычных подписей и безопасные поля >= 12 мм.
+    Компактная полочная раскладка (First-Fit Decreasing Height) всех деталей
+    внутри безопасной области A4 с учётом размеров двуязычных подписей,
+    контрольного квадрата 50×50 мм (слева снизу) и памятки/схемы сборки (справа снизу).
     """
     if cache is None:
         cache = {}
@@ -1115,9 +1116,14 @@ def auto_layout_sheet(
     if not parts:
         return project
 
-    wx1, wy1, wx2, wy2 = WORK_AREA_BOX
-    gap_x = 8.0
-    gap_y = 8.0
+    wx1, wy1, wx2, _ = WORK_AREA_BOX
+    ts_limit_x = TEST_SQUARE_BOX[2] + 1.0  # правее контрольного квадрата (67.5 мм)
+    bottom_left_limit = TEST_SQUARE_BOX[1] - 1.5   # 214.0 мм (над «Проверка масштаба / Scale»)
+    bottom_right_limit = NOTES_BOX[1] - 1.5        # 219.5 мм (над Памяткой и Схемой сборки)
+
+    def _bottom_limit_for(x1: float, x2: float) -> float:
+        _ = x2
+        return bottom_left_limit if x1 < ts_limit_x else bottom_right_limit
 
     # Считаем габариты каждой детали и её подписи с учётом текущего scale и поворота на листе
     items: List[Tuple[Dict[str, Any], float, float, float, float, float]] = []
@@ -1132,32 +1138,81 @@ def auto_layout_sheet(
         bh = by2 - by1
         lbl = compute_part_label_info(project, p, (bx1, by1, bx2, by2))
         lbl_w = lbl["bbox"][2] - lbl["bbox"][0]
-        slot_w = bw if lbl["inside"] else max(bw, lbl_w + 3.0)
+        slot_w = bw if lbl["inside"] else max(bw + 2.0, lbl_w + 1.0)
         extra_bottom = 0.0 if lbl["inside"] else 13.5
         tuck = p.get("tuck_line") or {}
         extra_top = 4.0 if (tuck.get("enabled") and tuck.get("side") == "top") else 1.5
         items.append((p, bw, bh, slot_w, extra_top, extra_bottom))
 
-    # Сортируем от более высоких к более низким — полочная упаковка получается плотнее
-    items.sort(key=lambda it: (it[2] + it[5], it[3]), reverse=True)
+    # Сортируем по убыванию полной высоты слота, затем по ширине
+    items.sort(key=lambda it: (it[2] + it[4] + it[5], it[3]), reverse=True)
 
-    cur_x = wx1
-    cur_y = wy1
-    row_h = 0.0
-    for p, bw, bh, slot_w, extra_top, extra_bottom in items:
-        slot_h = bh + extra_top + extra_bottom
-        if cur_x > wx1 and (cur_x + slot_w > wx2):
-            cur_x = wx1
-            cur_y += row_h + gap_y
-            row_h = 0.0
-        cx = cur_x + slot_w / 2.0
-        cy = cur_y + extra_top + bh / 2.0
+    def _pack(gap_x: float, gap_y: float, start_y: float) -> Tuple[bool, List[Tuple[Dict[str, Any], float, float]]]:
+        # Полка: {"y": float, "h": float, "cur_x": float, "max_x": float}
+        shelves: List[Dict[str, float]] = []
+        placed: List[Tuple[Dict[str, Any], float, float]] = []
+        all_ok = True
+
+        for p, bw, bh, slot_w, extra_top, extra_bottom in items:
+            slot_h = bh + extra_top + extra_bottom
+            chosen_x: Optional[float] = None
+            chosen_y: Optional[float] = None
+
+            # 1. Ищем первую подходящую уже открытую полку (FFDH)
+            for sh in shelves:
+                cand_x = sh["cur_x"]
+                if cand_x + slot_w <= sh["max_x"]:
+                    lim = _bottom_limit_for(cand_x, cand_x + slot_w)
+                    if sh["y"] + slot_h <= lim:
+                        chosen_x = cand_x
+                        chosen_y = sh["y"]
+                        sh["cur_x"] = cand_x + slot_w + gap_x
+                        sh["h"] = max(sh["h"], slot_h)
+                        break
+                # Если не прошло слева от контрольного квадрата по высоте, пробуем правее ts_limit_x на этой же полке
+                if cand_x < ts_limit_x:
+                    rx = ts_limit_x
+                    if rx + slot_w <= sh["max_x"] and sh["y"] + slot_h <= bottom_right_limit:
+                        chosen_x = rx
+                        chosen_y = sh["y"]
+                        sh["cur_x"] = rx + slot_w + gap_x
+                        sh["h"] = max(sh["h"], slot_h)
+                        break
+
+            # 2. Открываем новую полку
+            if chosen_x is None or chosen_y is None:
+                new_y = (shelves[-1]["y"] + shelves[-1]["h"] + gap_y) if shelves else start_y
+                start_x = wx1
+                if new_y + slot_h > bottom_left_limit and (ts_limit_x + slot_w <= wx2) and (new_y + slot_h <= bottom_right_limit):
+                    start_x = ts_limit_x
+                if new_y + slot_h > _bottom_limit_for(start_x, start_x + slot_w):
+                    all_ok = False
+                shelves.append({
+                    "y": new_y,
+                    "h": slot_h,
+                    "cur_x": start_x + slot_w + gap_x,
+                    "max_x": wx2,
+                })
+                chosen_x = start_x
+                chosen_y = new_y
+
+            cx = chosen_x + slot_w / 2.0
+            cy = chosen_y + extra_top + bh / 2.0
+            placed.append((p, round(cx, 2), round(cy, 2)))
+
+        return all_ok, placed
+
+    ok, best_placed = _pack(gap_x=5.0, gap_y=5.0, start_y=wy1)
+    if not ok:
+        ok2, compact_placed = _pack(gap_x=3.0, gap_y=3.0, start_y=34.0)
+        if ok2 or len(compact_placed) == len(best_placed):
+            best_placed = compact_placed
+
+    for p, cx, cy in best_placed:
         if "sheet" not in p:
             p["sheet"] = {}
-        p["sheet"]["x_mm"] = round(cx, 2)
-        p["sheet"]["y_mm"] = round(cy, 2)
-        cur_x += slot_w + gap_x
-        row_h = max(row_h, slot_h)
+        p["sheet"]["x_mm"] = cx
+        p["sheet"]["y_mm"] = cy
 
     return project
 

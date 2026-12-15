@@ -6,7 +6,7 @@ cd /d "%~dp0"
 set "SKILL_DIR=%~dp0.."
 
 echo ============================================================
-echo   CraftyNook Pattern Studio (felt-pattern-maker v1.0.0)
+echo   CraftyNook Pattern Studio (felt-pattern-maker v1.0.1)
 echo ============================================================
 echo.
 

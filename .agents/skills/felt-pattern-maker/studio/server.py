@@ -22,7 +22,7 @@ from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any, Dict, List, Optional
-from urllib.parse import parse_qs, unquote, urlparse
+from urllib.parse import parse_qs, quote, unquote, urlparse
 
 STUDIO_DIR = Path(__file__).resolve().parent
 SKILL_DIR = STUDIO_DIR.parent
@@ -68,6 +68,7 @@ class StudioState:
         self.workspace_dir.mkdir(parents=True, exist_ok=True)
         (self.workspace_dir / "parts").mkdir(parents=True, exist_ok=True)
         (self.workspace_dir / "uploads").mkdir(parents=True, exist_ok=True)
+        self.last_export_dir: Optional[Path] = None
 
         if initial_project_path and initial_project_path.is_file():
             self.project_dir = initial_project_path.parent.resolve()
@@ -225,6 +226,11 @@ class StudioHandler(BaseHTTPRequestHandler):
             self._send_file(STUDIO_DIR / "index.html", "text/html")
             return
 
+        if path == "/favicon.ico":
+            self.send_response(HTTPStatus.NO_CONTENT)
+            self.end_headers()
+            return
+
         if path == "/api/info":
             self._send_json({
                 "version": SKILL_VERSION,
@@ -266,6 +272,7 @@ class StudioHandler(BaseHTTPRequestHandler):
                     target.is_relative_to(REPO_ROOT)
                     or target.is_relative_to(state.workspace_dir)
                     or target.is_relative_to(state.project_dir)
+                    or (state.last_export_dir is not None and target.is_relative_to(state.last_export_dir))
                 )
             if not allowed:
                 self.send_error(HTTPStatus.FORBIDDEN, "Path outside workspace/repo")
@@ -437,6 +444,7 @@ class StudioHandler(BaseHTTPRequestHandler):
                     if not pdf_name.lower().endswith(".pdf"):
                         pdf_name += ".pdf"
                     out_dir = _resolve_output_dir(out_dir_raw, state.project_dir / "patterns")
+                    state.last_export_dir = out_dir
                     out_pdf = out_dir / pdf_name
                     out_preview = out_dir / (out_cfg.get("preview_name") or "preview.png")
 
@@ -446,8 +454,8 @@ class StudioHandler(BaseHTTPRequestHandler):
                         out_preview=out_preview,
                         strict=False,
                     )
-                    res["pdf_url"] = f"/api/file?path={res['pdf_path']}"
-                    res["preview_url"] = f"/api/file?path={res['preview_path']}&t={os.urandom(3).hex()}"
+                    res["pdf_url"] = f"/api/file?path={quote(res['pdf_path'], safe='')}"
+                    res["preview_url"] = f"/api/file?path={quote(res['preview_path'], safe='')}&t={os.urandom(3).hex()}"
                 self._send_json(res)
                 return
 
