@@ -1035,21 +1035,78 @@ def compute_placement_guides_on_parent(
 # Размещение подписей, авто-раскладка и валидация границ A4
 # ============================================================================
 
+def get_part_sheet_placements(part: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """
+    Возвращает все размещения детали на листе A4:
+    основное `part["sheet"]` + необязательные парные/зеркальные копии `part["sheet_copies"]`.
+    """
+    sh = part.get("sheet") or {}
+    base_flip = bool(part.get("flip_x", False))
+    tuck = part.get("tuck_line") or {}
+    base_side = str(tuck.get("side") or "left")
+
+    placements = [{
+        "x_mm": float(sh.get("x_mm", 105.0)),
+        "y_mm": float(sh.get("y_mm", 120.0)),
+        "rotation_deg": float(sh.get("rotation_deg", 0.0)),
+        "flip_x": base_flip,
+        "tuck_side": base_side,
+        "is_copy": False,
+    }]
+
+    for cp in part.get("sheet_copies") or []:
+        c_flip = bool(cp.get("flip_x", base_flip))
+        if "tuck_side" in cp and cp["tuck_side"]:
+            c_side = str(cp["tuck_side"])
+        elif c_flip != base_flip and base_side in ("left", "right"):
+            c_side = "right" if base_side == "left" else "left"
+        else:
+            c_side = base_side
+        placements.append({
+            "x_mm": float(cp.get("x_mm", sh.get("x_mm", 105.0))),
+            "y_mm": float(cp.get("y_mm", sh.get("y_mm", 120.0))),
+            "rotation_deg": float(cp.get("rotation_deg", sh.get("rotation_deg", 0.0))),
+            "flip_x": c_flip,
+            "tuck_side": c_side,
+            "is_copy": True,
+        })
+    return placements
+
+
 def compute_part_label_info(
     project: Dict[str, Any],
     part: Dict[str, Any],
     bbox_mm: Tuple[float, float, float, float],
-) -> Dict[str, Any]:
+) -> Optional[Dict[str, Any]]:
     """
-    Возвращает текст и габаритный прямоугольник двуязычной подписи (RU/EN).
+    Возвращает текст и габаритный прямоугольник двуязычной подписи (RU/EN) или None при hide_sheet_label.
     Крупные детали (>= 64 x 56 мм) без пунктирной разметки внутри получают подпись по центру внутри;
-    остальные детали — аккуратную подпись снизу.
+    остальные детали (включая пары из sheet_copies) — общую подпись снизу.
     """
+    if part.get("hide_sheet_label"):
+        return None
+
     x1, y1, x2, y2 = bbox_mm
     bw = x2 - x1
     bh = y2 - y1
     cx = (x1 + x2) / 2.0
     cy = (y1 + y2) / 2.0
+
+    ovr = part.get("label_override")
+    if isinstance(ovr, dict) and ovr.get("lines"):
+        lines = [str(ln) for ln in ovr["lines"]]
+        ocx = float(ovr.get("cx_mm", cx))
+        otop = float(ovr.get("top_y_mm", y2 + 4.2))
+        inside_ovr = bool(ovr.get("inside", False))
+        max_chars = max((len(ln) for ln in lines), default=12)
+        est_w = max(24.0, min(72.0, max_chars * 1.45))
+        return {
+            "inside": inside_ovr,
+            "cx_mm": ocx,
+            "top_y_mm": otop,
+            "lines": lines,
+            "bbox": (ocx - est_w / 2.0, otop - 2.6, ocx + est_w / 2.0, otop + max(8.0, len(lines) * 3.6)),
+        }
 
     num = part.get("number", 1)
     name_ru = (part.get("name_ru") or f"Деталь {num}").strip()
@@ -1069,7 +1126,8 @@ def compute_part_label_info(
         ch.get("placement_guide_on") == part["id"] and ch.get("assembly", {}).get("visible", True)
         for ch in project.get("parts", [])
     )
-    inside = (bw >= 64.0 and bh >= 56.0 and not has_internal_guide)
+    has_copies = bool(part.get("sheet_copies"))
+    inside = (bw >= 64.0 and bh >= 56.0 and not has_internal_guide and not has_copies)
 
     max_chars = max(len(line1), len(line2), len(line3))
     est_w = max(24.0, min(68.0, max_chars * 1.45))
@@ -1125,40 +1183,63 @@ def auto_layout_sheet(
         _ = x2
         return bottom_left_limit if x1 < ts_limit_x else bottom_right_limit
 
-    # Считаем габариты каждой детали и её подписи с учётом текущего scale и поворота на листе
-    items: List[Tuple[Dict[str, Any], float, float, float, float, float]] = []
+    # Считаем габариты каждой детали (включая копии sheet_copies) и её подписи
+    items: List[Tuple[Dict[str, Any], float, float, float, float, float, float, float]] = []
     for p in parts:
         data = get_part_base_subpaths(project, p, base_dir=base_dir, cache=cache)
         sc = float(p.get("scale", 1.0))
-        rot = float(p.get("sheet", {}).get("rotation_deg", 0.0))
-        fl = bool(p.get("flip_x", False))
-        xform = transform_subpaths(data["subpaths"], scale=sc, rotation_deg=rot, flip_x=fl)
-        bx1, by1, bx2, by2 = compute_bbox(xform)
+        placements = get_part_sheet_placements(p)
+        bx1, by1 = float("inf"), float("inf")
+        bx2, by2 = float("-inf"), float("-inf")
+        for pl in placements:
+            xform = transform_subpaths(
+                data["subpaths"],
+                scale=sc,
+                rotation_deg=pl["rotation_deg"],
+                flip_x=pl["flip_x"],
+                tx=pl["x_mm"],
+                ty=pl["y_mm"],
+            )
+            px1, py1, px2, py2 = compute_bbox(xform)
+            bx1 = min(bx1, px1)
+            by1 = min(by1, py1)
+            bx2 = max(bx2, px2)
+            by2 = max(by2, py2)
         bw = bx2 - bx1
         bh = by2 - by1
+        main_x = placements[0]["x_mm"]
+        main_y = placements[0]["y_mm"]
+        group_cx = (bx1 + bx2) / 2.0
+        group_cy = (by1 + by2) / 2.0
+
         lbl = compute_part_label_info(project, p, (bx1, by1, bx2, by2))
-        lbl_w = lbl["bbox"][2] - lbl["bbox"][0]
-        slot_w = bw if lbl["inside"] else max(bw + 2.0, lbl_w + 1.0)
-        extra_bottom = 0.0 if lbl["inside"] else 13.5
+        if lbl is None:
+            slot_w = bw + 2.0
+            extra_bottom = 2.0
+            inside = False
+        else:
+            lbl_w = lbl["bbox"][2] - lbl["bbox"][0]
+            inside = bool(lbl["inside"])
+            slot_w = bw if inside else max(bw + 2.0, lbl_w + 1.0)
+            extra_bottom = 0.0 if inside else 13.5
+
         tuck = p.get("tuck_line") or {}
-        extra_top = 4.0 if (tuck.get("enabled") and tuck.get("side") == "top") else 1.5
-        items.append((p, bw, bh, slot_w, extra_top, extra_bottom))
+        extra_top = 4.0 if (tuck.get("enabled") and (tuck.get("side") == "top" or tuck.get("callout"))) else 1.5
+        items.append((p, bw, bh, slot_w, extra_top, extra_bottom, main_x - group_cx, main_y - group_cy))
 
     # Сортируем по убыванию полной высоты слота, затем по ширине
     items.sort(key=lambda it: (it[2] + it[4] + it[5], it[3]), reverse=True)
 
     def _pack(gap_x: float, gap_y: float, start_y: float) -> Tuple[bool, List[Tuple[Dict[str, Any], float, float]]]:
-        # Полка: {"y": float, "h": float, "cur_x": float, "max_x": float}
         shelves: List[Dict[str, float]] = []
         placed: List[Tuple[Dict[str, Any], float, float]] = []
         all_ok = True
 
-        for p, bw, bh, slot_w, extra_top, extra_bottom in items:
+        for p, bw, bh, slot_w, extra_top, extra_bottom, off_x, off_y in items:
             slot_h = bh + extra_top + extra_bottom
             chosen_x: Optional[float] = None
             chosen_y: Optional[float] = None
 
-            # 1. Ищем первую подходящую уже открытую полку (FFDH)
             for sh in shelves:
                 cand_x = sh["cur_x"]
                 if cand_x + slot_w <= sh["max_x"]:
@@ -1169,7 +1250,6 @@ def auto_layout_sheet(
                         sh["cur_x"] = cand_x + slot_w + gap_x
                         sh["h"] = max(sh["h"], slot_h)
                         break
-                # Если не прошло слева от контрольного квадрата по высоте, пробуем правее ts_limit_x на этой же полке
                 if cand_x < ts_limit_x:
                     rx = ts_limit_x
                     if rx + slot_w <= sh["max_x"] and sh["y"] + slot_h <= bottom_right_limit:
@@ -1179,7 +1259,6 @@ def auto_layout_sheet(
                         sh["h"] = max(sh["h"], slot_h)
                         break
 
-            # 2. Открываем новую полку
             if chosen_x is None or chosen_y is None:
                 new_y = (shelves[-1]["y"] + shelves[-1]["h"] + gap_y) if shelves else start_y
                 start_x = wx1
@@ -1196,9 +1275,9 @@ def auto_layout_sheet(
                 chosen_x = start_x
                 chosen_y = new_y
 
-            cx = chosen_x + slot_w / 2.0
-            cy = chosen_y + extra_top + bh / 2.0
-            placed.append((p, round(cx, 2), round(cy, 2)))
+            gcx = chosen_x + slot_w / 2.0
+            gcy = chosen_y + extra_top + bh / 2.0
+            placed.append((p, round(gcx + off_x, 2), round(gcy + off_y, 2)))
 
         return all_ok, placed
 
@@ -1211,8 +1290,15 @@ def auto_layout_sheet(
     for p, cx, cy in best_placed:
         if "sheet" not in p:
             p["sheet"] = {}
+        old_x = float(p["sheet"].get("x_mm", cx))
+        old_y = float(p["sheet"].get("y_mm", cy))
+        dx = round(cx - old_x, 2)
+        dy = round(cy - old_y, 2)
         p["sheet"]["x_mm"] = cx
         p["sheet"]["y_mm"] = cy
+        for cp in p.get("sheet_copies") or []:
+            cp["x_mm"] = round(float(cp.get("x_mm", old_x)) + dx, 2)
+            cp["y_mm"] = round(float(cp.get("y_mm", old_y)) + dy, 2)
 
     return project
 
@@ -1233,7 +1319,7 @@ def validate_layout(
 ) -> Dict[str, Any]:
     """
     Проверяет лист A4 на соответствие швейному стандарту CraftyNook Home:
-      1) Выход деталей и подписей за безопасные поля >= 12 мм.
+      1) Выход деталей (включая sheet_copies) и подписей за безопасные поля >= 12 мм.
       2) Наложение деталей друг на друга (по точной растровой маске 2 px/mm).
       3) Наложение деталей на шапку, контрольный квадрат 50x50, памятку, схему сборки и подвал.
       4) Наложение текстовых подписей на соседние детали и блоки.
@@ -1269,24 +1355,43 @@ def validate_layout(
     safe_x1, safe_y1 = SAFE_MARGIN_MM, SAFE_MARGIN_MM
     safe_x2, safe_y2 = PAGE_W_MM - SAFE_MARGIN_MM, PAGE_H_MM - SAFE_MARGIN_MM
 
-    part_masks: List[Tuple[Dict[str, Any], np.ndarray, Tuple[float, float, float, float], Dict[str, Any]]] = []
+    part_masks: List[Tuple[Dict[str, Any], np.ndarray, Tuple[float, float, float, float], Optional[Dict[str, Any]]]] = []
 
     for part in project.get("parts", []):
         pid = part["id"]
         num = part.get("number", pid)
         name_ru = part.get("name_ru", f"Деталь {num}")
-        sh = part.get("sheet", {})
         data = get_part_base_subpaths(project, part, base_dir=base_dir, cache=cache)
         sc = float(part.get("scale", 1.0))
-        rot = float(sh.get("rotation_deg", 0.0))
-        fl = bool(part.get("flip_x", False))
-        cx = float(sh.get("x_mm", 105.0))
-        cy = float(sh.get("y_mm", 120.0))
 
-        xf_subs = transform_subpaths(data["subpaths"], scale=sc, rotation_deg=rot, flip_x=fl, tx=cx, ty=cy)
-        bx1, by1, bx2, by2 = compute_bbox(xf_subs, steps_per_seg=12)
+        placements = get_part_sheet_placements(part)
+        pmask = np.zeros((mask_h, mask_w), dtype=np.uint8)
+        comb_x1, comb_y1 = float("inf"), float("inf")
+        comb_x2, comb_y2 = float("-inf"), float("-inf")
+        margin_bad = False
 
-        if bx1 < safe_x1 - 0.1 or by1 < safe_y1 - 0.1 or bx2 > safe_x2 + 0.1 or by2 > safe_y2 + 0.1:
+        for pl in placements:
+            xf_subs = transform_subpaths(
+                data["subpaths"],
+                scale=sc,
+                rotation_deg=pl["rotation_deg"],
+                flip_x=pl["flip_x"],
+                tx=pl["x_mm"],
+                ty=pl["y_mm"],
+            )
+            bx1, by1, bx2, by2 = compute_bbox(xf_subs, steps_per_seg=12)
+            comb_x1 = min(comb_x1, bx1)
+            comb_y1 = min(comb_y1, by1)
+            comb_x2 = max(comb_x2, bx2)
+            comb_y2 = max(comb_y2, by2)
+            if bx1 < safe_x1 - 0.1 or by1 < safe_y1 - 0.1 or bx2 > safe_x2 + 0.1 or by2 > safe_y2 + 0.1:
+                margin_bad = True
+
+            for poly in sample_subpaths(xf_subs, steps_per_seg=12):
+                arr = np.round(np.array(poly, dtype=np.float32) * px_per_mm).astype(np.int32)
+                cv2.fillPoly(pmask, [arr], 1)
+
+        if margin_bad:
             problem_ids.add(pid)
             issues.append({
                 "severity": "error",
@@ -1294,12 +1399,6 @@ def validate_layout(
                 "part_ids": [pid],
                 "message": f"Деталь №{num} («{name_ru}») выходит за безопасные поля A4 (минимум 12 мм от края).",
             })
-
-        # Маска детали с 1.5 мм защитным полем? Для пересечения деталей считаем точный контур
-        pmask = np.zeros((mask_h, mask_w), dtype=np.uint8)
-        for poly in sample_subpaths(xf_subs, steps_per_seg=12):
-            arr = np.round(np.array(poly, dtype=np.float32) * px_per_mm).astype(np.int32)
-            cv2.fillPoly(pmask, [arr], 1)
 
         # Проверка на пересечение с фиксированными блоками
         for bname, _, rmask in reserved_masks:
@@ -1312,27 +1411,28 @@ def validate_layout(
                     "message": f"Деталь №{num} («{name_ru}») наезжает на «{bname}».",
                 })
 
-        lbl = compute_part_label_info(project, part, (bx1, by1, bx2, by2))
-        lx1, ly1, lx2, ly2 = lbl["bbox"]
-        if lx1 < safe_x1 - 0.5 or ly1 < safe_y1 - 0.5 or lx2 > safe_x2 + 0.5 or ly2 > safe_y2 + 0.5:
-            problem_ids.add(pid)
-            issues.append({
-                "severity": "warning",
-                "type": "label_margin",
-                "part_ids": [pid],
-                "message": f"Подпись детали №{num} («{name_ru}») подходит слишком близко к краю листа (< 12 мм).",
-            })
-        for bname, bbox in reserved_blocks:
-            if _boxes_overlap(lbl["bbox"], bbox, pad=0.5):
+        lbl = compute_part_label_info(project, part, (comb_x1, comb_y1, comb_x2, comb_y2))
+        if lbl is not None:
+            lx1, ly1, lx2, ly2 = lbl["bbox"]
+            if lx1 < safe_x1 - 0.5 or ly1 < safe_y1 - 0.5 or lx2 > safe_x2 + 0.5 or ly2 > safe_y2 + 0.5:
                 problem_ids.add(pid)
                 issues.append({
-                    "severity": "error",
-                    "type": "label_reserved_overlap",
+                    "severity": "warning",
+                    "type": "label_margin",
                     "part_ids": [pid],
-                    "message": f"Подпись детали №{num} («{name_ru}») наезжает на «{bname}».",
+                    "message": f"Подпись детали №{num} («{name_ru}») подходит слишком близко к краю листа (< 12 мм).",
                 })
+            for bname, bbox in reserved_blocks:
+                if _boxes_overlap(lbl["bbox"], bbox, pad=0.5):
+                    problem_ids.add(pid)
+                    issues.append({
+                        "severity": "error",
+                        "type": "label_reserved_overlap",
+                        "part_ids": [pid],
+                        "message": f"Подпись детали №{num} («{name_ru}») наезжает на «{bname}».",
+                    })
 
-        part_masks.append((part, pmask, (bx1, by1, bx2, by2), lbl))
+        part_masks.append((part, pmask, (comb_x1, comb_y1, comb_x2, comb_y2), lbl))
 
     # Попарное пересечение деталей и подписей
     n = len(part_masks)
@@ -1354,8 +1454,7 @@ def validate_layout(
                             f"накладывается на деталь №{p2.get('number')} («{p2.get('name_ru')}»)."
                         ),
                     })
-            # Проверка наложения подписи одной детали на контур другой
-            if not lbl1["inside"]:
+            if lbl1 is not None and not lbl1["inside"]:
                 lmask1 = _draw_box_mask(lbl1["bbox"])
                 if np.any(lmask1 & m2):
                     problem_ids.add(p1["id"])
@@ -1365,7 +1464,7 @@ def validate_layout(
                         "part_ids": [p1["id"], p2["id"]],
                         "message": f"Подпись детали №{p1.get('number')} задевает деталь №{p2.get('number')}.",
                     })
-            if not lbl2["inside"]:
+            if lbl2 is not None and not lbl2["inside"]:
                 lmask2 = _draw_box_mask(lbl2["bbox"])
                 if np.any(lmask2 & m1):
                     problem_ids.add(p2["id"])
@@ -1375,7 +1474,7 @@ def validate_layout(
                         "part_ids": [p2["id"], p1["id"]],
                         "message": f"Подпись детали №{p2.get('number')} задевает деталь №{p1.get('number')}.",
                     })
-            if _boxes_overlap(lbl1["bbox"], lbl2["bbox"], pad=0.0):
+            if lbl1 is not None and lbl2 is not None and _boxes_overlap(lbl1["bbox"], lbl2["bbox"], pad=0.0):
                 problem_ids.add(p1["id"])
                 problem_ids.add(p2["id"])
                 issues.append({

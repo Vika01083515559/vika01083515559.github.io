@@ -41,6 +41,7 @@ from common import (  # noqa: E402
     compute_placement_guides_on_parent,
     compute_tuck_segments,
     get_part_base_subpaths,
+    get_part_sheet_placements,
     load_svg_subpaths_mm,
     make_default_project,
     subpaths_to_svg_d,
@@ -118,29 +119,45 @@ def _enrich_project(project_data: Dict[str, Any], base_dir: Path) -> Dict[str, A
         try:
             data = get_part_base_subpaths(out, part, base_dir=base_dir, cache=cache)
             sc = float(part.get("scale", 1.0))
-            fl = bool(part.get("flip_x", False))
-            sh = part.get("sheet", {})
-            rot = float(sh.get("rotation_deg", 0.0))
-            cx = float(sh.get("x_mm", 105.0))
-            cy = float(sh.get("y_mm", 120.0))
-
-            local_scaled = transform_subpaths(data["subpaths"], scale=sc, flip_x=fl)
-            xf_subs = transform_subpaths(local_scaled, rotation_deg=rot, tx=cx, ty=cy)
-            bbox_mm = compute_bbox(xf_subs, steps_per_seg=12)
-            lbl = compute_part_label_info(out, part, bbox_mm)
-
             tuck = part.get("tuck_line") or {}
-            tuck_segs: List[List[List[float]]] = []
-            if tuck.get("enabled"):
-                segs = compute_tuck_segments(
-                    local_scaled,
-                    str(tuck.get("side") or "left"),
-                    float(tuck.get("offset_mm") or 6.0),
-                )
-                tuck_segs = [[[a[0], a[1]], [b[0], b[1]]] for a, b in segs]
-
             guides = compute_placement_guides_on_parent(out, part, base_dir=base_dir, cache=cache)
             guide_ds = [subpaths_to_svg_d(g, precision=3) for g in guides]
+
+            all_xf = []
+            placements_geom = []
+            first_tuck_segs: List[List[List[float]]] = []
+            for idx_pl, pl in enumerate(get_part_sheet_placements(part)):
+                fl = bool(pl["flip_x"])
+                rot = float(pl["rotation_deg"])
+                cx = float(pl["x_mm"])
+                cy = float(pl["y_mm"])
+                local_scaled = transform_subpaths(data["subpaths"], scale=sc, flip_x=fl)
+                xf_subs = transform_subpaths(local_scaled, rotation_deg=rot, tx=cx, ty=cy)
+                all_xf.extend(xf_subs)
+
+                tuck_segs: List[List[List[float]]] = []
+                if tuck.get("enabled"):
+                    side = str(pl.get("tuck_side") or tuck.get("side") or "left")
+                    segs = compute_tuck_segments(
+                        local_scaled,
+                        side,
+                        float(tuck.get("offset_mm") or 6.0),
+                    )
+                    tuck_segs = [[[a[0], a[1]], [b[0], b[1]]] for a, b in segs]
+                if idx_pl == 0:
+                    first_tuck_segs = tuck_segs
+
+                placements_geom.append({
+                    "x_mm": cx,
+                    "y_mm": cy,
+                    "rotation_deg": rot,
+                    "flip_x": fl,
+                    "is_copy": bool(pl.get("is_copy", False)),
+                    "tuck_segments_local": tuck_segs,
+                })
+
+            bbox_mm = compute_bbox(all_xf, steps_per_seg=12)
+            lbl = compute_part_label_info(out, part, bbox_mm)
 
             part["_geom"] = {
                 "d_centered": subpaths_to_svg_d(data["subpaths"], precision=3),
@@ -148,7 +165,8 @@ def _enrich_project(project_data: Dict[str, Any], base_dir: Path) -> Dict[str, A
                 "height_mm": data["height_mm"],
                 "scaled_w_mm": round(data["width_mm"] * sc, 2),
                 "scaled_h_mm": round(data["height_mm"] * sc, 2),
-                "tuck_segments_local": tuck_segs,
+                "tuck_segments_local": first_tuck_segs,
+                "placements": placements_geom,
                 "guide_ds_local": guide_ds,
                 "label_info": lbl,
             }

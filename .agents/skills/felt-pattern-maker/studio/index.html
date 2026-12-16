@@ -406,7 +406,7 @@
     <header class="topbar">
       <div class="brand">
         <h1>CraftyNook Pattern Studio</h1>
-        <span class="version-badge" id="studio-version">v1.0.1</span>
+        <span class="version-badge" id="studio-version">v1.0.2</span>
         <span class="muted-hint">Цифровой редактор выкроек из фетра A4 (1:1)</span>
       </div>
 
@@ -957,9 +957,48 @@
         }
         const wMm = Number.isFinite(minX) ? maxX - minX : 0;
         const hMm = Number.isFinite(minY) ? maxY - minY : 0;
+        const decor = [];
+        for (const d of (STATE.project?.assembly_decor || [])) {
+          const x0 = Number(d.x_mm || 0), y0 = Number(d.y_mm || 0), rot0 = Number(d.rotation_deg || 0);
+          const vars = [[x0, y0, rot0, false]];
+          if (d.mirror_pair && Math.abs(x0 - axisX) > 0.5) vars.push([2 * axisX - x0, y0, -rot0, true]);
+          for (const [vx, vy, vrot, vm] of vars) {
+            decor.push({ ...d, _vx: vx, _vy: vy, _vrot: vrot, _vm: vm, _z: Number(d.z_index ?? 20) });
+          }
+        }
         const cx = Number.isFinite(minX) ? (minX + maxX) / 2 : 105;
         const cy = Number.isFinite(minY) ? (minY + maxY) / 2 : 145;
-        return { items, wMm, hMm, cx, cy, axisX };
+        return { items, decor, wMm, hMm, cx, cy, axisX };
+      }
+
+      function renderDecorSvgNode(d, strokeScale = 1) {
+        const type = d.type || 'ellipse';
+        const tf = `translate(${d._vx}, ${d._vy}) rotate(${d._vrot})${d._vm ? ' scale(-1, 1)' : ''}`;
+        if (type === 'ellipse') {
+          return svgEl('ellipse', {
+            cx: 0, cy: 0, rx: Number(d.rx_mm || 1), ry: Number(d.ry_mm || 1),
+            transform: tf,
+            fill: d.fill_hex || 'none',
+            stroke: d.stroke_hex || 'none',
+            'stroke-width': d.stroke_hex ? (Number(d.width_pt || 0.75) * 0.35 * strokeScale) : 0,
+          });
+        }
+        const pts = (d.points || []).map((q) => `${q[0]},${q[1]}`).join(' ');
+        if (type === 'polygon') {
+          return svgEl('polygon', {
+            points: pts, transform: tf,
+            fill: d.fill_hex || 'none',
+            stroke: d.stroke_hex || 'none',
+            'stroke-width': d.stroke_hex ? (Number(d.width_pt || 0.75) * 0.35 * strokeScale) : 0,
+            'stroke-linejoin': 'round',
+          });
+        }
+        return svgEl('polyline', {
+          points: pts, transform: tf, fill: 'none',
+          stroke: d.stroke_hex || '#3B2F2F',
+          'stroke-width': Number(d.width_pt || 1.0) * 0.35 * strokeScale,
+          'stroke-linecap': 'round', 'stroke-linejoin': 'round',
+        });
       }
 
       function renderAssemblyCanvas() {
@@ -986,7 +1025,17 @@
           }));
         }
 
-        for (const it of asm.items) {
+        const seq = [
+          ...asm.items.map((it, idx) => ({ z: Number(it.part.assembly?.z_index ?? 10), ord: idx, kind: 'part', it })),
+          ...(asm.decor || []).map((d, idx) => ({ z: d._z, ord: 1000 + idx, kind: 'decor', d })),
+        ].sort((a, b) => (a.z - b.z) || (a.ord - b.ord));
+
+        for (const entry of seq) {
+          if (entry.kind === 'decor') {
+            svg.appendChild(renderDecorSvgNode(entry.d, 1));
+            continue;
+          }
+          const it = entry.it;
           const sx = it.fl ? -it.sc : it.sc;
           const grp = svgEl('g', {
             transform: `translate(${it.x}, ${it.y}) rotate(${it.rot})`,
@@ -1107,7 +1156,16 @@
         if (asm.items.length > 0 && asm.wMm > 0) {
           const fit = Math.min(49 / Math.max(1, asm.wMm), 39 / Math.max(1, asm.hMm), 0.72);
           const asmBox = svgEl('g', { transform: `translate(166.5, 249) scale(${fit}) translate(${-asm.cx}, ${-asm.cy})` });
-          for (const it of asm.items) {
+          const seq = [
+            ...asm.items.map((it, idx) => ({ z: Number(it.part.assembly?.z_index ?? 10), ord: idx, kind: 'part', it })),
+            ...(asm.decor || []).map((d, idx) => ({ z: d._z, ord: 1000 + idx, kind: 'decor', d })),
+          ].sort((a, b) => (a.z - b.z) || (a.ord - b.ord));
+          for (const entry of seq) {
+            if (entry.kind === 'decor') {
+              asmBox.appendChild(renderDecorSvgNode(entry.d, 0.7 / fit));
+              continue;
+            }
+            const it = entry.it;
             const sx = it.fl ? -it.sc : it.sc;
             asmBox.appendChild(svgEl('path', {
               d: it.part._geom.d_centered,
@@ -1128,54 +1186,108 @@
         svg.appendChild(svgEl('text', { x: 198, y: 283.2, 'text-anchor': 'end', 'font-size': 2.5, fill: '#6E5D53' },
           `Только для личного творчества / For personal use only • ${p.version || 'v1.0.0'}`));
 
-        // 4. Детали на листе A4 (1:1)
+        // 4. Детали на листе A4 (1:1), включая sheet_copies
         const errSet = new Set(STATE.validation.problem_part_ids || []);
         for (const part of p.parts || []) {
           const g = part._geom || {};
           if (!g.d_centered) continue;
           const sc = Number(part.scale || 1);
-          const fl = Boolean(part.flip_x);
-          const sx = fl ? -sc : sc;
           const sh = part.sheet || {};
-          const cx = Number(sh.x_mm ?? 105);
-          const cy = Number(sh.y_mm ?? 120);
-          const rot = Number(sh.rotation_deg ?? 0);
+          const placements = (g.placements && g.placements.length) ? g.placements : [{
+            x_mm: Number(sh.x_mm ?? 105),
+            y_mm: Number(sh.y_mm ?? 120),
+            rotation_deg: Number(sh.rotation_deg ?? 0),
+            flip_x: Boolean(part.flip_x),
+            is_copy: false,
+            tuck_segments_local: g.tuck_segments_local || [],
+          }];
 
-          const grp = svgEl('g', {
-            transform: `translate(${cx}, ${cy}) rotate(${rot})`,
-            class: 'draggable-part',
-          });
-          grp.appendChild(svgEl('path', {
-            d: g.d_centered,
-            transform: `scale(${sx}, ${sc})`,
-            fill: part.fill_hex || '#FAF6F0',
-            stroke: errSet.has(part.id) ? '#C0392B' : '#3B2F2F',
-            'stroke-width': errSet.has(part.id) ? 0.85 : 0.55,
-            'stroke-linecap': 'round',
-            'stroke-linejoin': 'round',
-          }));
+          for (const pl of placements) {
+            const fl = Boolean(pl.flip_x);
+            const sx = fl ? -sc : sc;
+            const cx = Number(pl.x_mm ?? 105);
+            const cy = Number(pl.y_mm ?? 120);
+            const rot = Number(pl.rotation_deg ?? 0);
 
-          // Пунктиры разметки глаз / аппликации
-          for (const gd of g.guide_ds_local || []) {
+            const grp = svgEl('g', {
+              transform: `translate(${cx}, ${cy}) rotate(${rot})`,
+              class: pl.is_copy ? '' : 'draggable-part',
+            });
             grp.appendChild(svgEl('path', {
-              d: gd,
-              fill: 'none',
-              stroke: '#7C6858',
-              'stroke-width': 0.35,
-              'stroke-dasharray': '2.2 1.8',
+              d: g.d_centered,
+              transform: `scale(${sx}, ${sc})`,
+              fill: part.fill_hex || '#FAF6F0',
+              stroke: errSet.has(part.id) ? '#C0392B' : '#3B2F2F',
+              'stroke-width': errSet.has(part.id) ? 0.85 : 0.55,
+              'stroke-linecap': 'round',
+              'stroke-linejoin': 'round',
             }));
+
+            // Пунктиры разметки глаз / аппликации
+            for (const gd of g.guide_ds_local || []) {
+              grp.appendChild(svgEl('path', {
+                d: gd,
+                fill: 'none',
+                stroke: '#7C6858',
+                'stroke-width': 0.35,
+                'stroke-dasharray': '2.2 1.8',
+              }));
+            }
+
+            // Вышивка / тонкие линии (рот, носик)
+            for (const emb of part.embroidery || []) {
+              const pts = (emb.points || []).map((q) => `${Number(q[0]) * (fl ? -1 : 1)},${Number(q[1])}`).join(' ');
+              if (!pts) continue;
+              const attrs = {
+                points: pts,
+                fill: 'none',
+                stroke: emb.color || '#3B2F2F',
+                'stroke-width': Number(emb.width_pt || 1.2) * 0.35,
+                'stroke-linecap': 'round',
+                'stroke-linejoin': 'round',
+              };
+              if (emb.dashed) attrs['stroke-dasharray'] = '2.2 1.8';
+              grp.appendChild(svgEl('polyline', attrs));
+            }
+
+            // Пунктиры втачивания
+            for (const seg of pl.tuck_segments_local || []) {
+              grp.appendChild(svgEl('line', {
+                x1: seg[0][0], y1: seg[0][1], x2: seg[1][0], y2: seg[1][1],
+                stroke: '#7C6858', 'stroke-width': 0.38, 'stroke-dasharray': '2.2 1.8',
+              }));
+            }
+
+            // Метки-засечки
+            for (const nt of part.notches || []) {
+              const mx = fl ? -1 : 1;
+              grp.appendChild(svgEl('line', {
+                x1: Number(nt.x1) * mx, y1: Number(nt.y1),
+                x2: Number(nt.x2) * mx, y2: Number(nt.y2),
+                stroke: '#8B623B', 'stroke-width': 0.35,
+              }));
+              if (nt.label) {
+                grp.appendChild(svgEl('text', {
+                  x: Number(nt.x2) * mx, y: Number(nt.y2) + 2.4,
+                  'text-anchor': 'middle', 'font-size': 1.9, fill: '#8B623B', 'pointer-events': 'none',
+                }, String(nt.label)));
+              }
+            }
+
+            if (!pl.is_copy) {
+              grp.addEventListener('pointerdown', (ev) => startDrag(ev, 'sheet', 'move', part));
+            }
+            svg.appendChild(grp);
           }
 
-          // Пунктиры втачивания
-          for (const seg of g.tuck_segments_local || []) {
-            grp.appendChild(svgEl('line', {
-              x1: seg[0][0], y1: seg[0][1], x2: seg[1][0], y2: seg[1][1],
-              stroke: '#7C6858', 'stroke-width': 0.38, 'stroke-dasharray': '2.2 1.8',
-            }));
+          // Выноска у линии втачивания
+          const call = (part.tuck_line?.enabled) ? part.tuck_line.callout : null;
+          if (call && call.text) {
+            svg.appendChild(svgEl('text', {
+              x: Number(call.x_mm), y: Number(call.y_mm),
+              'text-anchor': 'middle', 'font-size': 2.0, fill: '#6E5D53', 'pointer-events': 'none',
+            }, String(call.text)));
           }
-
-          grp.addEventListener('pointerdown', (ev) => startDrag(ev, 'sheet', 'move', part));
-          svg.appendChild(grp);
 
           // Подпись детали
           if (g.label_info) {

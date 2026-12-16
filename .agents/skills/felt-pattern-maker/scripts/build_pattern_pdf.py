@@ -43,6 +43,7 @@ from common import (  # noqa: E402
     Subpath,
     compute_bbox,
     compute_part_label_info,
+    get_part_sheet_placements,
     compute_placement_guides_on_parent,
     compute_tuck_segments,
     find_cyrillic_fonts,
@@ -139,6 +140,52 @@ def _wrap_text(text: str, max_chars: int) -> List[str]:
     return lines
 
 
+def _build_decor_polys(decor: Sequence[Dict[str, Any]], axis_x: float) -> List[Dict[str, Any]]:
+    """
+    Декор сборки из простых геометрических примитивов (ellipse / polygon / line)
+    в мм мира «Сборки игрушки». Органические контуры деталей сюда НЕ входят.
+    Поддержка mirror_pair (зеркально относительно оси симметрии).
+    """
+    out: List[Dict[str, Any]] = []
+    for d in decor:
+        kind = str(d.get("type") or "ellipse")
+        x0, y0 = float(d.get("x_mm", 0.0)), float(d.get("y_mm", 0.0))
+        rot = float(d.get("rotation_deg", 0.0))
+        variants = [(x0, y0, rot, False)]
+        if d.get("mirror_pair") and abs(x0 - axis_x) > 0.5:
+            variants.append((2.0 * axis_x - x0, y0, -rot, True))
+        for vx, vy, vrot, vm in variants:
+            if kind == "ellipse":
+                rx, ry = float(d.get("rx_mm", 1.0)), float(d.get("ry_mm", 1.0))
+                loc = [(rx * math.cos(2 * math.pi * k / 48), ry * math.sin(2 * math.pi * k / 48)) for k in range(48)]
+                closed = True
+            else:
+                loc = [(float(q[0]) * (-1 if vm else 1), float(q[1])) for q in d.get("points", [])]
+                closed = kind == "polygon"
+            if len(loc) < 2:
+                continue
+            a = math.radians(vrot)
+            ca, sa = math.cos(a), math.sin(a)
+            pts = [(vx + lx * ca - ly * sa, vy + lx * sa + ly * ca) for lx, ly in loc]
+            out.append({
+                "pts": pts, "closed": closed,
+                "fill": d.get("fill_hex"), "stroke": d.get("stroke_hex", PALETTE["ink"]),
+                "width_pt": float(d.get("width_pt", 0.75)), "z": int(d.get("z_index", 20)),
+            })
+    return out
+
+
+def _assembly_draw_order(asm_data: Dict[str, Any]) -> List[Tuple[str, Any, Any]]:
+    """Единый порядок отрисовки деталей и декора по z_index."""
+    seq: List[Tuple[int, int, Tuple[str, Any, Any]]] = []
+    for i, (p, subs) in enumerate(asm_data["items"]):
+        seq.append((int(p.get("assembly", {}).get("z_index", 10)), i, ("part", p, subs)))
+    for j, d in enumerate(asm_data.get("decor", [])):
+        seq.append((d["z"], 1000 + j, ("decor", d, None)))
+    seq.sort(key=lambda t: (t[0], t[1]))
+    return [t[2] for t in seq]
+
+
 def _compute_assembly_render_items(
     project: Dict[str, Any],
     base_dir: Optional[Path],
@@ -184,13 +231,23 @@ def _compute_assembly_render_items(
 
     real_w = max(1.0, max_x - min_x)
     real_h = max(1.0, max_y - min_y)
-    cx = (min_x + max_x) / 2.0
-    cy = (min_y + max_y) / 2.0
+
+    # Декор сборки (геометрические примитивы: бант, петелька, румянец, блики)
+    decor_world = _build_decor_polys(project.get("assembly_decor") or [], axis_x)
+    fmin_x, fmin_y, fmax_x, fmax_y = min_x, min_y, max_x, max_y
+    for d in decor_world:
+        for px_, py_ in d["pts"]:
+            fmin_x, fmax_x = min(fmin_x, px_), max(fmax_x, px_)
+            fmin_y, fmax_y = min(fmin_y, py_), max(fmax_y, py_)
+    fit_w = max(1.0, fmax_x - fmin_x)
+    fit_h = max(1.0, fmax_y - fmin_y)
+    cx = (fmin_x + fmax_x) / 2.0
+    cy = (fmin_y + fmax_y) / 2.0
 
     ax1, ay1, ax2, ay2 = ASSEMBLY_BOX
     inner_w = (ax2 - ax1) - 8.0
     inner_h = (ay2 - ay1) - 16.0
-    fit_scale = min(inner_w / real_w, inner_h / real_h, 0.72)
+    fit_scale = min(inner_w / fit_w, inner_h / fit_h, 0.72)
 
     box_cx = (ax1 + ax2) / 2.0
     box_cy = ay1 + 8.5 + inner_h / 2.0
@@ -201,8 +258,15 @@ def _compute_assembly_render_items(
         mapped = transform_subpaths(centered, scale=fit_scale, tx=box_cx, ty=box_cy)
         scaled_items.append((p, mapped))
 
+    decor_mapped = []
+    for d in decor_world:
+        dm = dict(d)
+        dm["pts"] = [((px_ - cx) * fit_scale + box_cx, (py_ - cy) * fit_scale + box_cy) for px_, py_ in d["pts"]]
+        decor_mapped.append(dm)
+
     return {
         "items": scaled_items,
+        "decor": decor_mapped,
         "scale": fit_scale,
         "real_w_mm": real_w,
         "real_h_mm": real_h,
@@ -300,86 +364,121 @@ def _draw_pdf_document(
     c.drawCentredString((hx2 - 15.0) * mm, _rl_y(hy1 + 13.4), "A4 · 1:1")
     c.restoreState()
 
-    # 3. Детали 1:1 на листе
+    # 3. Детали 1:1 на листе (основное размещение + sheet_copies)
     for part in project.get("parts", []):
         data = get_part_base_subpaths(project, part, base_dir=base_dir, cache=cache)
-        sh = part.get("sheet", {})
         sc = float(part.get("scale", 1.0))
-        fl = bool(part.get("flip_x", False))
-        rot = float(sh.get("rotation_deg", 0.0))
-        cx = float(sh.get("x_mm", 105.0))
-        cy = float(sh.get("y_mm", 120.0))
-
-        local_scaled = transform_subpaths(data["subpaths"], scale=sc, flip_x=fl)
-        xf_subs = transform_subpaths(local_scaled, rotation_deg=rot, tx=cx, ty=cy)
-
-        c.saveState()
-        c.setFillColor(_hex_to_rl(part.get("fill_hex", "#FAF6F0")))
-        c.setStrokeColor(col_ink)
-        c.setLineWidth(1.25)
-        c.setLineCap(1)
-        c.setLineJoin(1)
-        _rl_draw_subpaths(c, xf_subs, fill=1, stroke=1)
-
-        # Пунктирная разметка глаз/аппликации (из вкладки «Сборка игрушки»)
         guides = compute_placement_guides_on_parent(project, part, base_dir=base_dir, cache=cache)
-        if guides:
-            c.setStrokeColor(col_guide)
-            c.setLineWidth(0.7)
-            c.setDash(2.2, 1.8)
-            for g_subs in guides:
-                g_xf = transform_subpaths(g_subs, rotation_deg=rot, tx=cx, ty=cy)
-                _rl_draw_subpaths(c, g_xf, fill=0, stroke=1)
-            c.setDash()
-
-        # Пунктир линии втачивания (6 / 8 / 10 мм) строго внутри контура выбранной стороны
         tuck = part.get("tuck_line") or {}
-        if tuck.get("enabled"):
-            side = str(tuck.get("side") or "left")
-            offset_mm = float(tuck.get("offset_mm") or 6.0)
-            segs = compute_tuck_segments(local_scaled, side, offset_mm)
-            if segs:
+        all_xf = []
+        for pl in get_part_sheet_placements(part):
+            fl = bool(pl["flip_x"])
+            rot = float(pl["rotation_deg"])
+            cx = float(pl["x_mm"])
+            cy = float(pl["y_mm"])
+            local_scaled = transform_subpaths(data["subpaths"], scale=sc, flip_x=fl)
+            xf_subs = transform_subpaths(local_scaled, rotation_deg=rot, tx=cx, ty=cy)
+            all_xf.extend(xf_subs)
+
+            c.saveState()
+            c.setFillColor(_hex_to_rl(part.get("fill_hex", "#FAF6F0")))
+            c.setStrokeColor(col_ink)
+            c.setLineWidth(1.25)
+            c.setLineCap(1)
+            c.setLineJoin(1)
+            _rl_draw_subpaths(c, xf_subs, fill=1, stroke=1)
+
+            # Пунктирная разметка глаз/аппликации (из вкладки «Сборка игрушки»)
+            if guides:
                 c.setStrokeColor(col_guide)
-                c.setLineWidth(0.75)
+                c.setLineWidth(0.7)
                 c.setDash(2.2, 1.8)
-                for p_a, p_b in segs:
-                    rp_a, rp_b = _rotate_points_around([p_a, p_b], rot, cx, cy)
-                    _rl_line_tl(c, rp_a, rp_b)
+                for g_subs in guides:
+                    g_xf = transform_subpaths(g_subs, rotation_deg=rot, tx=cx, ty=cy)
+                    _rl_draw_subpaths(c, g_xf, fill=0, stroke=1)
                 c.setDash()
 
-                # Компактная подпись зоны втачивания
-                p_mid = (
-                    sum((s[0][0] + s[1][0]) * 0.5 for s in segs) / len(segs),
-                    sum((s[0][1] + s[1][1]) * 0.5 for s in segs) / len(segs),
-                )
-                l_shift = {
-                    "top": (0.0, -offset_mm / 2.0),
-                    "bottom": (0.0, offset_mm / 2.0),
-                    "left": (-offset_mm / 2.0, 0.0),
-                    "right": (offset_mm / 2.0, 0.0),
-                }.get(side, (0.0, 0.0))
-                lx_pt = _rotate_points_around([(p_mid[0] + l_shift[0], p_mid[1] + l_shift[1])], rot, cx, cy)[0]
-                tuck_txt = tuck.get("label_ru") or f"{int(round(offset_mm))} мм"
-                c.setFillColor(col_muted)
-                c.setFont(font_reg, 5.2)
-                c.drawCentredString(lx_pt[0] * mm, _rl_y(lx_pt[1] + 0.8), tuck_txt)
+            # Вышивка / тонкие линии (рот, носик) — в локальных мм детали
+            for emb in part.get("embroidery") or []:
+                pts = [(float(q[0]) * (-1 if fl else 1), float(q[1])) for q in emb.get("points", [])]
+                if len(pts) < 2:
+                    continue
+                rp = _rotate_points_around([(q[0], q[1]) for q in pts], rot, cx, cy)
+                c.setStrokeColor(_hex_to_rl(emb.get("color", PALETTE["ink"])))
+                c.setLineWidth(float(emb.get("width_pt", 1.2)))
+                if emb.get("dashed"):
+                    c.setDash(2.2, 1.8)
+                for i in range(len(rp) - 1):
+                    _rl_line_tl(c, rp[i], rp[i + 1])
+                c.setDash()
 
-        # Двуязычная подпись детали
-        bbox_mm = compute_bbox(xf_subs, steps_per_seg=12)
+            # Пунктир линии втачивания (6 / 8 / 10 мм)
+            if tuck.get("enabled"):
+                side = str(pl.get("tuck_side") or tuck.get("side") or "left")
+                offset_mm = float(tuck.get("offset_mm") or 6.0)
+                segs = compute_tuck_segments(local_scaled, side, offset_mm)
+                if segs:
+                    c.setStrokeColor(col_guide)
+                    c.setLineWidth(0.75)
+                    c.setDash(2.2, 1.8)
+                    for p_a, p_b in segs:
+                        rp_a, rp_b = _rotate_points_around([p_a, p_b], rot, cx, cy)
+                        _rl_line_tl(c, rp_a, rp_b)
+                    c.setDash()
+                    p_mid = (
+                        sum((s_[0][0] + s_[1][0]) * 0.5 for s_ in segs) / len(segs),
+                        sum((s_[0][1] + s_[1][1]) * 0.5 for s_ in segs) / len(segs),
+                    )
+                    l_shift = {
+                        "top": (0.0, -offset_mm / 2.0), "bottom": (0.0, offset_mm / 2.0),
+                        "left": (-offset_mm / 2.0, 0.0), "right": (offset_mm / 2.0, 0.0),
+                    }.get(side, (0.0, 0.0))
+                    lx_pt = _rotate_points_around([(p_mid[0] + l_shift[0], p_mid[1] + l_shift[1])], rot, cx, cy)[0]
+                    tuck_txt = tuck.get("label_ru") or f"{int(round(offset_mm))} мм"
+                    c.setFillColor(col_muted)
+                    c.setFont(font_reg, 5.2)
+                    c.drawCentredString(lx_pt[0] * mm, _rl_y(lx_pt[1] + 0.8), tuck_txt)
+
+            # Метки-засечки (линии/подписи в локальных мм детали)
+            for nt in part.get("notches") or []:
+                na = _rotate_points_around([(float(nt["x1"]) * (-1 if fl else 1), float(nt["y1"]))], rot, cx, cy)[0]
+                nb = _rotate_points_around([(float(nt["x2"]) * (-1 if fl else 1), float(nt["y2"]))], rot, cx, cy)[0]
+                c.setStrokeColor(colors.HexColor("#8B623B"))
+                c.setLineWidth(0.9)
+                _rl_line_tl(c, na, nb)
+                if nt.get("label"):
+                    c.setFillColor(colors.HexColor("#8B623B"))
+                    c.setFont(font_reg, 5.4)
+                    c.drawCentredString(nb[0] * mm, _rl_y(nb[1] + 2.6), str(nt["label"]))
+            c.restoreState()
+
+        # Выноска у линии втачивания (общая для детали)
+        call = tuck.get("callout") if tuck.get("enabled") else None
+        if call and call.get("text"):
+            c.saveState()
+            c.setFillColor(col_muted)
+            c.setFont(font_reg, 5.8)
+            c.drawCentredString(float(call["x_mm"]) * mm, _rl_y(float(call["y_mm"])), str(call["text"]))
+            c.restoreState()
+
+        # Двуязычная подпись детали (одна на группу копий)
+        bbox_mm = compute_bbox(all_xf, steps_per_seg=12)
         lbl = compute_part_label_info(project, part, bbox_mm)
-        ly = lbl["top_y_mm"]
-        for i, line in enumerate(lbl["lines"]):
-            if i == 0:
-                c.setFillColor(col_ink)
-                c.setFont(font_bold, 8.2 if lbl["inside"] else 7.6)
-            elif i == 1:
-                c.setFillColor(col_ink)
-                c.setFont(font_reg, 7.2 if lbl["inside"] else 6.7)
-            else:
-                c.setFillColor(col_muted)
-                c.setFont(font_reg, 6.5 if lbl["inside"] else 6.3)
-            c.drawCentredString(lbl["cx_mm"] * mm, _rl_y(ly + i * 3.8), line)
-        c.restoreState()
+        if lbl is not None:
+            c.saveState()
+            ly = lbl["top_y_mm"]
+            for i, line in enumerate(lbl["lines"]):
+                if i == 0:
+                    c.setFillColor(col_ink)
+                    c.setFont(font_bold, 8.2 if lbl["inside"] else 7.6)
+                elif i == 1:
+                    c.setFillColor(col_ink)
+                    c.setFont(font_reg, 7.2 if lbl["inside"] else 6.7)
+                else:
+                    c.setFillColor(col_muted)
+                    c.setFont(font_reg, 6.5 if lbl["inside"] else 6.3)
+                c.drawCentredString(lbl["cx_mm"] * mm, _rl_y(ly + i * 3.8), line)
+            c.restoreState()
 
     # 4. Контрольный квадрат ровно 50 x 50 мм
     tx1, ty1, tx2, ty2 = TEST_SQUARE_RECT
@@ -488,9 +587,25 @@ def _draw_pdf_document(
     c.setLineWidth(0.75)
     c.setLineCap(1)
     c.setLineJoin(1)
-    for part, mapped_subs in asm_data["items"]:
-        c.setFillColor(_hex_to_rl(part.get("fill_hex", "#FAF6F0")))
-        _rl_draw_subpaths(c, mapped_subs, fill=1, stroke=1)
+    for kind_, obj_, subs_ in _assembly_draw_order(asm_data):
+        if kind_ == "part":
+            c.setStrokeColor(col_ink)
+            c.setLineWidth(0.75)
+            c.setFillColor(_hex_to_rl(obj_.get("fill_hex", "#FAF6F0")))
+            _rl_draw_subpaths(c, subs_, fill=1, stroke=1)
+        else:
+            pth = c.beginPath()
+            pth.moveTo(obj_["pts"][0][0] * mm, _rl_y(obj_["pts"][0][1]))
+            for qx, qy in obj_["pts"][1:]:
+                pth.lineTo(qx * mm, _rl_y(qy))
+            if obj_["closed"]:
+                pth.close()
+            c.setLineWidth(obj_["width_pt"])
+            if obj_["stroke"]:
+                c.setStrokeColor(_hex_to_rl(obj_["stroke"]))
+            if obj_["fill"]:
+                c.setFillColor(_hex_to_rl(obj_["fill"]))
+            c.drawPath(pth, stroke=1 if obj_["stroke"] else 0, fill=1 if obj_["fill"] else 0)
 
     rw_cm = asm_data["real_w_mm"] / 10.0
     rh_cm = asm_data["real_h_mm"] / 10.0
@@ -627,67 +742,82 @@ def _render_preview_png(
     draw.text(_px(hx2 - 15.0, hy1 + 6.8), "100%", fill="#FFFFFF", font=_font(True, 10.2), anchor="mm")
     draw.text(_px(hx2 - 15.0, hy1 + 12.2), "A4 · 1:1", fill="#FFFFFF", font=_font(False, 6.4), anchor="mm")
 
-    # 3. Детали
+    # 3. Детали (основное размещение + sheet_copies)
     lw_part = max(2, int(round(1.25 * pt_to_px)))
     for part in project.get("parts", []):
         data = get_part_base_subpaths(project, part, base_dir=base_dir, cache=cache)
-        sh = part.get("sheet", {})
         sc = float(part.get("scale", 1.0))
-        fl = bool(part.get("flip_x", False))
-        rot = float(sh.get("rotation_deg", 0.0))
-        cx = float(sh.get("x_mm", 105.0))
-        cy = float(sh.get("y_mm", 120.0))
-
-        local_scaled = transform_subpaths(data["subpaths"], scale=sc, flip_x=fl)
-        xf_subs = transform_subpaths(local_scaled, rotation_deg=rot, tx=cx, ty=cy)
         fill_hex = part.get("fill_hex") or "#FAF6F0"
-
-        for poly in sample_subpaths(xf_subs, steps_per_seg=14):
-            pts_px = [_px(px, py) for px, py in poly]
-            draw.polygon(pts_px, fill=fill_hex, outline=PALETTE["ink"], width=lw_part)
-
-        # Пунктиры разметки аппликации/глаз
-        for g_subs in compute_placement_guides_on_parent(project, part, base_dir=base_dir, cache=cache):
-            g_xf = transform_subpaths(g_subs, rotation_deg=rot, tx=cx, ty=cy)
-            for poly in sample_subpaths(g_xf, steps_per_seg=10):
-                _draw_dashed_poly(poly, PALETTE["guide"], 0.7)
-
-        # Пунктир втачивания
+        guides = compute_placement_guides_on_parent(project, part, base_dir=base_dir, cache=cache)
         tuck = part.get("tuck_line") or {}
-        if tuck.get("enabled"):
-            side = str(tuck.get("side") or "left")
-            offset_mm = float(tuck.get("offset_mm") or 6.0)
-            segs = compute_tuck_segments(local_scaled, side, offset_mm)
-            for p_a, p_b in segs:
-                rp_a, rp_b = _rotate_points_around([p_a, p_b], rot, cx, cy)
-                _draw_dashed_line(rp_a, rp_b, PALETTE["guide"], 0.75)
-            if segs:
-                p_mid = (
-                    sum((sg[0][0] + sg[1][0]) * 0.5 for sg in segs) / len(segs),
-                    sum((sg[0][1] + sg[1][1]) * 0.5 for sg in segs) / len(segs),
-                )
-                l_shift = {
-                    "top": (0.0, -offset_mm / 2.0),
-                    "bottom": (0.0, offset_mm / 2.0),
-                    "left": (-offset_mm / 2.0, 0.0),
-                    "right": (offset_mm / 2.0, 0.0),
-                }.get(side, (0.0, 0.0))
-                lx_pt = _rotate_points_around([(p_mid[0] + l_shift[0], p_mid[1] + l_shift[1])], rot, cx, cy)[0]
-                draw.text(
-                    _px(lx_pt[0], lx_pt[1]),
-                    tuck.get("label_ru") or f"{int(round(offset_mm))} мм",
-                    fill=PALETTE["muted"],
-                    font=_font(False, 5.2),
-                    anchor="mm",
-                )
+        all_xf = []
+        for pl in get_part_sheet_placements(part):
+            fl = bool(pl["flip_x"])
+            rot = float(pl["rotation_deg"])
+            cx, cy = float(pl["x_mm"]), float(pl["y_mm"])
+            local_scaled = transform_subpaths(data["subpaths"], scale=sc, flip_x=fl)
+            xf_subs = transform_subpaths(local_scaled, rotation_deg=rot, tx=cx, ty=cy)
+            all_xf.extend(xf_subs)
 
-        # Подписи деталей
-        bbox_mm = compute_bbox(xf_subs, steps_per_seg=12)
+            for poly in sample_subpaths(xf_subs, steps_per_seg=14):
+                draw.polygon([_px(px, py) for px, py in poly], fill=fill_hex, outline=PALETTE["ink"], width=lw_part)
+
+            for g_subs in guides:
+                g_xf = transform_subpaths(g_subs, rotation_deg=rot, tx=cx, ty=cy)
+                for poly in sample_subpaths(g_xf, steps_per_seg=10):
+                    _draw_dashed_poly(poly, PALETTE["guide"], 0.7)
+
+            for emb in part.get("embroidery") or []:
+                pts = [(float(q[0]) * (-1 if fl else 1), float(q[1])) for q in emb.get("points", [])]
+                if len(pts) < 2:
+                    continue
+                rp = _rotate_points_around([(q[0], q[1]) for q in pts], rot, cx, cy)
+                wpx = max(1, int(round(float(emb.get("width_pt", 1.2)) * pt_to_px)))
+                if emb.get("dashed"):
+                    for i in range(len(rp) - 1):
+                        _draw_dashed_line(rp[i], rp[i + 1], emb.get("color", PALETTE["ink"]), float(emb.get("width_pt", 1.2)))
+                else:
+                    draw.line([_px(*q) for q in rp], fill=emb.get("color", PALETTE["ink"]), width=wpx, joint="curve")
+
+            if tuck.get("enabled"):
+                side = str(pl.get("tuck_side") or tuck.get("side") or "left")
+                offset_mm = float(tuck.get("offset_mm") or 6.0)
+                segs = compute_tuck_segments(local_scaled, side, offset_mm)
+                for p_a, p_b in segs:
+                    rp_a, rp_b = _rotate_points_around([p_a, p_b], rot, cx, cy)
+                    _draw_dashed_line(rp_a, rp_b, PALETTE["guide"], 0.75)
+                if segs:
+                    p_mid = (
+                        sum((sg[0][0] + sg[1][0]) * 0.5 for sg in segs) / len(segs),
+                        sum((sg[0][1] + sg[1][1]) * 0.5 for sg in segs) / len(segs),
+                    )
+                    l_shift = {
+                        "top": (0.0, -offset_mm / 2.0), "bottom": (0.0, offset_mm / 2.0),
+                        "left": (-offset_mm / 2.0, 0.0), "right": (offset_mm / 2.0, 0.0),
+                    }.get(side, (0.0, 0.0))
+                    lx_pt = _rotate_points_around([(p_mid[0] + l_shift[0], p_mid[1] + l_shift[1])], rot, cx, cy)[0]
+                    draw.text(_px(lx_pt[0], lx_pt[1]), tuck.get("label_ru") or f"{int(round(offset_mm))} мм",
+                              fill=PALETTE["muted"], font=_font(False, 5.2), anchor="mm")
+
+            for nt in part.get("notches") or []:
+                na = _rotate_points_around([(float(nt["x1"]) * (-1 if fl else 1), float(nt["y1"]))], rot, cx, cy)[0]
+                nb = _rotate_points_around([(float(nt["x2"]) * (-1 if fl else 1), float(nt["y2"]))], rot, cx, cy)[0]
+                draw.line([_px(*na), _px(*nb)], fill="#8B623B", width=max(1, int(round(0.9 * pt_to_px))))
+                if nt.get("label"):
+                    draw.text(_px(nb[0], nb[1] + 2.6), str(nt["label"]), fill="#8B623B", font=_font(False, 5.4), anchor="mm")
+
+        call = tuck.get("callout") if tuck.get("enabled") else None
+        if call and call.get("text"):
+            draw.text(_px(float(call["x_mm"]), float(call["y_mm"]) - 1.2), str(call["text"]),
+                      fill=PALETTE["muted"], font=_font(False, 5.8), anchor="mm")
+
+        bbox_mm = compute_bbox(all_xf, steps_per_seg=12)
         lbl = compute_part_label_info(project, part, bbox_mm)
-        for i, line in enumerate(lbl["lines"]):
-            f = _font(i == 0, (8.2 if lbl["inside"] else 7.6) if i == 0 else (7.0 if i == 1 else 6.4))
-            col = PALETTE["ink"] if i <= 1 else PALETTE["muted"]
-            draw.text(_px(lbl["cx_mm"], lbl["top_y_mm"] + i * 3.8 - 1.2), line, fill=col, font=f, anchor="mm")
+        if lbl is not None:
+            for i, line in enumerate(lbl["lines"]):
+                f = _font(i == 0, (8.2 if lbl["inside"] else 7.6) if i == 0 else (7.0 if i == 1 else 6.4))
+                col = PALETTE["ink"] if i <= 1 else PALETTE["muted"]
+                draw.text(_px(lbl["cx_mm"], lbl["top_y_mm"] + i * 3.8 - 1.2), line, fill=col, font=f, anchor="mm")
 
     # 4. Контрольный квадрат 50 x 50 мм
     tx1, ty1, tx2, ty2 = TEST_SQUARE_RECT
@@ -749,9 +879,17 @@ def _render_preview_png(
     draw.text(_px(acx, ay1 + 4.4), "Схема сборки / Assembly Guide", fill=PALETTE["ink"], font=_font(True, 7.1), anchor="mm")
     asm_data = _compute_assembly_render_items(project, base_dir, cache)
     lw_asm = max(1, int(round(0.75 * pt_to_px)))
-    for part, mapped_subs in asm_data["items"]:
-        for poly in sample_subpaths(mapped_subs, steps_per_seg=12):
-            draw.polygon([_px(px, py) for px, py in poly], fill=part.get("fill_hex") or "#FAF6F0", outline=PALETTE["ink"], width=lw_asm)
+    for kind_, obj_, subs_ in _assembly_draw_order(asm_data):
+        if kind_ == "part":
+            for poly in sample_subpaths(subs_, steps_per_seg=12):
+                draw.polygon([_px(px, py) for px, py in poly], fill=obj_.get("fill_hex") or "#FAF6F0", outline=PALETTE["ink"], width=lw_asm)
+        else:
+            pp = [_px(px, py) for px, py in obj_["pts"]]
+            w_ = max(1, int(round(obj_["width_pt"] * pt_to_px)))
+            if obj_["closed"]:
+                draw.polygon(pp, fill=obj_["fill"] or None, outline=obj_["stroke"] or None, width=w_)
+            else:
+                draw.line(pp, fill=obj_["stroke"], width=w_)
     rw_cm = asm_data["real_w_mm"] / 10.0
     rh_cm = asm_data["real_h_mm"] / 10.0
     draw.text(

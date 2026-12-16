@@ -4,7 +4,7 @@ description: >-
   Полностью цифровой пайплайн создания точных векторных PDF-выкроек игрушек и поделок из фетра (1 лист A4, масштаб 1:1) под стандарты CraftyNook Home — авто-трассировка Ч/Б чертежа в SVG, визуальная доводка в локальном редакторе Studio и сборка PDF A4 + preview.png.
 ---
 
-# Felt Pattern Maker (`v1.0.1`) — стандарт CraftyNook Home
+# Felt Pattern Maker (`v1.0.2`) — стандарт CraftyNook Home
 
 Скилл предназначен для создания точных, готовых к печати PDF-выкроек игрушек и поделок из фетра (1 лист A4, 210 × 297 мм, масштаб 1:1) полностью цифровым способом, без ручного рисования на бумаге.
 
@@ -106,9 +106,14 @@ python3 .agents/skills/felt-pattern-maker/scripts/build_pattern_pdf.py \
   - `scale` (общий коэффициент масштаба для листа 1:1 и схемы сборки), `flip_x`
   - `width_mm`, `height_mm` (базовый размер SVG до применения `scale`)
   - `sheet`: `{ "x_mm": float, "y_mm": float, "rotation_deg": float }`
+  - `sheet_copies` (опционально): `[{ "x_mm": float, "y_mm": float, "rotation_deg"?: float, "flip_x"?: bool, "tuck_side"?: str }]` — парные/зеркальные копии детали на листе A4 (с одной общей подписью на группу).
   - `assembly`: `{ "x_mm": float, "y_mm": float, "rotation_deg": float, "z_index": int, "mirror_pair": bool, "visible": bool }`
-  - `tuck_line`: `{ "enabled": bool, "offset_mm": 6|8|10, "side": "top"|"bottom"|"left"|"right", "label_ru": str, "label_en": str }`
+  - `tuck_line`: `{ "enabled": bool, "offset_mm": 6|8|10, "side": "top"|"bottom"|"left"|"right", "label_ru": str, "label_en": str, "callout"?: { "x_mm": float, "y_mm": float, "text": str } }`
+  - `embroidery` (опционально): `[{ "points": [[x_mm, y_mm], ...], "color"?: str, "width_pt"?: float, "dashed"?: bool }]` — линии вышивки (ротик, носик) в локальных координатах детали.
+  - `notches` (опционально): `[{ "x1": float, "y1": float, "x2": float, "y2": float, "label"?: str }]` — метки-засечки (петелька, ножка) в локальных координатах детали.
+  - `label_override` / `hide_sheet_label` (опционально): ручная настройка координат/текста подписи или её скрытие.
   - `placement_guide_on`: `null` или `id` родительской детали (проецирует контур этой детали пунктиром на лист 1:1 строго по её положению в сборке — например, для разметки глаз на мордочке).
+- `assembly_decor` (опционально): массив простых геометрических примитивов (`ellipse`, `polygon`, `line` — петелька, бантик, румянец, блики, ротик) с `z_index` и опцией `mirror_pair` для миниатюры «Схема сборки» (органические детали сюда не помещаются).
 
 ---
 
