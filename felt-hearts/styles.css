@@ -1,0 +1,1277 @@
+/* ==========================================================================
+   Овечка из фетра — символ 2027 года (PDF A4, 1:1)
+   Единый тёплый стиль CraftyNook Home (крупный шрифт 17–18 px под мобильные)
+   Версия: v1.1.1
+   ========================================================================== */
+
+:root {
+  --bg-page: #faf6f0;
+  --bg-surface: #fffdfb;
+  --bg-tint: #f3ece2;
+  --bg-accent-soft: #f5ece1;
+  --bg-warm-soft: #fbf4e8;
+  --bg-rose-soft: #fcf1f4;
+
+  --ink-primary: #3b2f2f;
+  --ink-secondary: #5c4d48;
+  --ink-muted: #7c6b63;
+
+  --accent: #8b623b;
+  --accent-hover: #704c2b;
+  --accent-line: rgba(139, 98, 59, 0.28);
+  --accent-gold: #b4844a;
+  --accent-rose: #c97a92;
+
+  --border-subtle: rgba(92, 77, 72, 0.14);
+  --border-strong: rgba(92, 77, 72, 0.28);
+
+  --shadow-card: 0 12px 34px -16px rgba(59, 47, 47, 0.14);
+  --shadow-lift: 0 18px 42px -14px rgba(59, 47, 47, 0.20);
+
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: 'Nunito Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  --container-max: 1020px;
+  --header-height: 68px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 18px);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.68;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: var(--accent-hover);
+  text-decoration: none;
+  transition: color 0.18s ease, background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+a:hover {
+  color: var(--ink-primary);
+}
+
+[hidden],
+[data-ru-only][hidden] {
+  display: none !important;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ==========================================================================
+   Шапка сайта
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  min-height: var(--header-height);
+  background: rgba(250, 246, 240, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.header-inner {
+  min-height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink-primary);
+  flex-shrink: 0;
+}
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--bg-accent-soft);
+  border: 1px solid var(--accent-line);
+  color: var(--accent-hover);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.brand-sub {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.nav-link {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  padding: 6px 10px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.nav-link:hover {
+  color: var(--ink-primary);
+  background: var(--bg-accent-soft);
+}
+
+.nav-catalog-link {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  color: var(--accent-hover);
+  padding: 7px 14px;
+}
+
+.nav-catalog-link:hover {
+  background: var(--bg-accent-soft);
+  border-color: var(--accent);
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-tint);
+  border: 1px solid var(--border-subtle);
+}
+
+.lang-btn {
+  border: none;
+  background: transparent;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--ink-secondary);
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.lang-btn.is-active {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Кнопки
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 24px;
+  min-height: 52px;
+  border-radius: var(--radius-pill);
+  font-size: 17.5px;
+  font-weight: 700;
+  border: 1.5px solid transparent;
+  text-align: center;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 12px 24px -12px rgba(112, 76, 43, 0.58);
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 16px 28px -12px rgba(112, 76, 43, 0.66);
+}
+
+.btn-secondary {
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  border-color: var(--border-strong);
+}
+
+.btn-secondary:hover {
+  background: var(--bg-accent-soft);
+  border-color: var(--accent);
+  color: var(--ink-primary);
+}
+
+.btn-lg {
+  padding: 16px 32px;
+  min-height: 58px;
+  font-size: 18.5px;
+}
+
+.btn:disabled,
+.btn.is-disabled,
+.btn[aria-disabled="true"] {
+  background: #c9baa9;
+  color: #5c4d48;
+  border-color: rgba(92, 77, 72, 0.22);
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+  opacity: 0.92;
+}
+
+.btn:disabled:hover,
+.btn.is-disabled:hover,
+.btn[aria-disabled="true"]:hover {
+  background: #c9baa9;
+  color: #5c4d48;
+  box-shadow: none;
+  transform: none;
+}
+
+/* ==========================================================================
+   Секции и типографика
+   ========================================================================== */
+
+.section {
+  padding: 58px 0;
+}
+
+.section-tint {
+  background: var(--bg-tint);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.section-head {
+  margin-bottom: 28px;
+  max-width: 72ch;
+}
+
+.section-kicker {
+  margin: 0 0 8px;
+  font-size: 13.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.section-title {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3.6vw, 40px);
+  font-weight: 700;
+  line-height: 1.16;
+  color: var(--ink-primary);
+}
+
+.section-desc {
+  margin: 0;
+  font-size: 18px;
+  color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+   1. Главный экран (Hero)
+   ========================================================================== */
+
+.hero {
+  padding: 36px 0 54px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 36px;
+  align-items: center;
+}
+
+.catalog-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--accent-hover);
+}
+
+.catalog-back-link:hover {
+  background: var(--bg-accent-soft);
+  border-color: var(--accent-line);
+}
+
+.hero-kicker {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.hero-title {
+  margin: 0 0 16px;
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4.1vw, 44px);
+  font-weight: 700;
+  line-height: 1.14;
+  color: var(--ink-primary);
+}
+
+.hero-lead {
+  margin: 0 0 22px;
+  font-size: 18px;
+  line-height: 1.66;
+  color: var(--ink-secondary);
+}
+
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 26px;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 15px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  border: 1px solid var(--accent-line);
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  box-shadow: 0 4px 12px -8px rgba(59, 47, 47, 0.25);
+}
+
+.hero-badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-media-card {
+  margin: 0;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.hero-media-card img {
+  width: 100%;
+  aspect-ratio: 682 / 582;
+  object-fit: cover;
+}
+
+.hero-media-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 18px;
+  font-size: 14.5px;
+  color: var(--ink-secondary);
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.hero-media-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-accent-soft);
+  color: var(--accent-hover);
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   2. 4 идеи, что сделать по выкройке
+   ========================================================================== */
+
+.ideas-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.idea-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.idea-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--bg-accent-soft);
+  border: 1px solid var(--accent-line);
+  color: var(--accent-hover);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.idea-title {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink-primary);
+}
+
+.idea-text {
+  margin: 0;
+  font-size: 17px;
+  color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+   3. Материалы для пошива
+   ========================================================================== */
+
+.felt-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px 24px;
+  margin-bottom: 24px;
+  border-radius: var(--radius-md);
+  background: var(--bg-warm-soft);
+  border: 1.5px solid var(--accent-line);
+  border-left: 5px solid var(--accent);
+}
+
+.felt-callout-icon {
+  color: var(--accent);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.felt-callout p {
+  margin: 0;
+  font-size: 17.5px;
+  color: var(--ink-primary);
+}
+
+.materials-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 28px 30px;
+  box-shadow: var(--shadow-card);
+}
+
+.materials-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 26px;
+}
+
+.materials-list li {
+  position: relative;
+  padding-left: 28px;
+  font-size: 17.5px;
+  line-height: 1.55;
+  color: var(--ink-primary);
+}
+
+.materials-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--bg-accent-soft);
+  border: 2px solid var(--accent);
+}
+
+.swatch-block {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.swatch-title {
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.swatch-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.swatch-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.swatch-dot {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1px solid rgba(59, 47, 47, 0.25);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   4. Детали выкройки, печать и скачивание PDF
+   ========================================================================== */
+
+.pattern-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.pattern-pieces-card,
+.download-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-card);
+}
+
+.card-heading {
+  margin: 0 0 16px;
+  font-family: var(--font-display);
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink-primary);
+}
+
+.pieces-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: piece;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pieces-list li {
+  counter-increment: piece;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.pieces-list li::before {
+  content: counter(piece);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.download-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  background: linear-gradient(180deg, #fffdfb 0%, #faf3e9 100%);
+  border: 1.5px solid var(--accent-line);
+}
+
+.print-quote {
+  margin: 0;
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--accent-line);
+  border-left: 4px solid var(--accent);
+  font-size: 17px;
+  line-height: 1.58;
+  color: var(--ink-primary);
+}
+
+.print-quote strong {
+  color: var(--accent-hover);
+}
+
+.pdf-meta-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pdf-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.download-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.download-actions .btn-lg {
+  width: 100%;
+}
+
+.download-subnote {
+  margin: 0;
+  font-size: 15px;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.download-subnote a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ==========================================================================
+   Блок-приглашение на канал в Дзене (СТРОГО ТОЛЬКО ДЛЯ RU)
+   ========================================================================== */
+
+.dzen-cta {
+  margin-top: 28px;
+  padding: 26px 30px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, #f6efe5 0%, #efe4d4 100%);
+  border: 1.5px solid rgba(139, 98, 59, 0.30);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.dzen-cta-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 64ch;
+}
+
+.dzen-cta-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  align-self: flex-start;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 253, 251, 0.9);
+  border: 1px solid rgba(139, 98, 59, 0.28);
+  color: #704c2b;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.dzen-cta-title {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.7vw, 30px);
+  font-weight: 700;
+  line-height: 1.18;
+  color: #3b2f2f;
+}
+
+.dzen-cta-text {
+  margin: 0;
+  font-size: 17.5px;
+  line-height: 1.58;
+  color: #3b2f2f;
+}
+
+.dzen-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 26px;
+  min-height: 52px;
+  border-radius: var(--radius-pill);
+  background: #8b623b;
+  color: #ffffff;
+  font-size: 17.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 10px 22px -12px rgba(112, 76, 43, 0.55);
+}
+
+.dzen-cta-btn:hover {
+  background: #704c2b;
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 14px 26px -12px rgba(112, 76, 43, 0.65);
+}
+
+/* ==========================================================================
+   5. Пошаговая инструкция (7 шагов)
+   ========================================================================== */
+
+.steps-notice {
+  margin: 0 0 26px;
+  padding: 18px 22px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1.5px solid var(--accent-line);
+  border-left: 5px solid var(--accent);
+  font-size: 17.5px;
+  color: var(--ink-primary);
+  box-shadow: var(--shadow-card);
+}
+
+.steps-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.step-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 22px 24px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+.step-num {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.step-body {
+  min-width: 0;
+}
+
+.step-title {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.22;
+  color: var(--ink-primary);
+}
+
+.step-text {
+  margin: 0;
+  font-size: 17.5px;
+  line-height: 1.64;
+  color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+   6. 3 совета мастера
+   ========================================================================== */
+
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.tip-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tip-badge {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-accent-soft);
+  color: var(--accent-hover);
+  font-size: 13.5px;
+  font-weight: 800;
+}
+
+.tip-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.22;
+  color: var(--ink-primary);
+}
+
+.tip-text {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+   7. Частые вопросы (FAQ)
+   ========================================================================== */
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.faq-item {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.faq-item[open] {
+  border-color: var(--accent-line);
+}
+
+.faq-question {
+  list-style: none;
+  cursor: pointer;
+  padding: 20px 24px;
+  font-size: 18.5px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.faq-question::-webkit-details-marker {
+  display: none;
+}
+
+.faq-question::after {
+  content: '+';
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--bg-accent-soft);
+  color: var(--accent-hover);
+  font-size: 20px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.faq-item[open] .faq-question::after {
+  content: '−';
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.faq-answer {
+  margin: 0;
+  padding: 0 24px 22px;
+  font-size: 17.5px;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+   8. Перелинковка и подвал
+   ========================================================================== */
+
+.site-footer {
+  background: var(--bg-tint);
+  border-top: 1px solid var(--border-subtle);
+  padding: 48px 0 36px;
+}
+
+.more-patterns {
+  margin-bottom: 36px;
+}
+
+.more-patterns-title {
+  margin: 0 0 18px;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.more-patterns-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.more-pattern-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  color: var(--ink-primary);
+}
+
+.more-pattern-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift);
+  color: var(--ink-primary);
+}
+
+.more-pattern-tag {
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+}
+
+.more-pattern-name {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.22;
+  color: var(--ink-primary);
+}
+
+.more-pattern-desc {
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.footer-inner {
+  padding-top: 24px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 15.5px;
+  color: var(--ink-secondary);
+}
+
+.footer-brand {
+  font-weight: 800;
+  color: var(--ink-primary);
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.footer-pinterest {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.footer-pinterest:hover {
+  background: var(--bg-accent-soft);
+  border-color: var(--accent);
+}
+
+.footer-version {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 253, 251, 0.7);
+  border: 1px solid var(--border-subtle);
+}
+
+/* ==========================================================================
+   Адаптивность (планшеты и мобильные экраны)
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .header-nav .nav-anchor {
+    display: none;
+  }
+
+  .hero-grid,
+  .pattern-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .tips-grid,
+  .more-patterns-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  body {
+    font-size: 17px;
+  }
+
+  .section {
+    padding: 42px 0;
+  }
+
+  .hero {
+    padding: 24px 0 38px;
+  }
+
+  .ideas-grid,
+  .materials-list {
+    grid-template-columns: 1fr;
+  }
+
+  .materials-card,
+  .pattern-pieces-card,
+  .download-card {
+    padding: 20px 18px;
+    border-radius: var(--radius-md);
+  }
+
+  .dzen-cta {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 20px 18px;
+    margin-top: 22px;
+    border-radius: var(--radius-md);
+  }
+
+  .dzen-cta-title {
+    font-size: 24px;
+  }
+
+  .dzen-cta-text {
+    font-size: 17px;
+  }
+
+  .dzen-cta-btn {
+    width: 100%;
+    font-size: 17px;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .step-card {
+    padding: 18px 16px;
+    gap: 14px;
+  }
+
+  .step-num {
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
+  }
+
+  .faq-question {
+    padding: 18px 18px;
+    font-size: 17.5px;
+  }
+
+  .faq-answer {
+    padding: 0 18px 18px;
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 560px) {
+  .brand-sub {
+    display: none;
+  }
+
+  .header-nav {
+    display: none;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .hero-media-caption {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media print {
+  .site-header,
+  .hero-actions,
+  .download-actions,
+  .dzen-cta,
+  .more-patterns {
+    display: none !important;
+  }
+}
