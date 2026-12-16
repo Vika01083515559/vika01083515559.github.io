@@ -119,6 +119,7 @@ def draw_heart(
     height_mm: float,
     title: str,
     subtitle: str,
+    arm_side: str = "right",
 ):
     outer = build_heart_points(width_mm, height_mm)
     inner = inset_polygon_mm(outer, 3.0)
@@ -126,7 +127,7 @@ def draw_heart(
     cx_pt = cx_mm * mm
     by_pt = bottom_y_mm * mm
 
-    # Subtle fill
+    # Subtle fill & outer cut line
     c.saveState()
     c.setFillColor(colors.HexColor("#FBF8F3"))
     c.setStrokeColor(colors.HexColor("#2D2424"))
@@ -145,18 +146,74 @@ def draw_heart(
     draw_polygon_mm(c, inner, cx_pt, by_pt)
     c.restoreState()
 
-    # Labels inside heart
-    label_y = (bottom_y_mm + height_mm * 0.48) * mm
-    c.setFillColor(colors.HexColor("#2D2424"))
-    c.setFont("DejaVu-Bold", 9.5)
-    c.drawCentredString(cx_pt, label_y + 4.5 * mm, title)
-    c.setFont("DejaVu", 8)
-    c.setFillColor(colors.HexColor("#5C4E4E"))
-    c.drawCentredString(cx_pt, label_y - 0.5 * mm, subtitle)
-    c.setFont("DejaVu", 7)
+    # --- Placement guides inside heart (eyes, smile, arm) ---
+    c.saveState()
+    guide_color = colors.HexColor("#8B756B")
+    c.setStrokeColor(guide_color)
+    c.setFillColor(guide_color)
+    c.setLineWidth(0.8)
+    c.setDash(2.0, 1.8)
+
+    # 1. Eyes (6 mm diameter circles)
+    eye_dx = (13.5 if width_mm > 80 else 10.5) * mm
+    eye_y = (bottom_y_mm + height_mm * 0.57) * mm
+    eye_r = 3.0 * mm
+    for sign in (-1, 1):
+        ex = cx_pt + sign * eye_dx
+        c.circle(ex, eye_y, eye_r, stroke=1, fill=0)
+        # tiny center dot
+        c.circle(ex, eye_y, 0.45 * mm, stroke=0, fill=1)
+
+    # 2. Smile arc
+    smile_w = (7.5 if width_mm > 80 else 6.0) * mm
+    smile_y = (bottom_y_mm + height_mm * 0.49) * mm
+    smile_dip = (5.0 if width_mm > 80 else 4.0) * mm
+    c.setDash([])
+    c.setLineWidth(1.0)
+    sp = c.beginPath()
+    sp.moveTo(cx_pt - smile_w, smile_y)
+    sp.curveTo(
+        cx_pt - smile_w * 0.45, smile_y - smile_dip,
+        cx_pt + smile_w * 0.45, smile_y - smile_dip,
+        cx_pt + smile_w, smile_y,
+    )
+    c.drawPath(sp, stroke=1, fill=0)
+
+    # 3. Arm placement guide (capsule 25 x 10 mm)
+    arm_w = 25.0 * mm
+    arm_h = 10.0 * mm
+    if arm_side == "right":
+        arm_cx = cx_pt + width_mm * 0.17 * mm
+        arm_cy = (bottom_y_mm + height_mm * 0.34) * mm
+    else:
+        arm_cx = cx_pt - width_mm * 0.15 * mm
+        arm_cy = (bottom_y_mm + height_mm * 0.34) * mm
+
+    c.setDash(2.2, 2.0)
+    c.setLineWidth(0.8)
+    c.roundRect(
+        arm_cx - arm_w / 2.0,
+        arm_cy - arm_h / 2.0,
+        arm_w,
+        arm_h,
+        arm_h / 2.0,
+        stroke=1,
+        fill=0,
+    )
+    c.setFont("DejaVu", 6.3)
+    c.drawCentredString(arm_cx, arm_cy - 1.5 * mm, "место ручки")
+    c.restoreState()
+
+    # Labels below heart
     w_cm = f"{width_mm / 10.0:.1f}".replace(".", ",")
     h_cm = f"{height_mm / 10.0:.1f}".replace(".", ",")
-    c.drawCentredString(cx_pt, label_y - 5.0 * mm, f"~{w_cm} × {h_cm} см")
+    label_y = (bottom_y_mm - 5.5) * mm
+    c.setFillColor(colors.HexColor("#2D2424"))
+    c.setFont("DejaVu-Bold", 9.2)
+    c.drawCentredString(cx_pt, label_y, title)
+    c.setFont("DejaVu", 7.8)
+    c.setFillColor(colors.HexColor("#5C4E4E"))
+    c.drawCentredString(cx_pt, label_y - 4.3 * mm, f"{subtitle} • ~{w_cm} × {h_cm} см")
 
 
 def draw_arm_capsule(c: canvas.Canvas, cx_mm: float, cy_mm: float, w_mm: float, h_mm: float, label: str):
@@ -245,7 +302,7 @@ def generate_pdf(out_path: Path):
     c.drawCentredString(
         105 * mm,
         270 * mm,
-        "Масштаб 1:1 для печати на листе A4 • Пунктир внутри деталей — линия шва (отступ 3 мм)",
+        "Масштаб 1:1 для печати на листе A4 • Пунктир внутри — линия шва (3 мм) и ориентиры деталей",
     )
 
     # Divider line
@@ -259,22 +316,24 @@ def generate_pdf(out_path: Path):
     draw_heart(
         c,
         cx_mm=63.0,
-        bottom_y_mm=164.0,
+        bottom_y_mm=169.0,
         width_mm=95.0,
         height_mm=85.0,
         title="БОЛЬШОЕ СЕРДЦЕ",
         subtitle="2 дет. (пыльно-розовый фетр)",
+        arm_side="right",
     )
 
     # 2. Small Heart (~7.5 x 6.5 cm) - right
     draw_heart(
         c,
         cx_mm=152.0,
-        bottom_y_mm=174.0,
+        bottom_y_mm=179.0,
         width_mm=75.0,
         height_mm=65.0,
         title="МАЛЕНЬКОЕ СЕРДЦЕ",
         subtitle="2 дет. (молочный фетр)",
+        arm_side="left",
     )
 
     # Middle section divider

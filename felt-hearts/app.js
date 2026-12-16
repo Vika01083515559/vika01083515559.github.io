@@ -1,13 +1,13 @@
 /* ==========================================================================
    Парные сердечки из фетра — бесплатная выкройка PDF A4 (CraftyNook Home)
    Переключение языков RU | EN, передача ?lang=, Дзен (RU only) и Яндекс.Метрика
-   Версия: v1.1.12
+   Версия: v1.1.13
    ========================================================================== */
 
 (function () {
   'use strict';
 
-  const APP_VERSION = 'v1.1.12';
+  const APP_VERSION = 'v1.1.13';
   const YM_COUNTER_ID = 114926101;
   const STORAGE_LANG_KEY = 'craftynook_home_lang_v1';
   const SUPPORTED_LANGS = ['ru', 'en'];
