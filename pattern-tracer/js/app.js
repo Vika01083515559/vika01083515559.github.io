@@ -7,7 +7,7 @@
   const COLORS = ['#c86d51', '#3b76a8', '#3d8b63', '#8c5ba6', '#b88428', '#c94a6a', '#2b8a8a'];
 
   const state = {
-    version: '1.2.0',
+    version: '1.2.1',
     photo: {
       dataUrl: null,
       width: 0,
@@ -756,6 +756,12 @@
     calibLayer.innerHTML = '';
     handlesLayer.innerHTML = '';
 
+    // Во время рисования (карандаш, по точкам, симметрия, разметка и т.д.)
+    // готовые детали не должны перехватывать клики, чтобы можно было рисовать внутри них
+    partsLayer.style.pointerEvents = state.tool === 'select' ? 'auto' : 'none';
+    handlesLayer.style.pointerEvents =
+      (state.tool === 'select' || state.tool === 'ellipse' || state.tool === 'roundrect') ? 'auto' : 'none';
+
     const invScale = 1 / state.view.scale;
     const strokeW = 2.2 * invScale;
     const ptR = 5 * invScale;
@@ -790,12 +796,12 @@
         'fill-opacity': isSel ? 0.14 : 1,
         stroke: part.color,
         'stroke-width': isSel ? strokeW * 1.35 : strokeW,
-        style: 'cursor: pointer;'
+        style: state.tool === 'select' ? 'cursor: pointer;' : 'cursor: crosshair;'
       }, partsLayer);
 
       pathEl.addEventListener('pointerdown', ev => {
-        if (ev.button !== 0 || spacePressed || state.tool === 'pan' || state.tool === 'calibrate') return;
-        if (state.tool === 'freehand' || state.tool === 'symmetry' || state.tool === 'marking') return;
+        if (state.tool !== 'select' || spacePressed) return;
+        if (ev.pointerType === 'mouse' && ev.button !== 0) return;
         ev.stopPropagation();
         state.selectedPartId = part.id;
         renderPartsList();
