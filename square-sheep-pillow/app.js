@@ -1,16 +1,17 @@
 /* ==========================================================================
    Квадратная подушка-овечка из букле и вельвета — логика страницы
-   Мультиязычность (RU / EN / DE / ES), 3 размера (30/40/45 см) и аналитика
-   Версия: v1.0.4
+   Мультиязычность (RU / EN / FR / ES / DE), 3 размера (30/40/45 см) и аналитика
+   Версия: v1.0.5
    ========================================================================== */
 
 (() => {
   'use strict';
 
-  const APP_VERSION = '1.0.4';
+  const APP_VERSION = '1.0.5';
   const YM_COUNTER_ID = 114926101;
   const STORAGE_KEY = 'square_sheep_pillow_state_v1';
-  const SUPPORTED_LANGS = ['ru', 'en', 'de', 'es'];
+  const GLOBAL_LANG_KEY = 'craftynook_home_lang_v1';
+  const SUPPORTED_LANGS = ['ru', 'en', 'fr', 'es', 'de'];
   const PINTEREST_PROFILE_URL = 'https://www.pinterest.com/craftynookhome/';
   const DZEN_CHANNEL_URL = 'https://dzen.ru/id/6b1dd7db43a3a02f49623752';
 
@@ -79,23 +80,33 @@
   function saveState(nextState) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState));
+      if (nextState.lang) {
+        localStorage.setItem(GLOBAL_LANG_KEY, nextState.lang);
+      }
     } catch (_) {
       // Игнорируем ограничения localStorage
     }
   }
 
   // Приоритет определения языка:
-  // 1) ?lang=ru|en|de|es  2) localStorage  3) navigator.language  4) 'en' по умолчанию
+  // 1) ?lang=...  2) localStorage  3) navigator.language  4) 'en' по умолчанию
   function detectInitialLang(savedLang) {
     try {
       const params = new URLSearchParams(window.location.search);
-      const urlLang = (params.get('lang') || '').toLowerCase().trim();
+      const urlLang = (params.get('lang') || '').toLowerCase().trim().slice(0, 2);
       if (SUPPORTED_LANGS.includes(urlLang)) {
         return urlLang;
       }
     } catch (_) {
       // Игнорируем ошибки URLSearchParams
     }
+
+    try {
+      const globalLang = (localStorage.getItem(GLOBAL_LANG_KEY) || '').toLowerCase().trim().slice(0, 2);
+      if (SUPPORTED_LANGS.includes(globalLang)) {
+        return globalLang;
+      }
+    } catch (_) {}
 
     if (savedLang && SUPPORTED_LANGS.includes(savedLang)) {
       return savedLang;
@@ -115,7 +126,7 @@
 
   function getT() {
     const dict = window.SQUARE_SHEEP_I18N || {};
-    return dict[currentLang] || dict.ru;
+    return dict[currentLang] || dict.en || dict.ru;
   }
 
   function fmtNum(num) {
@@ -494,27 +505,26 @@
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', t.metaDescription);
 
-    document.querySelectorAll('.lang-btn[data-lang]').forEach((btn) => {
-      const isAct = btn.dataset.lang === normalized;
-      btn.classList.toggle('is-active', isAct);
-      btn.setAttribute('aria-pressed', String(isAct));
-    });
+    const selectEl = document.getElementById('lang-select');
+    if (selectEl) {
+      selectEl.value = normalized;
+    }
 
     // Шапка
     const hubLang = normalized === 'ru' ? 'ru' : 'en';
     const brandHomeLink = document.getElementById('brand-home-link');
     if (brandHomeLink) {
-      brandHomeLink.href = buildRelHref('../', hubLang);
+      brandHomeLink.href = buildRelHref('../', normalized);
     }
     const backLink = document.getElementById('catalog-back-link');
     if (backLink) {
       backLink.textContent = t.backToCatalog;
-      backLink.href = buildRelHref('../', hubLang);
+      backLink.href = buildRelHref('../', normalized);
     }
     const navCatalog = document.getElementById('nav-catalog');
     if (navCatalog) {
       navCatalog.textContent = t.nav.catalog;
-      navCatalog.href = buildRelHref('../', hubLang);
+      navCatalog.href = buildRelHref('../', normalized);
     }
     setText('brand-name', t.brandName);
     setText('brand-sub', t.brandSub);
@@ -596,7 +606,12 @@
     }
     const catalogLink = document.getElementById('more-pattern-catalog');
     if (catalogLink) {
-      catalogLink.href = buildRelHref('../', hubLang);
+      catalogLink.href = buildRelHref('../', normalized);
+    }
+    const privacyLink = document.getElementById('footer-privacy-link');
+    if (privacyLink) {
+      privacyLink.href = buildRelHref('../privacy.html', hubLang);
+      privacyLink.textContent = t.footer.privacy || 'Privacy Policy';
     }
     const pinterestLink = document.getElementById('footer-pinterest-link');
     if (pinterestLink) {
@@ -677,9 +692,10 @@
   }
 
   function initControls() {
-    document.querySelectorAll('.lang-btn[data-lang]').forEach((btn) => {
-      btn.addEventListener('click', () => applyLanguage(btn.dataset.lang, true));
-    });
+    const selectEl = document.getElementById('lang-select');
+    if (selectEl) {
+      selectEl.addEventListener('change', () => applyLanguage(selectEl.value, true));
+    }
 
     document.querySelectorAll('.size-card[data-size]').forEach((card) => {
       card.addEventListener('click', (e) => {

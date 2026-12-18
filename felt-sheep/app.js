@@ -1,16 +1,16 @@
 /* ==========================================================================
    Овечка из фетра — символ 2027 года (CraftyNook Home)
    Переключение языков RU | EN, передача ?lang=, Дзен (RU only) и Яндекс.Метрика
-   Версия: v1.1.2
+   Версия: v1.1.3
    ========================================================================== */
 
 (function () {
   'use strict';
 
-  const APP_VERSION = 'v1.1.2';
+  const APP_VERSION = 'v1.1.3';
   const YM_COUNTER_ID = 114926101;
   const STORAGE_LANG_KEY = 'craftynook_home_lang_v1';
-  const SUPPORTED_LANGS = ['ru', 'en'];
+  const SUPPORTED_LANGS = ['ru', 'en', 'fr', 'es', 'de'];
   const DZEN_CHANNEL_URL = 'https://dzen.ru/id/6b1dd7db43a3a02f49623752';
 
   const I18N = {
@@ -182,6 +182,7 @@
       more3Desc:
         'Вернуться на главную страницу CraftyNook Home со всеми PDF-выкройками A4 и швейными лайфхаками.',
 
+      footerPrivacy: 'Политика конфиденциальности',
       footerNote: 'Бесплатные выкройки для личного творчества',
       pinterestFooter: 'Pinterest',
       pinterestAria: 'Открыть профиль CraftyNook Home в Pinterest',
@@ -356,10 +357,517 @@
       more3Desc:
         'Return to the CraftyNook Home homepage to explore every free A4 PDF pattern and practical sewing guide.',
 
+      footerPrivacy: 'Privacy Policy',
       footerNote: 'Free printable patterns for personal crafting',
       pinterestFooter: 'Pinterest',
       pinterestAria: 'Open CraftyNook Home profile on Pinterest',
       backToTop: 'Back to top ↑'
+    },
+
+    fr: {
+      htmlLang: 'fr',
+      ogLocale: 'fr_FR',
+      pageTitle:
+        'Mouton en feutrine — Symbole 2027 : Patron PDF gratuit (1 feuille A4) et tutoriel | CraftyNook Home',
+      pageDescription:
+        'Téléchargez le patron PDF A4 gratuit du petit mouton plat en feutrine (échelle 1:1, 1 seule page sans assemblage). Tutoriel couture main facile en 20–30 minutes.',
+      ogTitle:
+        'Mouton en feutrine (Symbole 2027) : Patron PDF A4 gratuit et tutoriel étape par étape',
+      ogDescription:
+        'Cousez à la main en 20–30 minutes un petit mouton en feutrine pour le sapin, en aimant ou en broche. Patron PDF A4 à l’échelle 1:1 inclus.',
+      twitterTitle:
+        'Mouton en feutrine — Patron PDF A4 gratuit (1 page) | CraftyNook Home',
+      twitterDescription:
+        'Patron PDF A4 gratuit à l’échelle 1:1 et guide pas à pas pour coudre un adorable mouton en feutrine.',
+
+      brandSub: 'Patrons gratuits & Couture',
+      navCatalog: '← Tous les patrons',
+      navMaterials: 'Matériel',
+      navPdf: 'Patron PDF',
+      navSteps: 'Tutoriel',
+      navFaq: 'FAQ',
+
+      heroBack: '← Tous les patrons CraftyNook Home',
+      heroKicker: 'Patron PDF gratuit · Symbole 2027',
+      heroTitle:
+        'Mouton en feutrine — Symbole 2027 : Patron PDF gratuit (1 page A4) et tutoriel pas à pas',
+      heroLead:
+        'Ce joli mouton plat en feutrine se coud entièrement à la main, sans machine à coudre, en seulement 20 à 30 minutes. Le patron tient sur une seule feuille A4 sans collage (hauteur finie ~10–11 cm) — idéal pour le sapin ou un petit cadeau fait main.',
+      badge1: '1 feuille A4 sans collage',
+      badge2: 'Cousu main en 20–30 min',
+      badge3: 'Suspension / aimant / broche',
+      heroCtaPdf: '↓ Télécharger le patron PDF',
+      heroCtaSteps: 'Tutoriel pas à pas',
+      heroImgAlt:
+        'Petit mouton en feutrine crème et caramel avec un nœud rose suspendu au sapin de Noël',
+      heroCaption: 'Mouton en feutrine terminé (~10–11 cm)',
+      heroMediaPill: 'PDF A4 · 1:1',
+
+      ideasKicker: 'Un gabarit, quatre idées',
+      ideasTitle: '4 idées à réaliser avec ce patron',
+      ideasDesc:
+        'Transformez ce même modèle simple en quatre créations différentes selon l’attache choisie.',
+      idea1Title: 'Décoration de sapin ou suspension',
+      idea1Text:
+        'Glissez une boucle de ruban fin ou de ficelle dans la couture supérieure pour obtenir une suspension légère et incassable.',
+      idea2Title: 'Aimant de frigo',
+      idea2Text:
+        'Collez un aimant plat au dos du corps ou cachez un petit aimant néodyme à l’intérieur lors du rembourrage.',
+      idea3Title: 'Broche pour manteau ou sac',
+      idea3Text:
+        'Cousez une attache de broche métallique sur le dos du mouton avant d’assembler les deux faces.',
+      idea4Title: 'Porte-clés ou bijou de sac',
+      idea4Text:
+        'Ajoutez une petite patte en feutrine pliée dans la couture du haut et passez-y un anneau ou un mousqueton.',
+
+      materialsKicker: 'Préparation',
+      materialsTitle: 'Matériel nécessaire',
+      materialsDesc:
+        'Très peu de fournitures — même de petites chutes de feutrine conviennent parfaitement.',
+      feltRecHtml:
+        '<strong>Conseil matière :</strong> privilégiez la <strong>feutrine rigide coréenne ou espagnole de 1–1,2 mm</strong>. Elle garde parfaitement la forme nuage, ne se déforme pas et ne bouloche pas.',
+      mat1: 'Feutrine crème et beige-caramel 1–1,2 mm',
+      mat2: 'Petites chutes de feutrine blanche et noire pour les yeux',
+      mat3: 'Fil à broder assorti + fil noir pour la bouche',
+      mat4: 'Un peu de ouate de rembourrage pour un léger volume',
+      mat5: 'Ruban fin ou cordon (12–15 cm) pour la boucle',
+      mat6: 'Ruban gros-grain rose à pois (1–1,5 cm) pour le nœud',
+      mat7: 'Fard à joues sec ou pastel pour les joues (facultatif)',
+      mat8: 'Ciseaux fins, aiguille fine et stylo effaçable à l’air',
+      swatchTitle: 'Palette feutrine & ruban',
+      sw1: 'Feutrine crème',
+      sw2: 'Feutrine caramel',
+      sw3: 'Feutrine blanche',
+      sw4: 'Feutrine noire',
+      sw5: 'Ruban rose à pois',
+
+      pdfKicker: 'Gabarit gratuit · 1 page A4',
+      pdfTitle: 'Pièces du patron & impression à l’échelle 1:1',
+      pdfDesc:
+        'Les 6 pièces sont disposées à taille réelle 1:1 sur une seule page A4 — rien à scotcher.',
+      piecesHeading: '6 pièces sur la feuille A4',
+      piece1: '<span><strong>Corps nuage</strong> — 2 pièces (feutrine crème)</span>',
+      piece2: '<span><strong>Mèche touffue</strong> — 1 pièce (feutrine crème)</span>',
+      piece3: '<span><strong>Tête</strong> — 1 pièce (feutrine caramel)</span>',
+      piece4: '<span><strong>Oreilles</strong> — 2 ou 4 pièces (feutrine caramel)</span>',
+      piece5: '<span><strong>Pattes</strong> — 4 pièces par paires (feutrine caramel)</span>',
+      piece6: '<span><strong>Yeux</strong> — 2 ovales blancs et 2 pupilles noires</span>',
+      printHeading: 'Réglages d’impression 1:1',
+      printQuoteHtml:
+        'Dans la fenêtre d’impression, choisissez <strong>« Taille réelle » (100%)</strong> et désactivez « Ajuster à la page ». Vérifiez ensuite le <strong>carré de contrôle 5×5 cm</strong> à la règle.',
+      pdfPill1: 'Format A4 · 1 page',
+      pdfPill2: 'Échelle 1:1',
+      pdfPill3: 'Sans marges',
+      pdfPill4: 'Hauteur ~10–11 cm',
+      downloadBtn: '↓ Télécharger le patron PDF (A4, 1 page)',
+      printHelpLead: 'Besoin d’aide pour l’imprimante ?',
+      printHelpLink: 'Guide d’impression PDF A4 →',
+
+      stepsKicker: 'Tutoriel · 7 étapes simples',
+      stepsTitle: 'Instructions de couture pas à pas',
+      stepsDesc:
+        'Un tutoriel accessible même aux débutants — sans machine à coudre.',
+      stepsNoticeHtml:
+        '<strong>À savoir avant de couper :</strong> la feutrine ne s’effiloche pas. Coupez exactement sur le trait sans ajouter de marges et cousez à la main sur l’endroit.',
+      step1Title: 'Découpez toutes les pièces',
+      step1Text:
+        'Reportez les contours sur la feutrine et coupez net sur le trait sans marge. Utilisez de petits ciseaux de broderie pour les yeux, pupilles et oreilles.',
+      step2Title: 'Assemblez le visage',
+      step2Text:
+        'Disposez les ovales blancs sur le haut du visage et fixez-les au point avant discret avec 1 brin de fil blanc, puis cousez les pupilles noires par-dessus.',
+      step3Title: 'Ajoutez l’éclat des yeux et le sourire',
+      step3Text:
+        'Faites un petit point blanc sur chaque pupille pour donner vie au regard, puis brodez un nez en Y et un sourire avec 2 brins de fil noir.',
+      step4Title: 'Cousez la tête et la mèche sur le corps',
+      step4Text:
+        'Centrez la tête sur la face avant du corps nuage et cousez tout autour au fil assorti, puis fixez la mèche crème légèrement en chevauchement.',
+      step5Title: 'Assemblez les pattes (et les oreilles doublées)',
+      step5Text:
+        'Superposez les pattes par paires et cousez le bas arrondi en laissant le haut ouvert. Faites de même si vous avez coupé des oreilles doubles.',
+      step6Title: 'Cousez le corps et rembourrez légèrement',
+      step6Text:
+        'Assemblez les deux faces du corps envers contre envers en glissant oreilles, pattes et boucle de ruban entre les couches. Cousez au point de feston (2 brins crème), laissez 3–4 cm pour rembourrer légèrement puis fermez.',
+      step7Title: 'Ajoutez le nœud rose et les joues rosées',
+      step7Text:
+        'Nouez un petit nœud en ruban rose à pois et fixez-le près de l’oreille. Estompez un peu de fard sec sur les joues avec un coton-tige — c’est prêt !',
+
+      tipsKicker: 'Astuces pro',
+      tipsTitle: '3 conseils pour une finition parfaite',
+      tip1Badge: 'Astuce 1',
+      tip1Title: 'Maintenez les petites pièces avec une pointe de colle',
+      tip1Text:
+        'Une micro-goutte de colle textile au centre des yeux empêche les pièces de glisser sous l’aiguille.',
+      tip2Badge: 'Astuce 2',
+      tip2Title: 'Cachez les nœuds entre les couches',
+      tip2Text:
+        'Démarrez et terminez votre fil entre les deux épaisseurs de feutrine pour un dos impeccable.',
+      tip3Badge: 'Astuce 3',
+      tip3Title: 'Créez une série de petits cadeaux',
+      tip3Text:
+        'En une soirée, réalisez 4 ou 5 moutons en variant simplement la couleur des rubans.',
+
+      faqKicker: 'Questions fréquentes',
+      faqTitle: 'FAQ',
+      faq1Q: 'Puis-je utiliser de la feutrine souple ?',
+      faq1A:
+        'Oui, la feutrine souple convient aussi : rembourrez simplement sans tasser et resserrez légèrement vos points de feston (2–3 mm).',
+      faq2Q: 'Peut-on coller les yeux au pistolet à colle ?',
+      faq2A:
+        'Pour une décoration de sapin, oui, mais la couture main au fil mouliné est plus durable et ne tache pas la feutrine claire.',
+      faq3Q: 'Combien de temps faut-il pour coudre un mouton ?',
+      faq3A:
+        'Environ 30 minutes pour le premier (découpe incluse), puis 15 à 20 minutes pour les suivants.',
+
+      morePatternsTitle: 'Autres patrons gratuits',
+      more1Tag: 'PDF A4 · 4 tailles',
+      more1Name: 'Coussin mouton & pique-aiguilles (Bouclette & Feutrine) →',
+      more1Desc:
+        'Mouton nuage en 4 tailles — du pique-aiguilles de 8 cm au grand coussin de 46 cm.',
+      more2Tag: 'PDF A4 · 3 tailles',
+      more2Name: 'Coussin mouton carré en bouclette et velours →',
+      more2Desc:
+        'Coussin déco 30, 40 ou 45 cm avec visage en velours côtelé.',
+      more3Tag: 'Catalogue · CraftyNook Home',
+      more3Name: 'Tous les patrons gratuits et astuces →',
+      more3Desc:
+        'Retourner à l’accueil CraftyNook Home avec tous les patrons PDF A4.',
+
+      footerPrivacy: 'Politique de confidentialité',
+      footerNote: 'Patrons gratuits réservés à un usage personnel',
+      pinterestFooter: 'Pinterest',
+      pinterestAria: 'Ouvrir le profil CraftyNook Home sur Pinterest',
+      backToTop: 'Haut ↑'
+    },
+
+    es: {
+      htmlLang: 'es',
+      ogLocale: 'es_ES',
+      pageTitle:
+        'Oveja de fieltro (Símbolo 2027): Patrón PDF gratis (1 hoja A4) y tutorial | CraftyNook Home',
+      pageDescription:
+        'Descarga el patrón PDF A4 gratuito de una ovejita plana de fieltro (escala 1:1, 1 hoja sin unir). Tutorial paso a paso para coser a mano en 20–30 minutos.',
+      ogTitle:
+        'Oveja de fieltro (Símbolo 2027): Patrón PDF A4 gratis y tutorial paso a paso',
+      ogDescription:
+        'Cose a mano en 20–30 minutos una ovejita de fieltro para el árbol, imán o broche. Incluye patrón PDF A4 a escala 1:1.',
+      twitterTitle:
+        'Oveja de fieltro — Patrón PDF A4 gratis (1 hoja) | CraftyNook Home',
+      twitterDescription:
+        'Patrón PDF A4 gratuito a escala 1:1 y guía paso a paso para coser a mano.',
+
+      brandSub: 'Patrones gratis y Costura',
+      navCatalog: '← Todos los patrones',
+      navMaterials: 'Materiales',
+      navPdf: 'Patrón PDF',
+      navSteps: 'Tutorial',
+      navFaq: 'FAQ',
+
+      heroBack: '← Todos los patrones CraftyNook Home',
+      heroKicker: 'Patrón PDF gratuito · Símbolo 2027',
+      heroTitle:
+        'Oveja de fieltro — Símbolo 2027: Patrón PDF gratis (1 hoja A4) y tutorial paso a paso',
+      heroLead:
+        'Esta ovejita plana de fieltro se cose completamente a mano, sin máquina de coser, en solo 20–30 minutos. Cabe en una sola hoja A4 sin pegar piezas y mide unos 10–11 cm de alto.',
+      badge1: '1 hoja A4 sin unir',
+      badge2: 'A mano en 20–30 min',
+      badge3: 'Adorno / imán / broche',
+      heroCtaPdf: '↓ Descargar patrón PDF',
+      heroCtaSteps: 'Tutorial paso a paso',
+      heroImgAlt:
+        'Ovejita de fieltro crema y caramelo con lazo rosa colgada en el árbol de Navidad',
+      heroCaption: 'Ovejita de fieltro terminada (~10–11 cm)',
+      heroMediaPill: 'PDF A4 · 1:1',
+
+      ideasKicker: 'Una plantilla, cuatro ideas',
+      ideasTitle: '4 ideas que puedes hacer con este patrón',
+      ideasDesc:
+        'Convierte la misma plantilla sencilla en cuatro detalles diferentes según el cierre que elijas.',
+      idea1Title: 'Adorno para el árbol o colgante',
+      idea1Text:
+        'Coloca una lazada de cinta fina o cordel en la costura superior para crear un adorno ligero e irrompible.',
+      idea2Title: 'Imán de nevera',
+      idea2Text:
+        'Pega un imán plano en la parte trasera o esconde un pequeño imán de neodimio dentro al rellenar.',
+      idea3Title: 'Broche para abrigo o bolso',
+      idea3Text:
+        'Cose una base metálica de broche en la pieza trasera antes de unir ambas capas.',
+      idea4Title: 'Llavero o colgante de mochila',
+      idea4Text:
+        'Añade una tira doblada de fieltro en la parte superior y coloca una anilla o mosquetón.',
+
+      materialsKicker: 'Preparación',
+      materialsTitle: 'Materiales necesarios',
+      materialsDesc:
+        'Materiales mínimos — incluso pequeños retales de fieltro sirven perfectamente.',
+      feltRecHtml:
+        '<strong>Recomendación:</strong> usa <strong>fieltro rígido coreano o español de 1–1,2 mm</strong>. Mantiene limpia la silueta de nube y no forma bolitas.',
+      mat1: 'Fieltro crema y beige caramelo de 1–1,2 mm',
+      mat2: 'Retales de fieltro blanco y negro para los ojos',
+      mat3: 'Hilo de bordar a tono + hilo negro para la boca',
+      mat4: 'Un poco de relleno suave (fibra hueca)',
+      mat5: 'Cinta fina o cordón (12–15 cm) para colgar',
+      mat6: 'Cinta rosa de lunares (1–1,5 cm) para el lazo',
+      mat7: 'Colorete seco o pastel para las mejillas (opcional)',
+      mat8: 'Tijeras afiladas, aguja fina y marcador borrable',
+      swatchTitle: 'Paleta de fieltro y cinta',
+      sw1: 'Fieltro crema',
+      sw2: 'Fieltro caramelo',
+      sw3: 'Fieltro blanco',
+      sw4: 'Fieltro negro',
+      sw5: 'Cinta rosa',
+
+      pdfKicker: 'Plantilla gratuita · 1 hoja A4',
+      pdfTitle: 'Piezas del patrón e impresión 1:1',
+      pdfDesc:
+        'Las 6 piezas están colocadas a escala real 1:1 en una sola hoja A4 — sin pegar hojas.',
+      piecesHeading: '6 piezas en la hoja A4',
+      piece1: '<span><strong>Cuerpo nube</strong> — 2 pzas. (fieltro crema)</span>',
+      piece2: '<span><strong>Flequillo</strong> — 1 pza. (fieltro crema)</span>',
+      piece3: '<span><strong>Carita</strong> — 1 pza. (fieltro caramelo)</span>',
+      piece4: '<span><strong>Orejas</strong> — 2 o 4 pzas. (fieltro caramelo)</span>',
+      piece5: '<span><strong>Patitas</strong> — 4 pzas. por pares (fieltro caramelo)</span>',
+      piece6: '<span><strong>Ojos</strong> — 2 óvalos blancos y 2 pupilas negras</span>',
+      printHeading: 'Ajustes de impresión 1:1',
+      printQuoteHtml:
+        'Elige <strong>«Tamaño real» (100%)</strong> y desactiva «Ajustar a la página». Comprueba con una regla el <strong>cuadrado de prueba de 5×5 cm</strong>.',
+      pdfPill1: 'Formato A4 · 1 hoja',
+      pdfPill2: 'Escala 1:1',
+      pdfPill3: 'Sin margen de costura',
+      pdfPill4: 'Altura ~10–11 cm',
+      downloadBtn: '↓ Descargar patrón PDF (A4, 1 hoja)',
+      printHelpLead: '¿Necesitas ayuda con la impresora?',
+      printHelpLink: 'Guía para imprimir PDF A4 →',
+
+      stepsKicker: 'Tutorial · 7 pasos fáciles',
+      stepsTitle: 'Instrucciones paso a paso',
+      stepsDesc: 'Fácil incluso para principiantes — sin máquina de coser.',
+      stepsNoticeHtml:
+        '<strong>Antes de empezar:</strong> el fieltro no necesita márgenes de costura. Corta justo por la línea y cose a mano por el derecho.',
+      step1Title: 'Corta todas las piezas',
+      step1Text:
+        'Marca los contornos y corta sin margen. Usa tijeras pequeñas para ojos, pupilas y orejas.',
+      step2Title: 'Monta la carita',
+      step2Text:
+        'Cose los óvalos blancos en la parte superior de la carita y fija las pupilas negras encima.',
+      step3Title: 'Da vida a la mirada y borda la sonrisa',
+      step3Text:
+        'Haz una puntadita blanca de brillo en cada pupila y borda la nariz en Y con 2 hebras de hilo negro.',
+      step4Title: 'Cose la cara y el flequillo al cuerpo',
+      step4Text:
+        'Centra la carita en la pieza delantera del cuerpo y cósela alrededor; después añade el flequillo encima.',
+      step5Title: 'Une las patitas (y orejas dobles)',
+      step5Text:
+        'Cose las patitas por pares siguiendo la curva inferior y dejando abierto el borde superior.',
+      step6Title: 'Cose el cuerpo y rellena',
+      step6Text:
+        'Une ambas caras del cuerpo colocando orejas, patitas y cinta entre las capas. Cose con punto festón, deja 3–4 cm para rellenar suavemente y cierra.',
+      step7Title: 'Añade el lazo rosa y el rubor',
+      step7Text:
+        'Ata un lacito con la cinta rosa de lunares, cóselo junto a la oreja y aplica un toque suave de rubor en las mejillas.',
+
+      tipsKicker: 'Trucos de costura',
+      tipsTitle: '3 consejos para un acabado perfecto',
+      tip1Badge: 'Consejo 1',
+      tip1Title: 'Sujeta piezas pequeñas con una gota de pegamento',
+      tip1Text: 'Una gotita en el centro evita que los ojos se muevan al coser.',
+      tip2Badge: 'Consejo 2',
+      tip2Title: 'Esconde los nudos entre capas',
+      tip2Text: 'Saca la aguja por dentro de las capas antes de cortar el hilo.',
+      tip3Badge: 'Consejo 3',
+      tip3Title: 'Haz una colección de regalo',
+      tip3Text: 'Cose 4 o 5 ovejitas en una tarde cambiando el color del lazo.',
+
+      faqKicker: 'Preguntas frecuentes',
+      faqTitle: 'FAQ',
+      faq1Q: '¿Sirve fieltro blando?',
+      faq1A: 'Sí, solo rellena sin apretar demasiado y haz puntadas algo más juntas (2–3 mm).',
+      faq2Q: '¿Puedo pegar los ojos con silicona caliente?',
+      faq2A: 'Para adorno de árbol sí, aunque cosido a mano queda más limpio y duradero.',
+      faq3Q: '¿Cuánto tiempo lleva coser una ovejita?',
+      faq3A: 'Unos 30 minutos la primera vez y 15–20 minutos las siguientes.',
+
+      morePatternsTitle: 'Más patrones gratis',
+      more1Tag: 'PDF A4 · 4 tamaños',
+      more1Name: 'Cojín oveja y alfiletero (Bouclé y Fieltro) →',
+      more1Desc: 'Ovejita esponjosa en 4 tamaños — desde alfiletero de 8 cm hasta cojín de 46 cm.',
+      more2Tag: 'PDF A4 · 3 tamaños',
+      more2Name: 'Cojín oveja cuadrado de bouclé y pana →',
+      more2Desc: 'Cojín decorativo de 30, 40 o 45 cm con carita de pana.',
+      more3Tag: 'Catálogo · CraftyNook Home',
+      more3Name: 'Todos los patrones y consejos →',
+      more3Desc: 'Volver a la página principal de CraftyNook Home.',
+
+      footerPrivacy: 'Política de privacidad',
+      footerNote: 'Patrones gratuitos solo para uso personal',
+      pinterestFooter: 'Pinterest',
+      pinterestAria: 'Abrir CraftyNook Home en Pinterest',
+      backToTop: 'Arriba ↑'
+    },
+
+    de: {
+      htmlLang: 'de',
+      ogLocale: 'de_DE',
+      pageTitle:
+        'Filz-Schaf Anhänger (Symbol 2027): Kostenloses PDF-Schnittmuster (1 A4-Blatt) | CraftyNook Home',
+      pageDescription:
+        'Lade das kostenlose 1:1-A4-PDF-Schnittmuster für ein flaches Filz-Schaf herunter (1 Blatt ohne Kleben). Schritt-für-Schritt-Nähanleitung von Hand in 20–30 Minuten.',
+      ogTitle:
+        'Filz-Schaf (Symbol 2027): Kostenloses 1-Blatt-A4-PDF & Schritt-für-Schritt-Anleitung',
+      ogDescription:
+        'Nähe in 20–30 Minuten von Hand ein süßes Filz-Schaf als Christbaumanhänger, Magnet oder Brosche. Inklusive A4-PDF 1:1.',
+      twitterTitle:
+        'Filz-Schaf — Kostenloses A4-PDF-Schnittmuster | CraftyNook Home',
+      twitterDescription:
+        'Kostenloses 1:1-A4-PDF und Handnähanleitung in 20–30 Minuten.',
+
+      brandSub: 'Kostenlose Schnittmuster & Nähen',
+      navCatalog: '← Alle Schnittmuster',
+      navMaterials: 'Material',
+      navPdf: 'PDF-Vorlage',
+      navSteps: 'Nähanleitung',
+      navFaq: 'FAQ',
+
+      heroBack: '← Alle CraftyNook Home Schnittmuster',
+      heroKicker: 'Kostenloses PDF-Schnittmuster · Symbol 2027',
+      heroTitle:
+        'Filz-Schaf — Symbol 2027: Kostenloses A4-PDF (1 Blatt) & Anleitung',
+      heroLead:
+        'Dieses flache Filz-Schaf wird komplett von Hand genäht — ganz ohne Nähmaschine in nur 20–30 Minuten. Alle Teile passen auf ein einziges A4-Blatt ohne Zusammenkleben (~10–11 cm hoch).',
+      badge1: '1 A4-Blatt ohne Kleben',
+      badge2: 'Handgenäht in 20–30 Min.',
+      badge3: 'Anhänger / Magnet / Brosche',
+      heroCtaPdf: '↓ PDF-Schnittmuster laden',
+      heroCtaSteps: 'Schritt-für-Schritt-Anleitung',
+      heroImgAlt:
+        'Flaches Filz-Schaf in Creme und Karamell mit rosa Schleife am Weihnachtsbaum',
+      heroCaption: 'Fertiges Filz-Schaf (~10–11 cm)',
+      heroMediaPill: 'PDF A4 · 1:1',
+
+      ideasKicker: 'Eine Vorlage, vier Ideen',
+      ideasTitle: '4 Ideen für dieses Schnittmuster',
+      ideasDesc:
+        'Aus einer einfachen Vorlage entstehen vier liebevolle Geschenkideen.',
+      idea1Title: 'Christbaumanhänger oder Deko-Anhänger',
+      idea1Text:
+        'Lege oben eine Schlaufe aus schmalem Satinband oder Kordel mit in die Naht ein.',
+      idea2Title: 'Kühlschrankmagnet',
+      idea2Text:
+        'Klebe einen flachen Magneten auf die Rückseite oder verstecke einen kleinen Neodym-Magneten beim Stopfen.',
+      idea3Title: 'Brosche für Mantel oder Tasche',
+      idea3Text:
+        'Nähe eine Broschennadel auf das Rückteil, bevor beide Lagen verbunden werden.',
+      idea4Title: 'Schlüssel- oder Taschenanhänger',
+      idea4Text:
+        'Nähe oben eine kurze Filzschlaufe ein und befestige einen Schlüsselring oder Karabiner.',
+
+      materialsKicker: 'Vorbereitung',
+      materialsTitle: 'Benötigtes Material',
+      materialsDesc:
+        'Nur wenige Grundmaterialien — auch kleine Filzreste eignen sich wunderbar.',
+      feltRecHtml:
+        '<strong>Material-Tipp:</strong> verwende <strong>festen koreanischen oder spanischen Bastelfilz (1–1,2 mm)</strong>. So bleibt die Wolkenform stabil und fusselfrei.',
+      mat1: 'Fester Filz in Creme und Karamell (1–1,2 mm)',
+      mat2: 'Kleine Reste weißer und schwarzer Filz für die Augen',
+      mat3: 'Passendes Stickgarn + schwarzes Garn für den Mund',
+      mat4: 'Etwas Füllwatte für sanftes Volumen',
+      mat5: 'Schmales Band oder Kordel (12–15 cm) als Aufhänger',
+      mat6: 'Rosa Ripsband mit Punkten (1–1,5 cm) für die Schleife',
+      mat7: 'Trockenes Rouge oder Pastell für die Bäckchen (optional)',
+      mat8: 'Scharfe Schere, feine Nadel und selbstlöschender Markierstift',
+      swatchTitle: 'Filz- & Bandpalette',
+      sw1: 'Cremefilz',
+      sw2: 'Karamellfilz',
+      sw3: 'Weißer Filz',
+      sw4: 'Schwarzer Filz',
+      sw5: 'Rosa Schleifenband',
+
+      pdfKicker: 'Kostenlose Vorlage · 1 A4-Blatt',
+      pdfTitle: 'Schnittteile & 1:1-Druckanleitung',
+      pdfDesc:
+        'Alle 6 Teile liegen im echten Maßstab 1:1 auf einem einzigen A4-Blatt — kein Kleben nötig.',
+      piecesHeading: '6 Teile auf dem A4-Blatt',
+      piece1: '<span><strong>Wolkenkörper</strong> — 2× (Cremefilz)</span>',
+      piece2: '<span><strong>Stirnlocke</strong> — 1× (Cremefilz)</span>',
+      piece3: '<span><strong>Gesicht</strong> — 1× (Karamellfilz)</span>',
+      piece4: '<span><strong>Ohren</strong> — 2× oder 4× (Karamellfilz)</span>',
+      piece5: '<span><strong>Beinchen</strong> — 4× paarweise (Karamellfilz)</span>',
+      piece6: '<span><strong>Augen</strong> — 2 weiße Ovale & 2 schwarze Pupillen</span>',
+      printHeading: '1:1-Druckeinstellungen',
+      printQuoteHtml:
+        'Wähle im Druckmenü <strong>„Tatsächliche Größe“ (100 %)</strong> ohne „An Seite anpassen“ und miss das <strong>5×5-cm-Kontrollquadrat</strong> mit dem Lineal nach.',
+      pdfPill1: 'A4 · 1 Blatt',
+      pdfPill2: 'Maßstab 1:1',
+      pdfPill3: 'Ohne Nahtzugabe',
+      pdfPill4: 'Höhe ~10–11 cm',
+      downloadBtn: '↓ PDF-Schnittmuster laden (A4, 1 Blatt)',
+      printHelpLead: 'Hilfe beim Drucken nötig?',
+      printHelpLink: 'Anleitung für A4-PDF-Druck →',
+
+      stepsKicker: 'Anleitung · 7 einfache Schritte',
+      stepsTitle: 'Schritt-für-Schritt-Nähanleitung',
+      stepsDesc:
+        'Anfängerfreundlich von Hand genäht — ganz ohne Nähmaschine.',
+      stepsNoticeHtml:
+        '<strong>Wichtig vorab:</strong> Filz franst nicht aus, daher ohne Nahtzugabe exakt auf der Linie ausschneiden und rechtsseitig von Hand nähen.',
+      step1Title: 'Filzteile ausschneiden',
+      step1Text:
+        'Übertrage die Konturen auf Filz und schneide exakt an der Linie entlang. Für winzige Teile eignet sich eine kleine Stickschere.',
+      step2Title: 'Gesicht zusammensetzen',
+      step2Text:
+        'Nähe die weißen Augenovale oben aufs Gesicht und befestige die schwarzen Pupillen darauf.',
+      step3Title: 'Lichtpunkte & Lächeln sticken',
+      step3Text:
+        'Setze je einen kurzen weißen Stich als Lichtpunkt und sticke das Y-Näschen mit 2 Fäden schwarzem Garn.',
+      step4Title: 'Gesicht & Locke aufnähen',
+      step4Text:
+        'Nähe das fertige Gesicht mittig auf den Vorderkörper und setze die cremefarbene Locke leicht überlappend darüber.',
+      step5Title: 'Beinchen (und doppelte Ohren) nähen',
+      step5Text:
+        'Lege die Beinchen paarweise aufeinander und nähe entlang der unteren Rundung; die Oberkante bleibt offen.',
+      step6Title: 'Körper schließen & leicht füllen',
+      step6Text:
+        'Lege Vorder- und Rückteil aufeinander, schiebe Ohren, Beinchen und Aufhängeschlaufe dazwischen und umstich den Rand im Schlingstich. Durch eine 3–4 cm Öffnung locker füllen und schließen.',
+      step7Title: 'Rosa Schleife & Bäckchen',
+      step7Text:
+        'Binde eine kleine Schleife aus rosa Band, nähe sie am Ohr an und betone die Bäckchen bei Bedarf leicht mit Rouge.',
+
+      tipsKicker: 'Profi-Tipps',
+      tipsTitle: '3 Tipps für ein sauberes Ergebnis',
+      tip1Badge: 'Tipp 1',
+      tip1Title: 'Kleinteile mit einem Punkt Kleber fixieren',
+      tip1Text: 'Ein winziger Tropfen Textilkleber in der Mitte verhindert Verrutschen.',
+      tip2Badge: 'Tipp 2',
+      tip2Title: 'Knoten zwischen den Filzlagen verstecken',
+      tip2Text: 'Ziehe den Faden am Ende ins Innere, bevor du ihn abschneidest.',
+      tip3Badge: 'Tipp 3',
+      tip3Title: 'Kleine Geschenkserie nähen',
+      tip3Text: 'An einem Abend entstehen 4–5 Schäfchen mit verschiedenen Schleifenfarben.',
+
+      faqKicker: 'Gut zu wissen',
+      faqTitle: 'Häufige Fragen',
+      faq1Q: 'Kann man auch weichen Filz verwenden?',
+      faq1A: 'Ja, fülle dann nur locker und mache etwas engere Schlingstiche (2–3 mm).',
+      faq2Q: 'Darf man die Augen mit Heißkleber befestigen?',
+      faq2A: 'Für Baumanhänger möglich, aber handgenäht hält es dauerhafter und hinterlässt keine Flecken.',
+      faq3Q: 'Wie lange dauert das Nähen?',
+      faq3A: 'Etwa 30 Minuten beim ersten Schaf, danach 15–20 Minuten pro Stück.',
+
+      morePatternsTitle: 'Weitere kostenlose Schnittmuster',
+      more1Tag: 'PDF A4 · 4 Größen',
+      more1Name: 'Schaf-Kissen & Nadelkissen (Bouclé & Filz) →',
+      more1Desc: 'Kuschelschaf in 4 Größen — vom 8-cm-Nadelkissen bis zum 46-cm-Kissen.',
+      more2Tag: 'PDF A4 · 3 Größen',
+      more2Name: 'Quadratisches Schaf-Kissen aus Bouclé & Kord →',
+      more2Desc: 'Dekokissen in 30, 40 oder 45 cm mit Kordgesicht.',
+      more3Tag: 'Katalog · CraftyNook Home',
+      more3Name: 'Alle kostenlosen Schnittmuster →',
+      more3Desc: 'Zurück zur CraftyNook Home Startseite.',
+
+      footerPrivacy: 'Datenschutzerklärung',
+      footerNote: 'Kostenlose Schnittmuster für den privaten Gebrauch',
+      pinterestFooter: 'Pinterest',
+      pinterestAria: 'CraftyNook Home auf Pinterest öffnen',
+      backToTop: 'Nach oben ↑'
     }
   };
 
@@ -385,12 +893,12 @@
 
     const browserLangs = Array.isArray(navigator.languages) && navigator.languages.length
       ? navigator.languages
-      : [navigator.language || 'ru'];
+      : [navigator.language || 'en'];
     for (let i = 0; i < browserLangs.length; i += 1) {
       const detected = normalizeLang(browserLangs[i]);
       if (detected) return detected;
     }
-    return 'ru';
+    return 'en';
   }
 
   function buildLinkWithLang(baseHref, lang) {
@@ -406,9 +914,9 @@
   }
 
   function applyLanguage(lang, updateUrl) {
-    const normalized = normalizeLang(lang) || 'ru';
+    const normalized = normalizeLang(lang) || 'en';
     currentLang = normalized;
-    const t = I18N[normalized];
+    const t = I18N[normalized] || I18N.en;
 
     document.documentElement.lang = t.htmlLang;
     document.title = t.pageTitle;
@@ -447,18 +955,19 @@
       }
     });
 
+    const privacyLang = normalized === 'ru' ? 'ru' : 'en';
     document.querySelectorAll('[data-base-href]').forEach((link) => {
       const base = link.getAttribute('data-base-href');
       if (base) {
-        link.setAttribute('href', buildLinkWithLang(base, normalized));
+        const targetLang = base.includes('privacy.html') ? privacyLang : normalized;
+        link.setAttribute('href', buildLinkWithLang(base, targetLang));
       }
     });
 
-    document.querySelectorAll('.lang-btn').forEach((btn) => {
-      const isCurrent = btn.getAttribute('data-lang') === normalized;
-      btn.classList.toggle('is-active', isCurrent);
-      btn.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
-    });
+    const selectEl = document.getElementById('lang-select');
+    if (selectEl) {
+      selectEl.value = normalized;
+    }
 
     const isRu = normalized === 'ru';
     document.querySelectorAll('[data-ru-only]').forEach((el) => {
@@ -484,14 +993,14 @@
       versionEl.textContent = APP_VERSION;
     }
 
-    document.querySelectorAll('.lang-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const nextLang = btn.getAttribute('data-lang');
-        if (nextLang && nextLang !== currentLang) {
-          applyLanguage(nextLang, true);
+    const selectEl = document.getElementById('lang-select');
+    if (selectEl) {
+      selectEl.addEventListener('change', () => {
+        if (selectEl.value && selectEl.value !== currentLang) {
+          applyLanguage(selectEl.value, true);
         }
       });
-    });
+    }
 
     const downloadBtn = document.getElementById('download-pdf-btn');
     if (downloadBtn) {

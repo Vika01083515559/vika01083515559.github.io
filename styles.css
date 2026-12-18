@@ -2,7 +2,7 @@
    CraftyNook Home — Главная страница-каталог и статьи-советы по шитью
    Дизайн-система: тёплая уютная палитра (кремовый, мягкий беж, кофейный #3B2F2F),
    крупная высококонтрастная типографика (45+ и мобильные устройства).
-   Версия: v1.1.13
+   Версия: v1.1.14
    ========================================================================== */
 
 :root {
@@ -42,7 +42,7 @@
   --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-body: 'Nunito Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-  --container-max: 1120px;
+  --container-max: 1180px;
 }
 
 *,
@@ -200,39 +200,59 @@ button:focus-visible {
   flex-wrap: wrap;
 }
 
-.lang-switcher {
+.lang-switcher.lang-select-wrap {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  padding: 4px;
+  padding: 0;
   border-radius: var(--radius-pill);
   background: var(--bg-surface);
   border: 1.5px solid var(--border-strong);
-  gap: 4px;
+  min-height: 44px;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
 }
 
-.lang-btn {
+.lang-switcher.lang-select-wrap:hover,
+.lang-switcher.lang-select-wrap:focus-within {
+  background: var(--bg-accent-soft);
+  border-color: var(--accent-primary);
+}
+
+.lang-select-globe {
+  position: absolute;
+  left: 12px;
+  font-size: 15px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.lang-select {
+  appearance: none;
+  -webkit-appearance: none;
   border: none;
   background: transparent;
   color: var(--ink-primary);
-  font-size: 15px;
+  font-family: inherit;
+  font-size: 14.5px;
   font-weight: 800;
-  letter-spacing: 0.04em;
-  padding: 8px 14px;
-  min-height: 40px;
-  min-width: 48px;
+  line-height: 1.2;
+  padding: 10px 28px 10px 34px;
+  min-height: 42px;
   border-radius: var(--radius-pill);
-  line-height: 1;
-  transition: background-color 0.16s ease, color 0.16s ease;
+  cursor: pointer;
 }
 
-.lang-btn:hover {
-  background: var(--bg-accent-soft);
-  color: var(--accent-primary-hover);
+.lang-select:focus-visible {
+  outline: 3px solid var(--accent-primary);
+  outline-offset: 2px;
 }
 
-.lang-btn.is-active {
-  background: var(--accent-primary);
-  color: #FFFFFF;
+.lang-select-arrow {
+  position: absolute;
+  right: 11px;
+  font-size: 12px;
+  color: var(--ink-secondary);
+  pointer-events: none;
 }
 
 .pinterest-header-btn {
@@ -267,19 +287,48 @@ button:focus-visible {
    ========================================================================== */
 
 .hero {
-  padding: 42px 0 38px;
+  padding: 28px 0 28px;
 }
 
-.hero-card {
-  display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-  gap: 36px;
+.hero-card.hero-banner {
+  position: relative;
+  display: flex;
   align-items: center;
-  background: var(--bg-surface);
+  min-height: 450px;
+  border-radius: 24px;
+  overflow: hidden;
+  padding: 46px 52px;
+  background: var(--bg-tint);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: 36px;
   box-shadow: var(--shadow-card);
+}
+
+.hero-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    rgba(250, 246, 240, 0.92) 0%,
+    rgba(250, 246, 240, 0.80) 44%,
+    rgba(250, 246, 240, 0.15) 100%
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 580px;
 }
 
 .hero-kicker {
@@ -289,46 +338,44 @@ button:focus-visible {
   gap: 8px;
   padding: 6px 14px;
   border-radius: var(--radius-pill);
-  background: var(--bg-accent-soft);
+  background: rgba(255, 253, 251, 0.88);
   border: 1px solid var(--accent-line);
   color: var(--accent-primary-hover);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
 .hero-title {
-  margin: 0 0 16px;
+  margin: 0 0 14px;
   font-family: var(--font-display);
-  font-size: clamp(34px, 4.4vw, 48px);
+  font-size: clamp(32px, 4.2vw, 46px);
   font-weight: 700;
-  line-height: 1.12;
+  line-height: 1.1;
   letter-spacing: -0.01em;
   color: var(--ink-primary);
 }
 
 .hero-lead {
   margin: 0;
-  font-size: 18.5px;
-  line-height: 1.68;
-  color: var(--ink-secondary);
-  max-width: 54ch;
+  font-size: 17.5px;
+  line-height: 1.62;
+  color: var(--ink-primary);
+  max-width: 50ch;
 }
 
-.hero-media {
-  margin: 0;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-tint);
-  aspect-ratio: 16 / 10;
+.hero-actions {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
-.hero-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.hero-cta {
+  min-height: 48px;
+  padding: 12px 24px;
+  font-size: 16.5px;
 }
 
 /* ==========================================================================
@@ -466,8 +513,8 @@ button:focus-visible {
 
 .catalog-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
 }
 
 .tips-grid {
@@ -479,9 +526,10 @@ button:focus-visible {
 .pattern-card {
   display: flex;
   flex-direction: column;
+  height: 100%;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   overflow: hidden;
   box-shadow: var(--shadow-card);
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
@@ -500,7 +548,7 @@ button:focus-visible {
 .card-media {
   position: relative;
   display: block;
-  aspect-ratio: 16 / 11;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
   background: var(--bg-tint);
   border-bottom: 1px solid var(--border-subtle);
@@ -514,6 +562,7 @@ button:focus-visible {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   transition: transform 0.35s ease;
 }
 
@@ -523,14 +572,14 @@ button:focus-visible {
 
 .card-badge {
   position: absolute;
-  top: 14px;
-  left: 14px;
+  top: 10px;
+  left: 10px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 7px 14px;
+  padding: 5px 11px;
   border-radius: var(--radius-pill);
-  font-size: 14px;
+  font-size: 12.5px;
   font-weight: 800;
   letter-spacing: 0.02em;
   line-height: 1.1;
@@ -553,12 +602,16 @@ button:focus-visible {
   display: flex;
   flex-direction: column;
   flex: 1 1 auto;
-  padding: 24px 24px 26px;
+  padding: 16px 18px 18px;
+}
+
+.tip-card .card-body {
+  padding: 20px 22px 22px;
 }
 
 .card-category {
-  margin: 0 0 8px;
-  font-size: 13.5px;
+  margin: 0 0 6px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -566,16 +619,16 @@ button:focus-visible {
 }
 
 .card-title {
-  margin: 0 0 12px;
+  margin: 0 0 8px;
   font-family: var(--font-display);
-  font-size: clamp(24px, 2.5vw, 29px);
+  font-size: clamp(20px, 1.9vw, 23px);
   font-weight: 700;
   line-height: 1.18;
   color: var(--ink-primary);
 }
 
 .tip-card .card-title {
-  font-size: clamp(23px, 2.2vw, 26px);
+  font-size: clamp(22px, 2.1vw, 25px);
 }
 
 .card-title a {
@@ -587,30 +640,43 @@ button:focus-visible {
 }
 
 .card-desc {
-  margin: 0 0 20px;
-  font-size: 17px;
-  line-height: 1.62;
+  margin: 0 0 14px;
+  font-size: 15px;
+  line-height: 1.52;
   color: var(--ink-secondary);
   flex: 1 1 auto;
+}
+
+.tip-card .card-desc {
+  font-size: 16.5px;
+  line-height: 1.6;
+  margin-bottom: 18px;
 }
 
 .card-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin: 0 0 22px;
+  gap: 6px;
+  margin: 0 0 16px;
   padding: 0;
   list-style: none;
 }
 
 .card-meta li {
-  padding: 6px 12px;
+  padding: 5px 10px;
   border-radius: var(--radius-sm);
   background: var(--bg-tint);
   color: var(--ink-primary);
-  font-size: 14.5px;
+  font-size: 13px;
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.2;
+}
+
+.catalog-grid .btn {
+  min-height: 44px;
+  padding: 10px 16px;
+  font-size: 15.5px;
+  margin-top: auto;
 }
 
 /* Крупные заметные кнопки */
@@ -1139,32 +1205,96 @@ button:focus-visible {
   color: var(--accent-primary-hover);
 }
 
+.footer-privacy {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-secondary);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.footer-privacy:hover {
+  background: var(--bg-accent-soft);
+  border-color: var(--accent-line);
+  color: var(--accent-primary-hover);
+}
+
+/* ==========================================================================
+   Страница «Политика конфиденциальности» (privacy.html)
+   ========================================================================== */
+
+.privacy-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 0 0 28px;
+  padding: 0;
+  list-style: none;
+}
+
+.privacy-item {
+  min-width: 0;
+  max-width: 100%;
+  padding: 20px 24px;
+  border-radius: var(--radius-md);
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+}
+
+.privacy-item h2 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink-primary);
+}
+
+.privacy-item p {
+  margin: 0;
+  font-size: 17.5px;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+  overflow-wrap: anywhere;
+}
+
+.privacy-item code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+.privacy-meta {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin: 0;
+}
+
 /* ==========================================================================
    Адаптивность (планшеты и смартфоны, без горизонтальной прокрутки)
    ========================================================================== */
 
-@media (max-width: 980px) {
-  .hero-card {
-    grid-template-columns: 1fr;
-    gap: 24px;
-    padding: 28px;
-  }
-
-  .hero-media {
-    aspect-ratio: 16 / 9;
-  }
-
+@media (max-width: 1099px) {
   .catalog-grid,
-  .tips-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
+  .tips-grid,
   .benefits-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .hero-card.hero-banner {
+    min-height: 410px;
+    padding: 36px 34px;
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 699px) {
   body {
     font-size: 17.5px;
   }
@@ -1195,20 +1325,41 @@ button:focus-visible {
   }
 
   .hero {
-    padding: 24px 0 22px;
+    padding: 18px 0 18px;
   }
 
-  .hero-card {
-    padding: 22px 18px;
-    border-radius: var(--radius-md);
+  .hero-card.hero-banner {
+    min-height: 375px;
+    padding: 26px 20px;
+    border-radius: 24px;
+    align-items: flex-end;
+  }
+
+  .hero-overlay {
+    background: linear-gradient(
+      90deg,
+      rgba(250, 246, 240, 0.94) 0%,
+      rgba(250, 246, 240, 0.84) 68%,
+      rgba(250, 246, 240, 0.38) 100%
+    );
+  }
+
+  .hero-title {
+    font-size: 29px;
+    margin-bottom: 10px;
   }
 
   .hero-lead {
-    font-size: 17.5px;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  .hero-actions {
+    margin-top: 16px;
   }
 
   .section {
-    padding: 32px 0 42px;
+    padding: 30px 0 40px;
   }
 
   .filter-tabs {
@@ -1225,11 +1376,11 @@ button:focus-visible {
   .catalog-grid,
   .tips-grid {
     grid-template-columns: 1fr;
-    gap: 22px;
+    gap: 20px;
   }
 
   .card-body {
-    padding: 22px 20px 24px;
+    padding: 16px 18px 18px;
   }
 
   .benefits-grid,
@@ -1249,6 +1400,10 @@ button:focus-visible {
   .article-card {
     padding: 24px 18px 28px;
     border-radius: var(--radius-md);
+  }
+
+  .privacy-item {
+    padding: 18px 16px;
   }
 
   .tip-step {

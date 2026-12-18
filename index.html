@@ -68,9 +68,16 @@
       </a>
 
       <div class="header-controls">
-        <div class="lang-switcher" role="group" aria-label="Выбор языка / Language switcher">
-          <button type="button" class="lang-btn is-active" data-lang="ru" aria-pressed="true">RU</button>
-          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        <div class="lang-switcher lang-select-wrap">
+          <span class="lang-select-globe" aria-hidden="true">🌐</span>
+          <select class="lang-select" id="lang-select" aria-label="Выбор языка / Language">
+            <option value="ru">RU (Русский)</option>
+            <option value="en">EN (English)</option>
+            <option value="fr">FR (Français)</option>
+            <option value="es">ES (Español)</option>
+            <option value="de">DE (Deutsch)</option>
+          </select>
+          <span class="lang-select-arrow" aria-hidden="true">▾</span>
         </div>
 
         <!-- Ссылка на Pinterest (также задана в app.js в константе PINTEREST_PROFILE_URL для быстрой смены ника) -->
@@ -96,23 +103,27 @@
     <!-- Приветственный блок (Hero) -->
     <section class="hero" aria-labelledby="hero-heading">
       <div class="container">
-        <div class="hero-card">
+        <div class="hero-card hero-banner">
+          <img
+            class="hero-bg-img"
+            src="images/og-cover.jpg"
+            width="1200"
+            height="630"
+            loading="eager"
+            data-i18n-alt="heroImgAlt"
+            alt="Уютный рабочий стол рукодельницы сверху: кремовое букле, бежевый вельвет, моток хлопковой пряжи, деревянный крючок, винтажные ножницы, деревянные пуговицы, игольница и чашка чая"
+          />
+          <div class="hero-overlay" aria-hidden="true"></div>
           <div class="hero-content">
             <p class="hero-kicker" data-i18n="heroKicker">PDF A4 · Масштаб 1:1 · Бесплатно</p>
             <h1 class="hero-title" id="hero-heading" data-i18n="heroTitle">Уютные выкройки для дома, которые легко сшить за вечер</h1>
             <p class="hero-lead" data-i18n="heroLead">
               Здесь собраны простые и проверенные выкройки подушек и мягких игрушек в формате PDF A4 (масштаб 1:1) и практичные советы по работе с капризными тканями. Выбирайте проект, печатайте листы на обычном домашнем принтере и шейте в удовольствие — без регистрации и сложных расчётов.
             </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary btn-inline hero-cta" href="#catalog" data-i18n="heroCta">Смотреть выкройки ↓</a>
+            </div>
           </div>
-          <figure class="hero-media">
-            <img
-              src="images/og-cover.jpg"
-              width="1200"
-              height="630"
-              data-i18n-alt="heroImgAlt"
-              alt="Уютный рабочий стол рукодельницы сверху: кремовое букле, бежевый вельвет, моток хлопковой пряжи, деревянный крючок, винтажные ножницы, деревянные пуговицы, игольница и чашка чая"
-            />
-          </figure>
         </div>
       </div>
     </section>
@@ -169,28 +180,51 @@
                   loading="eager"
                   data-alt-ru="Квадратная подушка-овечка из кремового букле и бежевого вельвета в рубчик"
                   data-alt-en="Square sheep pillow made from cream bouclé and beige ribbed corduroy"
+                  data-alt-fr="Coussin mouton carré en bouclette crème et velours côtelé beige"
+                  data-alt-es="Cojín oveja cuadrado de tejido bouclé crema y pana beige"
+                  data-alt-de="Quadratisches Schaf-Kissen aus cremefarbenem Bouclé und beigem Kord"
                   alt="Квадратная подушка-овечка из кремового букле и бежевого вельвета в рубчик"
                 />
-                <span class="card-badge card-badge-ready" data-ru="PDF A4 · Бесплатно" data-en="Free PDF A4">PDF A4 · Бесплатно</span>
+                <span
+                  class="card-badge card-badge-ready"
+                  data-ru="PDF A4 · Бесплатно"
+                  data-en="Free PDF A4"
+                  data-fr="PDF A4 · Gratuit"
+                  data-es="PDF A4 · Gratis"
+                  data-de="PDF A4 · Gratis"
+                >PDF A4 · Бесплатно</span>
               </a>
               <div class="card-body">
-                <p class="card-category" data-ru="Выкройка и мастер-класс" data-en="Pattern & Tutorial">Выкройка и мастер-класс</p>
+                <p
+                  class="card-category"
+                  data-ru="Выкройка и мастер-класс"
+                  data-en="Pattern & Tutorial"
+                  data-fr="Patron & Tutoriel"
+                  data-es="Patrón y Tutorial"
+                  data-de="Schnittmuster & Anleitung"
+                >Выкройка и мастер-класс</p>
                 <h4 class="card-title">
                   <a
                     data-base-href="./square-sheep-pillow/"
                     href="./square-sheep-pillow/?lang=ru"
                     data-ru="Квадратная подушка-овечка из букле и вельвета"
                     data-en="Square Sheep Pillow from Bouclé & Corduroy"
+                    data-fr="Coussin mouton carré en bouclette et velours"
+                    data-es="Cojín oveja cuadrado de bouclé y pana"
+                    data-de="Quadratisches Schaf-Kissen aus Bouclé & Kord"
                   >Квадратная подушка-овечка из букле и вельвета</a>
                 </h4>
                 <p
                   class="card-desc"
                   data-ru='3 размера (30, 40 и 45 см / 12", 16", 18"), готовый PDF A4 в масштабе 1:1 и пошаговая инструкция.'
                   data-en='3 sizes (30, 40 & 45 cm / 12", 16", 18"), printable 1:1 scale A4 PDF pattern and step-by-step instructions.'
+                  data-fr='3 tailles (30, 40 et 45 cm), patron PDF A4 à l’échelle 1:1 et tutoriel pas à pas.'
+                  data-es='3 tamaños (30, 40 y 45 cm), patrón PDF A4 a escala 1:1 e instrucciones paso a paso.'
+                  data-de='3 Größen (30, 40 & 45 cm), A4-PDF-Schnittmuster im Maßstab 1:1 mit Schritt-für-Schritt-Anleitung.'
                 >3 размера (30, 40 и 45 см / 12", 16", 18"), готовый PDF A4 в масштабе 1:1 и пошаговая инструкция.</p>
                 <ul class="card-meta" data-i18n-aria="cardMetaAria" aria-label="Особенности выкройки">
-                  <li data-ru="30 · 40 · 45 см" data-en='12" · 16" · 18"'>30 · 40 · 45 см</li>
-                  <li data-ru="Масштаб 1:1" data-en="1:1 Scale">Масштаб 1:1</li>
+                  <li data-ru="30 · 40 · 45 см" data-en='12" · 16" · 18"' data-fr="30 · 40 · 45 cm" data-es="30 · 40 · 45 cm" data-de="30 · 40 · 45 cm">30 · 40 · 45 см</li>
+                  <li data-ru="Масштаб 1:1" data-en="1:1 Scale" data-fr="Échelle 1:1" data-es="Escala 1:1" data-de="Maßstab 1:1">Масштаб 1:1</li>
                 </ul>
                 <a
                   class="btn btn-primary"
@@ -198,6 +232,9 @@
                   href="./square-sheep-pillow/?lang=ru"
                   data-ru="Открыть выкройку →"
                   data-en="Open Pattern →"
+                  data-fr="Voir le patron →"
+                  data-es="Ver patrón →"
+                  data-de="Schnittmuster öffnen →"
                 >Открыть выкройку →</a>
               </div>
             </article>
@@ -216,28 +253,51 @@
                   loading="eager"
                   data-alt-ru="Овечка-подушка и игольница из молочного букле и серого фетра с бантиком"
                   data-alt-en="Fluffy sheep pillow and pincushion made of cream bouclé and gray felt"
+                  data-alt-fr="Coussin mouton et pique-aiguilles en bouclette crème et feutrine grise"
+                  data-alt-es="Cojín oveja y alfiletero de bouclé crema y fieltro gris con lazo"
+                  data-alt-de="Flauschiges Schaf-Kissen & Nadelkissen aus Bouclé und grauem Filz"
                   alt="Овечка-подушка и игольница из молочного букле и серого фетра с бантиком"
                 />
-                <span class="card-badge card-badge-ready" data-ru="PDF A4 · Бесплатно" data-en="Free PDF A4">PDF A4 · Бесплатно</span>
+                <span
+                  class="card-badge card-badge-ready"
+                  data-ru="PDF A4 · Бесплатно"
+                  data-en="Free PDF A4"
+                  data-fr="PDF A4 · Gratuit"
+                  data-es="PDF A4 · Gratis"
+                  data-de="PDF A4 · Gratis"
+                >PDF A4 · Бесплатно</span>
               </a>
               <div class="card-body">
-                <p class="card-category" data-ru="Выкройка и мастер-класс" data-en="Pattern & Tutorial">Выкройка и мастер-класс</p>
+                <p
+                  class="card-category"
+                  data-ru="Выкройка и мастер-класс"
+                  data-en="Pattern & Tutorial"
+                  data-fr="Patron & Tutoriel"
+                  data-es="Patrón y Tutorial"
+                  data-de="Schnittmuster & Anleitung"
+                >Выкройка и мастер-класс</p>
                 <h4 class="card-title">
                   <a
                     data-base-href="./ovechka-podushka/"
                     href="./ovechka-podushka/?lang=ru"
                     data-ru="Овечка-подушка и игольница из букле и фетра"
                     data-en="Sheep Pillow & Pincushion (Bouclé & Felt)"
+                    data-fr="Coussin mouton et pique-aiguilles (Bouclette & Feutrine)"
+                    data-es="Cojín oveja y alfiletero (Bouclé y Fieltro)"
+                    data-de="Schaf-Kissen & Nadelkissen (Bouclé & Filz)"
                   >Овечка-подушка и игольница из букле и фетра</a>
                 </h4>
                 <p
                   class="card-desc"
                   data-ru="4 размера (от 8 см игольницы до подушки 46 см), PDF A4 1:1 и схема склейки."
                   data-en="4 sizes (from an 8 cm pincushion up to a 46 cm pillow), 1:1 A4 PDF templates and sheet assembly map."
+                  data-fr="4 tailles (du pique-aiguilles de 8 cm au coussin de 46 cm), PDF A4 1:1 et plan d’assemblage."
+                  data-es="4 tamaños (desde alfiletero de 8 cm hasta cojín de 46 cm), PDF A4 1:1 y mapa de montaje."
+                  data-de="4 Größen (vom 8-cm-Nadelkissen bis zum 46-cm-Kissen), A4-PDF 1:1 und Klebeplan."
                 >4 размера (от 8 см игольницы до подушки 46 см), PDF A4 1:1 и схема склейки.</p>
                 <ul class="card-meta" data-i18n-aria="cardMetaAria" aria-label="Особенности выкройки">
-                  <li data-ru="8 · 18 · 34 · 46 см" data-en="8 · 18 · 34 · 46 cm">8 · 18 · 34 · 46 см</li>
-                  <li data-ru="Схема склейки A4" data-en="A4 Assembly Map">Схема склейки A4</li>
+                  <li data-ru="8 · 18 · 34 · 46 см" data-en="8 · 18 · 34 · 46 cm" data-fr="8 · 18 · 34 · 46 cm" data-es="8 · 18 · 34 · 46 cm" data-de="8 · 18 · 34 · 46 cm">8 · 18 · 34 · 46 см</li>
+                  <li data-ru="Схема склейки A4" data-en="A4 Assembly Map" data-fr="Plan d’assemblage A4" data-es="Mapa de montaje A4" data-de="A4-Klebeplan">Схема склейки A4</li>
                 </ul>
                 <a
                   class="btn btn-primary"
@@ -245,6 +305,9 @@
                   href="./ovechka-podushka/?lang=ru"
                   data-ru="Открыть выкройку →"
                   data-en="Open Pattern →"
+                  data-fr="Voir le patron →"
+                  data-es="Ver patrón →"
+                  data-de="Schnittmuster öffnen →"
                 >Открыть выкройку →</a>
               </div>
             </article>
@@ -263,28 +326,51 @@
                   loading="eager"
                   data-alt-ru="Плоская овечка из молочного и карамельного фетра с розовым бантиком на новогодней ёлке"
                   data-alt-en="Flat felt sheep ornament made of cream and caramel felt with a pink ribbon bow on a Christmas tree"
+                  data-alt-fr="Petit mouton plat en feutrine crème et caramel avec un nœud rose sur le sapin"
+                  data-alt-es="Ovejita plana de fieltro crema y caramelo con lazo rosa en el árbol de Navidad"
+                  data-alt-de="Flaches Filz-Schaf in Creme und Karamell mit rosa Schleife am Weihnachtsbaum"
                   alt="Плоская овечка из молочного и карамельного фетра с розовым бантиком на новогодней ёлке"
                 />
-                <span class="card-badge card-badge-ready" data-ru="PDF A4 · 1 лист" data-en="Free PDF A4 · 1 Sheet">PDF A4 · 1 лист</span>
+                <span
+                  class="card-badge card-badge-ready"
+                  data-ru="PDF A4 · 1 лист"
+                  data-en="Free PDF A4 · 1 Sheet"
+                  data-fr="PDF A4 · 1 page"
+                  data-es="PDF A4 · 1 hoja"
+                  data-de="PDF A4 · 1 Blatt"
+                >PDF A4 · 1 лист</span>
               </a>
               <div class="card-body">
-                <p class="card-category" data-ru="Выкройка и мастер-класс" data-en="Pattern & Tutorial">Выкройка и мастер-класс</p>
+                <p
+                  class="card-category"
+                  data-ru="Выкройка и мастер-класс"
+                  data-en="Pattern & Tutorial"
+                  data-fr="Patron & Tutoriel"
+                  data-es="Patrón y Tutorial"
+                  data-de="Schnittmuster & Anleitung"
+                >Выкройка и мастер-класс</p>
                 <h4 class="card-title">
                   <a
                     data-base-href="./felt-sheep/"
                     href="./felt-sheep/?lang=ru"
                     data-ru="Овечка из фетра — символ 2027 года"
                     data-en="Felt Sheep Ornament — 2027 Symbol"
+                    data-fr="Mouton en feutrine — Symbole 2027"
+                    data-es="Oveja de fieltro — Símbolo 2027"
+                    data-de="Filz-Schaf Anhänger — Symbol 2027"
                   >Овечка из фетра — символ 2027 года</a>
                 </h4>
                 <p
                   class="card-desc"
                   data-ru="Плоская игрушка на ёлку, магнит или брошь (~10–11 см): шьётся вручную за 20–30 минут по 1 листу A4."
                   data-en="Flat Christmas ornament, magnet, or brooch (~10–11 cm): hand-sewn in 20–30 minutes from a single A4 PDF sheet."
+                  data-fr="Décoration de sapin, aimant ou broche (~10–11 cm) : cousu main en 20–30 min sur 1 feuille A4."
+                  data-es="Adorno navideño, imán o broche (~10–11 cm): cosido a mano en 20–30 min en 1 hoja A4."
+                  data-de="Christbaumanhänger, Magnet oder Brosche (~10–11 cm): in 20–30 Min. von Hand genäht (1 A4-Blatt)."
                 >Плоская игрушка на ёлку, магнит или брошь (~10–11 см): шьётся вручную за 20–30 минут по 1 листу A4.</p>
                 <ul class="card-meta" data-i18n-aria="cardMetaAria" aria-label="Особенности выкройки">
-                  <li data-ru="10–11 см · 1 лист A4" data-en="10–11 cm · 1 A4 Sheet">10–11 см · 1 лист A4</li>
-                  <li data-ru="Вручную за 20–30 мин" data-en="Hand-sewn in 20–30 min">Вручную за 20–30 мин</li>
+                  <li data-ru="10–11 см · 1 лист A4" data-en="10–11 cm · 1 A4 Sheet" data-fr="10–11 cm · 1 page A4" data-es="10–11 cm · 1 hoja A4" data-de="10–11 cm · 1 A4-Blatt">10–11 см · 1 лист A4</li>
+                  <li data-ru="Вручную за 20–30 мин" data-en="Hand-sewn in 20–30 min" data-fr="Cousu main 20–30 min" data-es="A mano en 20–30 min" data-de="Handgenäht 20–30 Min.">Вручную за 20–30 мин</li>
                 </ul>
                 <a
                   class="btn btn-primary"
@@ -292,6 +378,9 @@
                   href="./felt-sheep/?lang=ru"
                   data-ru="Открыть выкройку →"
                   data-en="Open Pattern →"
+                  data-fr="Voir le patron →"
+                  data-es="Ver patrón →"
+                  data-de="Schnittmuster öffnen →"
                 >Открыть выкройку →</a>
               </div>
             </article>
@@ -310,28 +399,51 @@
                   loading="eager"
                   data-alt-ru="Парные сердечки из пыльно-розового и молочного фетра, которые держатся за ручки, с бантиком в горошек"
                   data-alt-en="Dusty pink and cream felt hearts holding hands with a polka-dot ribbon bow"
+                  data-alt-fr="Deux cœurs en feutrine rose poudré et crème se tenant la main avec un nœud à pois"
+                  data-alt-es="Corazones de fieltro rosa empolvado y crema tomados de la mano con lazo de lunares"
+                  data-alt-de="Zwei Filzherzen in Altrosa und Creme, die sich an den Händen halten, mit Tupfenschleife"
                   alt="Парные сердечки из пыльно-розового и молочного фетра, которые держатся за ручки, с бантиком в горошек"
                 />
-                <span class="card-badge card-badge-ready" data-ru="PDF A4 · 1 лист" data-en="Free PDF A4 · 1 Sheet">PDF A4 · 1 лист</span>
+                <span
+                  class="card-badge card-badge-ready"
+                  data-ru="PDF A4 · 1 лист"
+                  data-en="Free PDF A4 · 1 Sheet"
+                  data-fr="PDF A4 · 1 page"
+                  data-es="PDF A4 · 1 hoja"
+                  data-de="PDF A4 · 1 Blatt"
+                >PDF A4 · 1 лист</span>
               </a>
               <div class="card-body">
-                <p class="card-category" data-ru="Выкройка и мастер-класс" data-en="Pattern & Tutorial">Выкройка и мастер-класс</p>
+                <p
+                  class="card-category"
+                  data-ru="Выкройка и мастер-класс"
+                  data-en="Pattern & Tutorial"
+                  data-fr="Patron & Tutoriel"
+                  data-es="Patrón y Tutorial"
+                  data-de="Schnittmuster & Anleitung"
+                >Выкройка и мастер-класс</p>
                 <h4 class="card-title">
                   <a
                     data-base-href="./felt-hearts/"
                     href="./felt-hearts/?lang=ru"
                     data-ru="Парные сердечки из фетра"
                     data-en="Felt Hearts Holding Hands"
+                    data-fr="Cœurs en feutrine main dans la main"
+                    data-es="Corazones de fieltro tomados de la mano"
+                    data-de="Filzherzen, die Händchen halten"
                   >Парные сердечки из фетра</a>
                 </h4>
                 <p
                   class="card-desc"
                   data-ru="Два уютных сердечка, которые держатся за ручки: валентинка, брелок или подвеска за 20 минут на 1 листе A4."
                   data-en="Two cozy felt hearts holding hands: Valentine ornament, keychain, or gift topper hand-sewn in 20 minutes from 1 A4 sheet."
+                  data-fr="Deux jolis cœurs qui se tiennent la main : suspension, porte-clés ou cadeau cousu en 20 min (1 page A4)."
+                  data-es="Dos corazones de fieltro tomados de la mano: adorno, llavero o regalo hecho en 20 min (1 hoja A4)."
+                  data-de="Zwei kuschelige Filzherzen: Valentinsschmuck, Schlüsselanhänger oder Geschenkdeko in 20 Min. (1 A4-Blatt)."
                 >Два уютных сердечка, которые держатся за ручки: валентинка, брелок или подвеска за 20 минут на 1 листе A4.</p>
                 <ul class="card-meta" data-i18n-aria="cardMetaAria" aria-label="Особенности выкройки">
-                  <li data-ru="1 лист A4 · 1:1" data-en="1 A4 Sheet · 1:1">1 лист A4 · 1:1</li>
-                  <li data-ru="Вручную за 20 мин" data-en="Hand-sewn in 20 min">Вручную за 20 мин</li>
+                  <li data-ru="1 лист A4 · 1:1" data-en="1 A4 Sheet · 1:1" data-fr="1 page A4 · 1:1" data-es="1 hoja A4 · 1:1" data-de="1 A4-Blatt · 1:1">1 лист A4 · 1:1</li>
+                  <li data-ru="Вручную за 20 мин" data-en="Hand-sewn in 20 min" data-fr="Cousu main 20 min" data-es="A mano en 20 min" data-de="Handgenäht 20 Min.">Вручную за 20 мин</li>
                 </ul>
                 <a
                   class="btn btn-primary"
@@ -339,6 +451,9 @@
                   href="./felt-hearts/?lang=ru"
                   data-ru="Открыть выкройку →"
                   data-en="Open Pattern →"
+                  data-fr="Voir le patron →"
+                  data-es="Ver patrón →"
+                  data-de="Schnittmuster öffnen →"
                 >Открыть выкройку →</a>
               </div>
             </article>
@@ -367,24 +482,47 @@
                   loading="lazy"
                   data-alt-ru="Раскрой кремового букле с изнаночной стороны кончиками ножниц и скалывание булавками"
                   data-alt-en="Cutting cream bouclé fabric from the wrong side with scissor tips and glass-head pins"
+                  data-alt-fr="Découpe du tissu bouclette crème sur l’envers avec la pointe des ciseaux"
+                  data-alt-es="Corte de tela bouclé crema por el revés con las puntas de las tijeras y alfileres"
+                  data-alt-de="Zuschneiden von cremefarbenem Bouclé von der linken Seite mit der Scherenspitze"
                   alt="Раскрой кремового букле с изнаночной стороны кончиками ножниц и скалывание булавками"
                 />
-                <span class="card-badge card-badge-tip" data-ru="Совет · 3 мин" data-en="Tip · 3 min">Совет · 3 мин</span>
+                <span
+                  class="card-badge card-badge-tip"
+                  data-ru="Совет · 3 мин"
+                  data-en="Tip · 3 min"
+                  data-fr="Astuce · 3 min"
+                  data-es="Consejo · 3 min"
+                  data-de="Tipp · 3 Min."
+                >Совет · 3 мин</span>
               </a>
               <div class="card-body">
-                <p class="card-category" data-ru="Полезный совет" data-en="Sewing Tip">Полезный совет</p>
+                <p
+                  class="card-category"
+                  data-ru="Полезный совет"
+                  data-en="Sewing Tip"
+                  data-fr="Astuce couture"
+                  data-es="Consejo de costura"
+                  data-de="Nähtipp"
+                >Полезный совет</p>
                 <h4 class="card-title">
                   <a
                     data-base-href="./tips/boucle-sewing.html"
                     href="./tips/boucle-sewing.html?lang=ru"
                     data-ru="Как шить букле и искусственный мех «барашек» без растяжения"
                     data-en="How to Sew Bouclé & Sherpa Fabric Without Stretching"
+                    data-fr="Coudre la bouclette et le sherpa sans déformer le tissu"
+                    data-es="Cómo coser bouclé y borreguito sin que se estire"
+                    data-de="Bouclé & Sherpa nähen ohne Verziehen"
                   >Как шить букле и искусственный мех «барашек» без растяжения</a>
                 </h4>
                 <p
                   class="card-desc"
                   data-ru="Секреты раскроя с изнанки кончиками ножниц, подбор игл (Super Stretch / Jersey № 80–90), настройка шага стежка и аккуратная сборка без зажёвывания ворса."
                   data-en="Tips for cutting from the wrong side with scissor tips, choosing Super Stretch / Jersey #80–90 needles, stitch length settings, and clean seams without bulky edges."
+                  data-fr="Astuces de coupe sur l’envers, choix d’aiguilles Super Stretch / Jersey n° 80–90, longueur de point et coutures nettes."
+                  data-es="Consejos para cortar por el revés, elegir agujas Super Stretch / Jersey n.º 80–90, ajustar la puntada y lograr costuras limpias."
+                  data-de="Tipps zum Zuschneiden von links, zur Wahl von Super-Stretch-/Jersey-Nadeln (80–90), Stichlänge und sauberen Nähten."
                 >Секреты раскроя с изнанки кончиками ножниц, подбор игл (Super Stretch / Jersey № 80–90), настройка шага стежка и аккуратная сборка без зажёвывания ворса.</p>
                 <a
                   class="btn btn-soft"
@@ -392,6 +530,9 @@
                   href="./tips/boucle-sewing.html?lang=ru"
                   data-ru="Читать совет →"
                   data-en="Read Tip →"
+                  data-fr="Lire l’astuce →"
+                  data-es="Leer consejo →"
+                  data-de="Tipp lesen →"
                 >Читать совет →</a>
               </div>
             </article>
@@ -410,24 +551,47 @@
                   loading="lazy"
                   data-alt-ru="Склеенные листы выкройки A4 с проверочной сеткой и деревянной линейкой"
                   data-alt-en="Taped A4 pattern sheets with a wooden ruler measuring the 1:1 scale square"
+                  data-alt-fr="Feuilles de patron A4 assemblées avec une règle en bois vérifiant l’échelle 1:1"
+                  data-alt-es="Hojas de patrón A4 unidas con una regla de madera midiendo la escala 1:1"
+                  data-alt-de="Zusammengeklebte A4-Schnittbögen mit Holzlineal am Kontrollquadrat 1:1"
                   alt="Склеенные листы выкройки A4 с проверочной сеткой и деревянной линейкой"
                 />
-                <span class="card-badge card-badge-tip" data-ru="Совет · 2 мин" data-en="Tip · 2 min">Совет · 2 мин</span>
+                <span
+                  class="card-badge card-badge-tip"
+                  data-ru="Совет · 2 мин"
+                  data-en="Tip · 2 min"
+                  data-fr="Astuce · 2 min"
+                  data-es="Consejo · 2 min"
+                  data-de="Tipp · 2 Min."
+                >Совет · 2 мин</span>
               </a>
               <div class="card-body">
-                <p class="card-category" data-ru="Полезный совет" data-en="Sewing Tip">Полезный совет</p>
+                <p
+                  class="card-category"
+                  data-ru="Полезный совет"
+                  data-en="Sewing Tip"
+                  data-fr="Astuce couture"
+                  data-es="Consejo de costura"
+                  data-de="Nähtipp"
+                >Полезный совет</p>
                 <h4 class="card-title">
                   <a
                     data-base-href="./tips/pdf-printing-a4.html"
                     href="./tips/pdf-printing-a4.html?lang=ru"
                     data-ru="Как распечатать и склеить PDF-выкройку A4 точно в масштабе 1:1"
                     data-en="How to Print & Tape A4 PDF Patterns at Exact 1:1 Scale"
+                    data-fr="Imprimer et assembler un patron PDF A4 à l’échelle exacte 1:1"
+                    data-es="Cómo imprimir y unir patrones PDF A4 a escala exacta 1:1"
+                    data-de="A4-PDF-Schnittmuster exakt im Maßstab 1:1 drucken & kleben"
                   >Как распечатать и склеить PDF-выкройку A4 точно в масштабе 1:1</a>
                 </h4>
                 <p
                   class="card-desc"
                   data-ru="Какую настройку включить в принтере («Фактический размер / 100%»), как проверить контрольный квадрат 5×5 см и быстро склеить листы без перекоса."
                   data-en='Which printer option to pick ("Actual Size / 100%"), how to check the 5×5 cm (2×2") test square, and how to tape multi-page A4 templates cleanly.'
+                  data-fr='Quelle option d’impression choisir (« Taille réelle / 100% »), vérifier le carré test 5×5 cm et assembler les feuilles A4 sans décalage.'
+                  data-es='Qué ajuste elegir («Tamaño real / 100%»), cómo comprobar el cuadrado de 5×5 cm y unir las hojas A4 con precisión.'
+                  data-de='Welche Druckoption nötig ist („Tatsächliche Größe / 100 %“), wie man das 5×5-cm-Kontrollquadrat prüft und A4-Seiten sauber klebt.'
                 >Какую настройку включить в принтере («Фактический размер / 100%»), как проверить контрольный квадрат 5×5 см и быстро склеить листы без перекоса.</p>
                 <a
                   class="btn btn-soft"
@@ -435,6 +599,9 @@
                   href="./tips/pdf-printing-a4.html?lang=ru"
                   data-ru="Читать совет →"
                   data-en="Read Tip →"
+                  data-fr="Lire l’astuce →"
+                  data-es="Leer consejo →"
+                  data-de="Tipp lesen →"
                 >Читать совет →</a>
               </div>
             </article>
@@ -453,24 +620,47 @@
                   loading="lazy"
                   data-alt-ru="Бежевый вельвет в рубчик, листы фетра, воздушный холлофайбер и деревянная палочка для набивки"
                   data-alt-en="Beige ribbed corduroy, wool felt sheets, fluffy fiberfill stuffing, and a wooden turning stick"
+                  data-alt-fr="Velours côtelé beige, feuilles de feutrine, ouate de rembourrage et baguette en bois"
+                  data-alt-es="Pana acanalada beige, láminas de fieltro, relleno suave y palito de madera"
+                  data-alt-de="Beiger Kord, Filzbögen, weiche Füllwatte und ein hölzernes Wendestäbchen"
                   alt="Бежевый вельвет в рубчик, листы фетра, воздушный холлофайбер и деревянная палочка для набивки"
                 />
-                <span class="card-badge card-badge-tip" data-ru="Совет · 3 мин" data-en="Tip · 3 min">Совет · 3 мин</span>
+                <span
+                  class="card-badge card-badge-tip"
+                  data-ru="Совет · 3 мин"
+                  data-en="Tip · 3 min"
+                  data-fr="Astuce · 3 min"
+                  data-es="Consejo · 3 min"
+                  data-de="Tipp · 3 Min."
+                >Совет · 3 мин</span>
               </a>
               <div class="card-body">
-                <p class="card-category" data-ru="Полезный совет" data-en="Sewing Tip">Полезный совет</p>
+                <p
+                  class="card-category"
+                  data-ru="Полезный совет"
+                  data-en="Sewing Tip"
+                  data-fr="Astuce couture"
+                  data-es="Consejo de costura"
+                  data-de="Nähtipp"
+                >Полезный совет</p>
                 <h4 class="card-title">
                   <a
                     data-base-href="./tips/corduroy-felt-stuffing.html"
                     href="./tips/corduroy-felt-stuffing.html?lang=ru"
                     data-ru="Секреты работы с вельветом, фетром и ровной набивки подушек"
                     data-en="Tips for Corduroy, Felt Appliqué & Smooth Pillow Stuffing"
+                    data-fr="Astuces pour le velours, la feutrine et un rembourrage homogène"
+                    data-es="Secretos para pana, fieltro y un relleno uniforme"
+                    data-de="Tipps für Kord, Filz-Applikationen & gleichmäßiges Stopfen"
                   >Секреты работы с вельветом, фетром и ровной набивки подушек</a>
                 </h4>
                 <p
                   class="card-desc"
                   data-ru="Как правильно разложить ворс вельвета, пришить фетровые глазки и мордочку без волн и набить подушку холлофайбером так, чтобы не было комков."
                   data-en="How to align corduroy nap, stitch crisp felt eyes and face details without puckering, and stuff plush pillows smoothly with zero lumps."
+                  data-fr="Comment orienter le sens du velours, coudre les yeux en feutrine sans plis et rembourrer vos coussins sans paquets."
+                  data-es="Cómo orientar el pelo de la pana, coser ojos y caritas en fieltro sin arrugas y rellenar cojines sin grumos."
+                  data-de="Wie man den Kord-Strich ausrichtet, Filzaugen glatt aufnäht und Kissen klumpenfrei mit Füllwatte füllt."
                 >Как правильно разложить ворс вельвета, пришить фетровые глазки и мордочку без волн и набить подушку холлофайбером так, чтобы не было комков.</p>
                 <a
                   class="btn btn-soft"
@@ -478,6 +668,9 @@
                   href="./tips/corduroy-felt-stuffing.html?lang=ru"
                   data-ru="Читать совет →"
                   data-en="Read Tip →"
+                  data-fr="Lire l’astuce →"
+                  data-es="Leer consejo →"
+                  data-de="Tipp lesen →"
                 >Читать совет →</a>
               </div>
             </article>
@@ -609,12 +802,19 @@
           </svg>
           <span>Дзен</span>
         </a>
+        <a
+          class="footer-privacy"
+          data-base-href="./privacy.html"
+          href="./privacy.html?lang=ru"
+          data-i18n="footerPrivacy"
+        >Политика конфиденциальности</a>
         <span class="footer-version" title="Код подтверждения площадки">y5siaea9glpneax8</span>
-        <span class="footer-version" id="app-version" title="Версия сайта">v1.1.13</span>
+        <span class="footer-version" id="app-version" title="Версия сайта">v1.1.14</span>
       </div>
     </div>
   </footer>
 
   <script src="app.js"></script>
+  <script src="cookie-banner.js" data-privacy-href="./privacy.html"></script>
 </body>
 </html>

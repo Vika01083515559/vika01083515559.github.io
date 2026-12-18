@@ -202,30 +202,64 @@ a:hover {
   flex-shrink: 0;
 }
 
-.lang-switcher {
+.lang-switcher.lang-select-wrap {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  padding: 3px;
+  padding: 0;
   border-radius: var(--radius-pill);
-  background: var(--bg-tint);
-  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-strong);
+  min-height: 40px;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
 }
 
-.lang-btn {
+.lang-switcher.lang-select-wrap:hover,
+.lang-switcher.lang-select-wrap:focus-within {
+  background: var(--bg-accent-soft);
+  border-color: var(--accent);
+}
+
+.lang-select-globe {
+  position: absolute;
+  left: 11px;
+  font-size: 14px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.lang-select {
+  appearance: none;
+  -webkit-appearance: none;
   border: none;
   background: transparent;
-  padding: 5px 12px;
-  border-radius: var(--radius-pill);
+  color: var(--ink-primary);
+  font-family: inherit;
   font-size: 13.5px;
   font-weight: 800;
-  letter-spacing: 0.04em;
-  color: var(--ink-secondary);
-  transition: background-color 0.16s ease, color 0.16s ease;
+  line-height: 1.2;
+  padding: 8px 26px 8px 31px;
+  min-height: 38px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
 }
 
-.lang-btn.is-active {
-  background: var(--accent);
-  color: #ffffff;
+.lang-select-arrow {
+  position: absolute;
+  right: 10px;
+  font-size: 11px;
+  color: var(--ink-secondary);
+  pointer-events: none;
+}
+
+.footer-privacy {
+  color: var(--ink-secondary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.footer-privacy:hover {
+  color: var(--accent-hover);
 }
 
 /* ==========================================================================
@@ -1244,12 +1278,53 @@ a:hover {
 }
 
 @media (max-width: 560px) {
+  .header-inner {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+  }
+
+  .brand-name {
+    font-size: 18px;
+  }
+
   .brand-sub {
     display: none;
   }
 
   .header-nav {
     display: none;
+  }
+
+  .lang-switcher.lang-select-wrap {
+    min-height: 36px;
+  }
+
+  .lang-select {
+    min-height: 34px;
+    max-width: 132px;
+    padding: 6px 24px 6px 26px;
+    font-size: 12.5px;
+    text-overflow: ellipsis;
+  }
+
+  .lang-select-globe {
+    left: 9px;
+    font-size: 13px;
+  }
+
+  .lang-select-arrow {
+    right: 8px;
   }
 
   .hero-actions {

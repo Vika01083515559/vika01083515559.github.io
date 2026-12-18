@@ -210,37 +210,64 @@ a:hover {
   flex-shrink: 0;
 }
 
-.lang-switcher {
+.lang-switcher.lang-select-wrap {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  padding: 3px;
+  padding: 0;
   border-radius: var(--radius-pill);
   background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  gap: 2px;
+  border: 1.5px solid var(--border-strong);
+  min-height: 38px;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
 }
 
-.lang-btn {
+.lang-switcher.lang-select-wrap:hover,
+.lang-switcher.lang-select-wrap:focus-within {
+  background: var(--bg-accent-soft);
+  border-color: var(--accent-corduroy);
+}
+
+.lang-select-globe {
+  position: absolute;
+  left: 10px;
+  font-size: 13.5px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.lang-select {
+  appearance: none;
+  -webkit-appearance: none;
   border: none;
   background: transparent;
-  color: var(--ink-secondary);
-  font-size: 11.5px;
+  color: var(--ink-primary);
+  font-family: inherit;
+  font-size: 13px;
   font-weight: 800;
-  letter-spacing: 0.04em;
-  padding: 4px 8px;
-  border-radius: var(--radius-pill);
   line-height: 1.2;
-  transition: background-color 0.16s ease, color 0.16s ease;
+  padding: 7px 24px 7px 28px;
+  min-height: 36px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
 }
 
-.lang-btn:hover {
+.lang-select-arrow {
+  position: absolute;
+  right: 9px;
+  font-size: 11px;
+  color: var(--ink-secondary);
+  pointer-events: none;
+}
+
+.footer-privacy {
+  color: var(--ink-secondary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.footer-privacy:hover {
   color: var(--accent-corduroy-hover);
-  background: var(--bg-accent-soft);
-}
-
-.lang-btn.is-active {
-  background: var(--accent-corduroy);
-  color: #ffffff;
 }
 
 .header-progress {
@@ -1462,14 +1489,45 @@ a:hover {
     align-self: flex-start;
   }
 
+  .header-inner {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+  }
+
+  .brand-name {
+    font-size: 16.5px;
+  }
+
   .brand-sub,
   .header-progress {
     display: none;
   }
 
-  .lang-btn {
-    padding: 4px 6.5px;
-    font-size: 11px;
+  .lang-select {
+    max-width: 122px;
+    text-overflow: ellipsis;
+    padding: 5px 22px 5px 25px;
+    font-size: 12.5px;
+  }
+
+  .lang-select-globe {
+    left: 8px;
+    font-size: 13px;
+  }
+
+  .lang-select-arrow {
+    right: 8px;
   }
 
   .cut-table th,

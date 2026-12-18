@@ -73,9 +73,16 @@
       </nav>
 
       <div class="header-controls">
-        <div class="lang-switcher" role="group" aria-label="Выбор языка / Language switcher">
-          <button type="button" class="lang-btn is-active" data-lang="ru" aria-pressed="true">RU</button>
-          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        <div class="lang-switcher lang-select-wrap">
+          <span class="lang-select-globe" aria-hidden="true">🌐</span>
+          <select class="lang-select" id="lang-select" aria-label="Выбор языка / Language">
+            <option value="ru">RU (Русский)</option>
+            <option value="en">EN (English)</option>
+            <option value="fr">FR (Français)</option>
+            <option value="es">ES (Español)</option>
+            <option value="de">DE (Deutsch)</option>
+          </select>
+          <span class="lang-select-arrow" aria-hidden="true">▾</span>
         </div>
       </div>
     </div>
@@ -483,13 +490,20 @@
             </svg>
             <span data-i18n="pinterestFooter">Pinterest</span>
           </a>
+          <a
+            class="footer-privacy"
+            data-base-href="../privacy.html"
+            href="../privacy.html?lang=ru"
+            data-i18n="footerPrivacy"
+          >Политика конфиденциальности</a>
           <a href="#top" data-i18n="backToTop">Наверх ↑</a>
-          <span class="footer-version" id="app-version" title="Версия страницы">v1.1.2</span>
+          <span class="footer-version" id="app-version" title="Версия страницы">v1.1.3</span>
         </div>
       </div>
     </div>
   </footer>
 
   <script src="app.js"></script>
+  <script src="../cookie-banner.js" data-privacy-href="../privacy.html"></script>
 </body>
 </html>
