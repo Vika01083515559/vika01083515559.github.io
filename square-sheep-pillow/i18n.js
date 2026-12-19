@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Квадратная подушка-овечка из букле и вельвета — локализация (RU / EN / DE / ES)
-   Версия: v1.0.4
+   Квадратная подушка-овечка из букле и вельвета — локализация (RU / EN / FR / DE / ES)
+   Версия: v1.0.6
    ========================================================================== */
 
 window.SQUARE_SHEEP_I18N = {
@@ -207,7 +207,7 @@ window.SQUARE_SHEEP_I18N = {
         },
         {
           title: 'Соберите мордочку: пришейте глаза близко к центру и вышейте Y-ротик',
-          bodyHtml: '<p>На лицевую сторону вельветовой мордочки приколите левый белый овал (чуть крупнее) и правый белый овал <strong>близко друг к другу по центру</strong> (с зазором около 7–10 мм). Поверх приложите чёрные зрачки со смещением к центру переносицы — так получается добрый взгляд, как на фото.</p><p>Притачайте белки и зрачки по самому краю (1,5–2 мм) белой и чёрной нитью. В нижней части вышейте <strong>Y-образный носик/ротик</strong> чёрным мулине (в 6 сложений) по шаблону.</p>',
+          bodyHtml: '<p>На лицевую сторону вельветовой мордочки приколите левый белый овал (чуть крупнее) и правый белый овал <strong>близко друг к другу по центру</strong> (с зазором около 6–9 мм). Поверх приложите чёрные зрачки со смещением к центру переносицы — так получается добрый взгляд, как на фото.</p><p>Притачайте белки и зрачки по самому краю (1,5–2 мм) белой и чёрной нитью. В нижней части вышейте <strong>Y-образный носик/ротик</strong> чёрным мулине (в 6 сложений) по шаблону.</p>',
         },
         {
           title: 'Сшейте висячие ушки и заложите складку на прямом основании',
@@ -763,7 +763,7 @@ window.SQUARE_SHEEP_I18N = {
         },
         {
           title: 'Assemblez le visage : yeux rapprochés & bouche en Y',
-          bodyHtml: '<p>Épinglez le grand œil blanc à gauche et le plus petit à droite <strong>très rapprochés au centre</strong> (env. 6–10 mm d’écart). Placez les pupilles noires légèrement vers le nez pour une expression malicieuse.</p><p>Piquez à 1,5–2 mm du bord au fil assorti et brodez la <strong>bouche en Y</strong> en bas avec 6 brins de mouliné noir.</p>',
+          bodyHtml: '<p>Épinglez le grand œil blanc à gauche et le plus petit à droite <strong>très rapprochés au centre</strong> (env. 6–9 mm d’écart). Placez les pupilles noires légèrement vers le nez pour une expression malicieuse.</p><p>Piquez à 1,5–2 mm du bord au fil assorti et brodez la <strong>bouche en Y</strong> en bas avec 6 brins de mouliné noir.</p>',
         },
         {
           title: 'Cousez les oreilles et formez un pli à la base',
@@ -1041,7 +1041,7 @@ window.SQUARE_SHEEP_I18N = {
         },
         {
           title: 'Augen nah beieinander annähen & Y-Mund aufsticken',
-          bodyHtml: '<p>Stecken Sie das größere linke Auge und das etwas kleinere rechte Auge <strong>nah beieinander mittig</strong> auf die Cord-Vorderseite (ca. 7–10 mm Abstand). Positionieren Sie die schwarzen Pupillen leicht zur Mitte hin.</p><p>Nähen Sie die Filzaugen knappkantig (1,5–2 mm) auf und sticken Sie den <strong>Y-förmigen Mund</strong> unten mit 6-fädigem schwarzem Stickgarn auf.</p>',
+          bodyHtml: '<p>Stecken Sie das größere linke Auge und das etwas kleinere rechte Auge <strong>nah beieinander mittig</strong> auf die Cord-Vorderseite (ca. 6–9 mm Abstand). Positionieren Sie die schwarzen Pupillen leicht zur Mitte hin.</p><p>Nähen Sie die Filzaugen knappkantig (1,5–2 mm) auf und sticken Sie den <strong>Y-förmigen Mund</strong> unten mit 6-fädigem schwarzem Stickgarn auf.</p>',
         },
         {
           title: 'Ohren nähen & Falte am geraden Ansatz legen',
@@ -1319,7 +1319,7 @@ window.SQUARE_SHEEP_I18N = {
         },
         {
           title: 'Cose los ojos juntos en el centro y borda la boca en Y',
-          bodyHtml: '<p>Fija el ojo izquierdo (ligeramente más grande) y el derecho <strong>muy cerca uno del otro en el centro</strong> (7–10 mm de separación), con las pupilas desplazadas hacia el centro.</p><p>Cose al borde (1,5–2 mm) y borda la <strong>boquita en Y</strong> en la parte inferior con hilo negro de 6 hebras.</p>',
+          bodyHtml: '<p>Fija el ojo izquierdo (ligeramente más grande) y el derecho <strong>muy cerca uno del otro en el centro</strong> (6–9 mm de separación), con las pupilas desplazadas hacia el centro.</p><p>Cose al borde (1,5–2 mm) y borda la <strong>boquita en Y</strong> en la parte inferior con hilo negro de 6 hebras.</p>',
         },
         {
           title: 'Cose las orejas y haz un pliegue en la base recta',

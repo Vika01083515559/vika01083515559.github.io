@@ -1,13 +1,13 @@
 /* ==========================================================================
    Квадратная подушка-овечка из букле и вельвета — логика страницы
    Мультиязычность (RU / EN / FR / ES / DE), 3 размера (30/40/45 см) и аналитика
-   Версия: v1.0.5
+   Версия: v1.0.6
    ========================================================================== */
 
 (() => {
   'use strict';
 
-  const APP_VERSION = '1.0.5';
+  const APP_VERSION = '1.0.6';
   const YM_COUNTER_ID = 114926101;
   const STORAGE_KEY = 'square_sheep_pillow_state_v1';
   const GLOBAL_LANG_KEY = 'craftynook_home_lang_v1';
@@ -23,10 +23,10 @@
     return `${target}?lang=${encodeURIComponent(lang)}`;
   }
 
-  // Точные канонические SVG-пути (синхронизированы со scripts/generate_patterns.py v1.0.2)
+  // Точные канонические SVG-пути (синхронизированы со scripts/generate_patterns.py v1.0.6)
   const PATHS = {
-    muzzle: 'M 50.00 20.50 L 56.66 20.53 L 59.54 20.62 L 61.76 20.78 L 63.62 20.99 L 65.24 21.27 L 66.69 21.61 L 67.99 22.02 L 69.18 22.48 L 70.26 23.02 L 71.24 23.62 L 72.14 24.29 L 72.96 25.03 L 73.71 25.85 L 74.38 26.74 L 74.98 27.72 L 75.52 28.79 L 75.99 29.96 L 76.39 31.24 L 76.73 32.67 L 77.01 34.25 L 77.22 36.07 L 77.38 38.21 L 77.47 40.96 L 77.50 47.05 L 77.45 52.41 L 77.30 55.51 L 77.06 58.08 L 76.74 60.35 L 76.33 62.39 L 75.83 64.26 L 75.26 65.99 L 74.61 67.59 L 73.88 69.07 L 73.07 70.44 L 72.19 71.70 L 71.23 72.87 L 70.19 73.93 L 69.08 74.90 L 67.89 75.78 L 66.62 76.56 L 65.26 77.25 L 63.81 77.85 L 62.24 78.35 L 60.55 78.77 L 58.70 79.09 L 56.61 79.32 L 54.13 79.45 L 50.00 79.50 L 45.87 79.45 L 43.39 79.32 L 41.30 79.09 L 39.45 78.77 L 37.76 78.35 L 36.19 77.85 L 34.74 77.25 L 33.38 76.56 L 32.11 75.78 L 30.92 74.90 L 29.81 73.93 L 28.77 72.87 L 27.81 71.70 L 26.93 70.44 L 26.12 69.07 L 25.39 67.59 L 24.74 65.99 L 24.17 64.26 L 23.67 62.39 L 23.26 60.35 L 22.94 58.08 L 22.70 55.51 L 22.55 52.41 L 22.50 47.05 L 22.53 40.96 L 22.62 38.21 L 22.78 36.07 L 22.99 34.25 L 23.27 32.67 L 23.61 31.24 L 24.01 29.96 L 24.48 28.79 L 25.02 27.72 L 25.62 26.74 L 26.29 25.85 L 27.04 25.03 L 27.86 24.29 L 28.76 23.62 L 29.74 23.02 L 30.82 22.48 L 32.01 22.02 L 33.31 21.61 L 34.76 21.27 L 36.38 20.99 L 38.24 20.78 L 40.46 20.62 L 43.34 20.53 Z',
-    ear: 'M 4.00 19.31 L 7.30 20.00 L 10.57 20.68 L 13.80 21.35 L 16.98 21.98 L 20.07 22.55 L 23.07 23.03 L 25.94 23.40 L 28.69 23.65 L 31.28 23.75 L 33.70 23.70 L 35.94 23.48 L 37.98 23.09 L 39.81 22.53 L 41.42 21.81 L 42.80 20.93 L 43.94 19.92 L 44.84 18.80 L 45.48 17.58 L 45.87 16.31 L 46.00 15.00 L 45.87 13.69 L 45.48 12.42 L 44.84 11.20 L 43.94 10.08 L 42.80 9.07 L 41.42 8.19 L 39.81 7.47 L 37.98 6.91 L 35.94 6.52 L 33.70 6.30 L 31.28 6.25 L 28.69 6.35 L 25.94 6.60 L 23.07 6.97 L 20.07 7.45 L 16.98 8.02 L 13.80 8.65 L 10.57 9.32 L 7.30 10.00 L 4.00 10.69 Z',
+    muzzle: 'M 50.00 19.35 L 57.01 19.38 L 59.70 19.46 L 61.74 19.60 L 63.44 19.80 L 64.93 20.05 L 66.26 20.36 L 67.48 20.73 L 68.60 21.15 L 69.65 21.64 L 70.62 22.20 L 71.54 22.82 L 72.40 23.51 L 73.21 24.28 L 73.96 25.12 L 74.66 26.06 L 75.31 27.08 L 75.91 28.22 L 76.45 29.49 L 76.94 30.92 L 77.36 32.54 L 77.72 34.44 L 78.02 36.76 L 78.23 39.91 L 78.35 48.77 L 78.31 53.01 L 78.18 55.84 L 77.96 58.29 L 77.65 60.50 L 77.26 62.54 L 76.78 64.43 L 76.21 66.20 L 75.56 67.86 L 74.82 69.41 L 74.00 70.85 L 73.09 72.20 L 72.09 73.44 L 71.00 74.58 L 69.83 75.63 L 68.57 76.58 L 67.21 77.43 L 65.76 78.18 L 64.20 78.84 L 62.52 79.39 L 60.71 79.84 L 58.74 80.20 L 56.54 80.45 L 53.98 80.60 L 50.00 80.65 L 46.02 80.60 L 43.46 80.45 L 41.26 80.20 L 39.29 79.84 L 37.48 79.39 L 35.80 78.84 L 34.24 78.18 L 32.79 77.43 L 31.43 76.58 L 30.17 75.63 L 29.00 74.58 L 27.91 73.44 L 26.91 72.20 L 26.00 70.85 L 25.18 69.41 L 24.44 67.86 L 23.79 66.20 L 23.22 64.43 L 22.74 62.54 L 22.35 60.50 L 22.04 58.29 L 21.82 55.84 L 21.69 53.01 L 21.65 48.77 L 21.77 39.91 L 21.98 36.76 L 22.28 34.44 L 22.64 32.54 L 23.06 30.92 L 23.55 29.49 L 24.09 28.22 L 24.69 27.08 L 25.34 26.06 L 26.04 25.12 L 26.79 24.28 L 27.60 23.51 L 28.46 22.82 L 29.38 22.20 L 30.35 21.64 L 31.40 21.15 L 32.52 20.73 L 33.74 20.36 L 35.07 20.05 L 36.56 19.80 L 38.26 19.60 L 40.30 19.46 L 42.99 19.38 Z',
+    ear: 'M 4.00 19.44 L 7.33 20.14 L 10.65 20.85 L 13.92 21.53 L 17.13 22.18 L 20.26 22.76 L 23.29 23.25 L 26.21 23.64 L 28.98 23.89 L 31.60 24.00 L 34.05 23.95 L 36.32 23.72 L 38.38 23.32 L 40.24 22.75 L 41.87 22.00 L 43.26 21.10 L 44.42 20.06 L 45.33 18.91 L 45.98 17.66 L 46.37 16.34 L 46.50 15.00 L 46.37 13.66 L 45.98 12.34 L 45.33 11.09 L 44.42 9.94 L 43.26 8.90 L 41.87 8.00 L 40.24 7.25 L 38.38 6.68 L 36.32 6.28 L 34.05 6.05 L 31.60 6.00 L 28.98 6.11 L 26.21 6.36 L 23.29 6.75 L 20.26 7.24 L 17.13 7.82 L 13.92 8.47 L 10.65 9.15 L 7.33 9.86 L 4.00 10.56 Z',
   };
 
   const SIZE_META = {
@@ -162,22 +162,24 @@
   function computePieceMetrics(meta) {
     const sizeCm = meta.cm;
     const t = getT().sizesSection.pieces;
-    const pupilCm = sizeCm * 0.055;
+    const mwCm = sizeCm * 0.567;
+    const mhCm = sizeCm * 0.613;
+    const pupilCm = mwCm * 0.116;
     return [
       {
         name: meta.fullMuzzle ? (t.muzzleNameFull || t.muzzleName) : t.muzzleName,
         note: meta.fullMuzzle ? (t.muzzleNoteFull || t.muzzleNote) : t.muzzleNote,
-        size: fmtPair(sizeCm * 0.55, sizeCm * 0.59),
+        size: fmtPair(mwCm, mhCm),
       },
       {
         name: t.earsName,
         note: t.earsNote,
-        size: fmtPair(sizeCm * 0.42, sizeCm * 0.175),
+        size: fmtPair(sizeCm * 0.425, sizeCm * 0.180),
       },
       {
         name: t.eyesName,
         note: t.eyesNote,
-        size: `${fmtPair(sizeCm * 0.176, sizeCm * 0.156)} · ${fmtPair(sizeCm * 0.146, sizeCm * 0.134)}`,
+        size: `${fmtPair(mwCm * 0.376, mwCm * 0.352)} · ${fmtPair(mwCm * 0.300, mwCm * 0.288)}`,
       },
       {
         name: t.pupilsName.replace('{p}', fmtLen(pupilCm)),
@@ -215,26 +217,35 @@
       const stroke = isAct ? '#7D5936' : '#AFA093';
       const strokeW = isAct ? 2.1 : 1.3;
 
-      const faceW = side * 0.55;
-      const faceH = side * 0.59;
+      const faceW = side * 0.567;
+      const faceH = side * 0.613;
       const faceX = cx - faceW / 2;
       const faceY = y + (side - faceH) / 2;
-      const earY = faceY + faceH * 0.24;
+      const earY = faceY + faceH * 0.23;
+
+      const lEyeR = Math.max(3.6, faceW * 0.184);
+      const rEyeR = Math.max(3.0, faceW * 0.148);
+      const pupilR = Math.max(1.5, faceW * 0.058);
+      const eyeGap = faceW * 0.035;
+      const eyeShift = faceW * 0.018;
+      const lEyeCx = cx + eyeShift - eyeGap / 2 - lEyeR;
+      const rEyeCx = cx + eyeShift + eyeGap / 2 + rEyeR;
+      const eyeCy = faceY + faceH * 0.335;
 
       content += `
         <g class="scale-silhouette" data-select-size="${id}" role="button" tabindex="0" aria-label="${lbl}">
           <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${side.toFixed(1)}" height="${side.toFixed(1)}" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="${strokeW}"/>
           <g transform="translate(${(faceX + 2).toFixed(1)}, ${earY.toFixed(1)}) rotate(-12)">
-            <ellipse cx="${(-side * 0.21).toFixed(1)}" cy="0" rx="${(side * 0.23).toFixed(1)}" ry="${(side * 0.085).toFixed(1)}" fill="#E8D9C5" stroke="${stroke}" stroke-width="1"/>
+            <ellipse cx="${(-side * 0.21).toFixed(1)}" cy="0" rx="${(side * 0.23).toFixed(1)}" ry="${(side * 0.088).toFixed(1)}" fill="#E8D9C5" stroke="${stroke}" stroke-width="1"/>
           </g>
           <g transform="translate(${(faceX + faceW - 2).toFixed(1)}, ${earY.toFixed(1)}) rotate(12)">
-            <ellipse cx="${(side * 0.21).toFixed(1)}" cy="0" rx="${(side * 0.23).toFixed(1)}" ry="${(side * 0.085).toFixed(1)}" fill="#E8D9C5" stroke="${stroke}" stroke-width="1"/>
+            <ellipse cx="${(side * 0.21).toFixed(1)}" cy="0" rx="${(side * 0.23).toFixed(1)}" ry="${(side * 0.088).toFixed(1)}" fill="#E8D9C5" stroke="${stroke}" stroke-width="1"/>
           </g>
-          <rect x="${faceX.toFixed(1)}" y="${faceY.toFixed(1)}" width="${faceW.toFixed(1)}" height="${faceH.toFixed(1)}" rx="${(faceW * 0.24).toFixed(1)}" fill="#DEC8AD" stroke="${stroke}" stroke-width="1"/>
-          <circle cx="${cx - faceW * 0.19}" cy="${faceY + faceH * 0.36}" r="${Math.max(3, side * 0.082)}" fill="#FFFFFF" stroke="${stroke}" stroke-width="0.7"/>
-          <circle cx="${cx + faceW * 0.19}" cy="${faceY + faceH * 0.37}" r="${Math.max(2.6, side * 0.068)}" fill="#FFFFFF" stroke="${stroke}" stroke-width="0.7"/>
-          <circle cx="${cx - faceW * 0.13}" cy="${faceY + faceH * 0.37}" r="${Math.max(1.4, side * 0.028)}" fill="#2B231D"/>
-          <circle cx="${cx + faceW * 0.14}" cy="${faceY + faceH * 0.37}" r="${Math.max(1.4, side * 0.028)}" fill="#2B231D"/>
+          <rect x="${faceX.toFixed(1)}" y="${faceY.toFixed(1)}" width="${faceW.toFixed(1)}" height="${faceH.toFixed(1)}" rx="${(faceW * 0.22).toFixed(1)}" fill="#DEC8AD" stroke="${stroke}" stroke-width="1"/>
+          <circle cx="${lEyeCx.toFixed(1)}" cy="${eyeCy.toFixed(1)}" r="${lEyeR.toFixed(1)}" fill="#FFFFFF" stroke="${stroke}" stroke-width="0.7"/>
+          <circle cx="${rEyeCx.toFixed(1)}" cy="${eyeCy.toFixed(1)}" r="${rEyeR.toFixed(1)}" fill="#FFFFFF" stroke="${stroke}" stroke-width="0.7"/>
+          <circle cx="${(lEyeCx + lEyeR * 0.44).toFixed(1)}" cy="${(eyeCy + lEyeR * 0.06).toFixed(1)}" r="${pupilR.toFixed(1)}" fill="#2B231D"/>
+          <circle cx="${(rEyeCx - rEyeR * 0.32).toFixed(1)}" cy="${(eyeCy + rEyeR * 0.04).toFixed(1)}" r="${pupilR.toFixed(1)}" fill="#2B231D"/>
           <text x="${cx}" y="${baseY + 18}" text-anchor="middle" font-size="11.5" font-weight="800" fill="${isAct ? '#7D5936' : '#5F5349'}">${lbl}</text>
           <text x="${cx}" y="${baseY + 32}" text-anchor="middle" font-size="10" font-weight="700" fill="#8A7B6E">${meta.inches}×${meta.inches}"</text>
         </g>
@@ -259,12 +270,12 @@
 
     const svgT = getT().sizesSection.svg;
     const foldLine = meta.fullMuzzle
-      ? `<circle cx="229" cy="64" r="9.5" fill="#FFFFFF" stroke="#8C6440" stroke-width="0.8" stroke-dasharray="2 1.5"/>
-         <circle cx="249" cy="64" r="8" fill="#FFFFFF" stroke="#8C6440" stroke-width="0.8" stroke-dasharray="2 1.5"/>
-         <circle cx="232" cy="64" r="2.8" fill="#2B231D"/>
-         <circle cx="246" cy="64" r="2.8" fill="#2B231D"/>
-         <path d="M 239 95 L 239 102 M 239 95 L 233 91 M 239 95 L 245 91" stroke="#2B231D" stroke-width="1.3" stroke-linecap="round"/>`
-      : `<line x1="239" y1="43" x2="239" y2="115" stroke="#8C6440" stroke-width="1.5" stroke-dasharray="4 2"/>`;
+      ? `<ellipse cx="227.5" cy="65.5" rx="12.2" ry="11.4" fill="#FFFFFF" stroke="#8C6440" stroke-width="0.8" stroke-dasharray="2 1.5"/>
+         <ellipse cx="252.3" cy="65.5" rx="9.8" ry="9.4" fill="#FFFFFF" stroke="#8C6440" stroke-width="0.8" stroke-dasharray="2 1.5"/>
+         <circle cx="232.9" cy="66.2" r="3.6" fill="#2B231D"/>
+         <circle cx="249.2" cy="65.9" r="3.6" fill="#2B231D"/>
+         <path d="M 239 101 L 239 107.5 M 239 101 L 233.5 97.5 M 239 101 L 244.5 97.5" stroke="#2B231D" stroke-width="1.3" stroke-linecap="round"/>`
+      : `<line x1="239" y1="42" x2="239" y2="116" stroke="#8C6440" stroke-width="1.5" stroke-dasharray="4 2"/>`;
 
     const splitLine = meta.splitMuzzle
       ? `<line x1="205" y1="80" x2="274" y2="80" stroke="#8C6440" stroke-width="1" stroke-dasharray="3 2"/>
@@ -292,14 +303,14 @@
       <text x="90" y="84" text-anchor="middle" font-size="10.5" font-weight="800" fill="#2B231D">${svgT.base}</text>
       <text x="90" y="99" text-anchor="middle" font-size="9.5" font-weight="700" fill="#7D5936">${baseLabel}</text>
 
-      <!-- Мордочка (squircle) -->
+      <!-- Мордочка (точная форма по фото) -->
       <g transform="translate(178, 18) scale(1.22)">
         <path d="${PATHS.muzzle}" fill="#E8D9C5" stroke="#2B231D" stroke-width="1.15"/>
       </g>
       ${foldLine}
       ${splitLine}
-      <text x="239" y="130" text-anchor="middle" font-size="8.6" font-weight="800" fill="#2B231D">${muzzleTitle}</text>
-      <text x="239" y="141" text-anchor="middle" font-size="7.8" font-weight="700" fill="#8C6440">${muzzleSub}</text>
+      <text x="239" y="131" text-anchor="middle" font-size="8.6" font-weight="800" fill="#2B231D">${muzzleTitle}</text>
+      <text x="239" y="142" text-anchor="middle" font-size="7.8" font-weight="700" fill="#8C6440">${muzzleSub}</text>
 
       <!-- Ухо (с ровным прямым основанием) -->
       <g transform="translate(294, 24) scale(1.55)">
@@ -307,13 +318,13 @@
       </g>
       <text x="334" y="75" text-anchor="middle" font-size="8.4" font-weight="800" fill="#2B231D">${svgT.ear}</text>
 
-      <!-- Глаза (близко к центру) и Y-ротик -->
+      <!-- Глаза (крупные, вплотную к центру) и Y-ротик -->
       <g transform="translate(332, 118)">
-        <ellipse cx="-14" cy="-6" rx="13" ry="11.5" fill="#FFFFFF" stroke="#2B231D" stroke-width="1.1"/>
-        <ellipse cx="12" cy="-6" rx="10.8" ry="10" fill="#FFFFFF" stroke="#2B231D" stroke-width="1.1"/>
-        <circle cx="-10" cy="-6" r="4.2" fill="#2B231D"/>
-        <circle cx="9" cy="-6" r="4.2" fill="#2B231D"/>
-        <path d="M 0 18 L 0 27 M 0 18 L -8 13 M 0 18 L 8 13" stroke="#2B231D" stroke-width="1.8" stroke-linecap="round"/>
+        <ellipse cx="-14.5" cy="-6" rx="14" ry="13.1" fill="#FFFFFF" stroke="#2B231D" stroke-width="1.1"/>
+        <ellipse cx="13.5" cy="-6" rx="11.2" ry="10.7" fill="#FFFFFF" stroke="#2B231D" stroke-width="1.1"/>
+        <circle cx="-8.3" cy="-5.2" r="4.5" fill="#2B231D"/>
+        <circle cx="9.9" cy="-5.6" r="4.5" fill="#2B231D"/>
+        <path d="M 0 18 L 0 26.5 M 0 18 L -8 13.5 M 0 18 L 8 13.5" stroke="#2B231D" stroke-width="1.8" stroke-linecap="round"/>
       </g>
       <text x="332" y="160" text-anchor="middle" font-size="8.4" font-weight="800" fill="#2B231D">${svgT.eyes} + Y</text>
 

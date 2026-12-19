@@ -30,7 +30,7 @@ FONT_BOLD_PATH = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 pdfmetrics.registerFont(TTFont("DejaVu", FONT_REGULAR_PATH))
 pdfmetrics.registerFont(TTFont("DejaVuBold", FONT_BOLD_PATH))
 
-APP_VERSION = "v1.0.2"
+APP_VERSION = "v1.0.6"
 SITE_URL = "vika01083515559.github.io/square-sheep-pillow"
 
 PAGE_W, PAGE_H = A4  # 210 × 297 мм
@@ -58,12 +58,13 @@ COL_CUT = colors.HexColor("#2B231D")
 
 def build_muzzle_half_curve(width_mm, height_mm, offset_mm=0.0, steps=160):
     """
-    Правая половина мордочки (squircle — скруглённый прямоугольник, как на hero.jpg):
-    широкий, лишь слегка выпуклый верх, почти прямые боковые стороны и плавно скруглённый низ.
+    Правая половина мордочки (точная форма по фото hero.jpg):
+    широкий пологий верх с мягко закруглёнными верхними углами,
+    плавно расширяющиеся щёки к центру и округлый полукруглый подбородок.
     При offset_mm > 0 смещение наружу по нормали (точки на оси x=0 остаются на x=0).
     """
     hw = width_mm / 2.0
-    cy = height_mm * 0.45
+    cy = height_mm * 0.48
     ry_top = cy
     ry_bot = height_mm - cy
 
@@ -73,12 +74,12 @@ def build_muzzle_half_curve(width_mm, height_mm, offset_mm=0.0, steps=160):
         ca = math.cos(ang)
         sa = math.sin(ang)
         if sa <= 0:
-            x = hw * (abs(ca) ** 0.52)
-            y = cy - ry_top * (abs(sa) ** 0.54)
+            taper_top = 0.89 + 0.11 * (1.0 - abs(sa) ** 1.3)
+            x = hw * (abs(ca) ** 0.47) * taper_top
+            y = cy - ry_top * (abs(sa) ** 0.44)
         else:
-            taper = 1.0 - 0.04 * (sa ** 1.6)
-            x = hw * (abs(ca) ** 0.68) * taper
-            y = cy + ry_bot * (abs(sa) ** 0.66)
+            x = hw * (abs(ca) ** 0.72)
+            y = cy + ry_bot * (abs(sa) ** 0.74)
         base_pts.append((x, y))
 
     if abs(offset_mm) < 1e-6:
@@ -238,19 +239,21 @@ SIZES = [
 def get_piece_dims(size_cm):
     """Пропорции деталей относительно стороны квадрата S (мм), совпадают с hero.jpg."""
     s_mm = size_cm * 10.0
+    mw = round(s_mm * 0.567, 1)  # 17.0 см (30 см) — с +1 см припуском ровно 190 мм (влезает в рамку A4)
+    mh = round(s_mm * 0.613, 1)  # 18.4 см (30 см) — соотношение 0.925 как на фото
     return {
         "pillow_mm": s_mm,
-        "muzzle_w_mm": round(s_mm * 0.55, 1),   # ~55% ширины подушки
-        "muzzle_h_mm": round(s_mm * 0.59, 1),   # скруглённый прямоугольник чуть выше ширины
-        "ear_len_mm": round(s_mm * 0.42, 1),    # вытянутое висячее ухо (как на фото)
-        "ear_w_mm": round(s_mm * 0.175, 1),
-        "eye_l_rx": round(s_mm * 0.088, 1),     # левый глаз крупнее
-        "eye_l_ry": round(s_mm * 0.078, 1),
-        "eye_r_rx": round(s_mm * 0.073, 1),     # правый глаз чуть меньше
-        "eye_r_ry": round(s_mm * 0.067, 1),
-        "pupil_r": round(s_mm * 0.0275, 1),     # Ø ~5.5% от ширины подушки
-        "mouth_w": round(s_mm * 0.095, 1),
-        "mouth_h": round(s_mm * 0.085, 1),
+        "muzzle_w_mm": mw,
+        "muzzle_h_mm": mh,
+        "ear_len_mm": round(s_mm * 0.425, 1),    # 12.8 см (30 см) — вытянутое висячее ухо
+        "ear_w_mm": round(s_mm * 0.180, 1),      # 5.4 см (30 см)
+        "eye_l_rx": round(mw * 0.188, 1),        # 6.4 × 6.0 см (30 см) — крупный почти круглый левый глаз
+        "eye_l_ry": round(mw * 0.176, 1),
+        "eye_r_rx": round(mw * 0.150, 1),        # 5.1 × 4.9 см (30 см) — правый глаз поменьше
+        "eye_r_ry": round(mw * 0.144, 1),
+        "pupil_r": round(mw * 0.058, 1),         # Ø 2.0 см (30 см) — выразительный зрачок как на фото
+        "mouth_w": round(mw * 0.176, 1),         # 3.0 см размах (30 см)
+        "mouth_h": round(mh * 0.125, 1),         # 2.3 см высота (30 см)
     }
 
 
@@ -439,8 +442,8 @@ def draw_cover_page(c, cfg, dims, total_pages):
     c.setLineWidth(0.9)
     c.roundRect(px, py, sq_p, sq_p, 2.2 * mm, stroke=1, fill=1)
 
-    mw = sq_p * 0.55
-    mh = sq_p * 0.59
+    mw = sq_p * 0.567
+    mh = sq_p * 0.613
     mx = px + (sq_p - mw) / 2
     my = py + (sq_p - mh) / 2 + 0.5 * mm
 
@@ -461,24 +464,32 @@ def draw_cover_page(c, cfg, dims, total_pages):
     c.ellipse(-1.5 * mm, -2.6 * mm, 13 * mm, 2.6 * mm, stroke=1, fill=1)
     c.restoreState()
 
-    # Мордочка (squircle) поверх оснований ушек (build_muzzle_full_curve работает в мм)
+    # Мордочка поверх оснований ушек
     squircle_pts = build_muzzle_full_curve(mw / mm, mh / mm, offset_mm=0.0, steps=40)
     c.setFillColor(COL_CORDUROY)
     c.setStrokeColor(COL_INK)
     c.setLineWidth(0.8)
     draw_poly_from_origin(c, squircle_pts, mx + mw / 2, my + mh, fill=1, stroke=1)
 
-    # Глаза близко к центру, левый крупнее правого + Y-ротик
+    # Крупные глаза вплотную к центру (зазор ~0.6 см), зрачки к переносице + Y-ротик
+    l_rx_d, l_ry_d = mw * 0.188, mw * 0.176
+    r_rx_d, r_ry_d = mw * 0.150, mw * 0.144
+    gap_d = mw * 0.035
+    shift_d = mw * 0.018
+    lx_d = mx + mw * 0.5 + shift_d - gap_d / 2.0 - l_rx_d
+    rx_d = mx + mw * 0.5 + shift_d + gap_d / 2.0 + r_rx_d
+    ey_d = my + mh * (1.0 - 0.335)
     c.setFillColor(colors.white)
     c.setLineWidth(0.6)
-    c.ellipse(mx + mw * 0.17, my + mh * 0.51, mx + mw * 0.49, my + mh * 0.80, stroke=1, fill=1)
-    c.ellipse(mx + mw * 0.53, my + mh * 0.53, mx + mw * 0.80, my + mh * 0.78, stroke=1, fill=1)
+    c.ellipse(lx_d - l_rx_d, ey_d - l_ry_d, lx_d + l_rx_d, ey_d + l_ry_d, stroke=1, fill=1)
+    c.ellipse(rx_d - r_rx_d, ey_d - r_ry_d, rx_d + r_rx_d, ey_d + r_ry_d, stroke=1, fill=1)
     c.setFillColor(COL_INK)
-    c.circle(mx + mw * 0.40, my + mh * 0.65, 1.0 * mm, stroke=0, fill=1)
-    c.circle(mx + mw * 0.61, my + mh * 0.65, 1.0 * mm, stroke=0, fill=1)
-    c.line(mx + mw * 0.5, my + mh * 0.14, mx + mw * 0.5, my + mh * 0.25)
-    c.line(mx + mw * 0.5, my + mh * 0.25, mx + mw * 0.40, my + mh * 0.32)
-    c.line(mx + mw * 0.5, my + mh * 0.25, mx + mw * 0.60, my + mh * 0.32)
+    pr_d = mw * 0.058
+    c.circle(lx_d + l_rx_d * 0.44, ey_d - l_ry_d * 0.06, pr_d, stroke=0, fill=1)
+    c.circle(rx_d - r_rx_d * 0.32, ey_d - r_ry_d * 0.04, pr_d, stroke=0, fill=1)
+    c.line(mx + mw * 0.5, my + mh * 0.105, mx + mw * 0.5, my + mh * 0.185)
+    c.line(mx + mw * 0.5, my + mh * 0.185, mx + mw * (0.5 - 0.088), my + mh * 0.230)
+    c.line(mx + mw * 0.5, my + mh * 0.185, mx + mw * (0.5 + 0.088), my + mh * 0.230)
 
     tx = diag_x + 53 * mm
     c.setFont("DejaVu", 6.45)
@@ -488,8 +499,8 @@ def draw_cover_page(c, cfg, dims, total_pages):
         "  по центру квадрата (рубчик вверх)",
         "• Уши / Ears: вложить под верхние боковые",
         "  края мордочки (в стык с букле!)",
-        "• Глаза: близко друг к другу, левый крупнее",
-        f"• Ротик Y: ~{dims['muzzle_h_mm']*0.14/10:.1f} см от низа мордочки",
+        "• Глаза: вплотную (6–9 мм), левый крупнее",
+        f"• Ротик Y: ~{dims['muzzle_h_mm']*0.105/10:.1f} см от низа мордочки",
     ]
     for idx, line in enumerate(notes):
         c.drawString(tx, row2_top - 12.2 * mm - idx * 5.0 * mm, line)
@@ -647,10 +658,9 @@ def draw_cover_page(c, cfg, dims, total_pages):
 
 def draw_ear_attach_marker(c, edge_x_pt, top_y_pt, mh, side="right"):
     """Отмечает зону вкладывания основания уха под верхний боковой край мордочки."""
-    y1_pt = top_y_pt - (mh * 0.13) * mm
+    y1_pt = top_y_pt - (mh * 0.16) * mm
     y2_pt = top_y_pt - (mh * 0.31) * mm
     ym_pt = (y1_pt + y2_pt) / 2.0
-    sign = 1.0 if side == "right" else -1.0
 
     c.saveState()
     c.setStrokeColor(COL_ACCENT)
@@ -662,7 +672,6 @@ def draw_ear_attach_marker(c, edge_x_pt, top_y_pt, mh, side="right"):
     c.line(edge_x_pt - 2.5 * mm, y1_pt, edge_x_pt + 2.5 * mm, y1_pt)
     c.line(edge_x_pt - 2.5 * mm, y2_pt, edge_x_pt + 2.5 * mm, y2_pt)
 
-    # Текст снаружи или чуть внутрь от края
     c.setFont("DejaVuBold", 6.4)
     if side == "right":
         c.drawString(edge_x_pt + 4.0 * mm, ym_pt + 2.2 * mm, "◄ КРЕПЛЕНИЕ УХА")
@@ -687,16 +696,16 @@ def draw_muzzle_full_page(c, cfg, dims, page_num, total_pages):
     draw_grid_bg(c)
     draw_page_chrome(c, cfg, page_num, total_pages, "Лист 2 · Мордочка ЦЕЛИКОМ (без сгиба) / Full Face")
 
-    mw = dims["muzzle_w_mm"]  # 165 мм
-    mh = dims["muzzle_h_mm"]  # 177 мм
+    mw = dims["muzzle_w_mm"]  # 170 мм
+    mh = dims["muzzle_h_mm"]  # 184 мм
     sa = cfg["seam_mm"]       # 10 мм
 
     stitch_pts = build_muzzle_full_curve(mw, mh, offset_mm=0.0)
     cut_pts = build_muzzle_full_curve(mw, mh, offset_mm=sa)
 
     cx_pt = MARGIN + TILE_W / 2.0
-    # Центрируем по вертикали чуть выше низа, чтобы оставить место под подпись легенды и советы
-    top_y_pt = MARGIN + TILE_H - 36 * mm
+    # Поднимаем мордочку так, чтобы сверху был отступ 12 мм и снизу ~19 мм до инфопанели
+    top_y_pt = MARGIN + TILE_H - 22 * mm
 
     c.saveState()
     # Основная деталь с припуском +1 см
@@ -712,30 +721,29 @@ def draw_muzzle_full_page(c, cfg, dims, page_num, total_pages):
     draw_poly_from_origin(c, stitch_pts, cx_pt, top_y_pt, fill=0, stroke=1)
     c.setDash()
 
-    # Долевая строго по центру (ниже глаз и выше ротика) или сбоку?
-    # На полной мордочке поставим долевую слева/справа или по центру между глазами и ротиком:
+    # Долевая слева в свободной зоне под левым глазом
     draw_grain_arrow(
         c,
         cx_pt - (mw * 0.37) * mm,
-        top_y_pt - mh * 0.80 * mm,
-        top_y_pt - mh * 0.48 * mm,
+        top_y_pt - mh * 0.79 * mm,
+        top_y_pt - mh * 0.54 * mm,
         "Долевая / Grain",
         "рубчик вверх",
     )
 
-    # Оба асимметричных глаза БЛИЗКО друг к другу по центру (как на hero.jpg)
-    # Левый чуть крупнее, правый чуть меньше; расстояние между внутренними краями ~7 мм
+    # Крупные асимметричные глаза ВПЛОТНУЮ друг к другу (зазор ~6 мм, как на hero.jpg)
     l_rx, l_ry = dims["eye_l_rx"], dims["eye_l_ry"]
     r_rx, r_ry = dims["eye_r_rx"], dims["eye_r_ry"]
-    gap_half = 3.5
-    eye_l_cx_mm = -(gap_half + l_rx)  # -29.9 мм
-    eye_r_cx_mm = +(gap_half + r_rx)  # +25.4 мм
-    eye_l_cy_mm = mh * 0.345
-    eye_r_cy_mm = mh * 0.355
+    gap = mw * 0.035      # ~6 мм между внутренними краями глаз
+    shift_x = mw * 0.018  # лёгкий баланс из-за более крупного левого глаза
+    eye_l_cx_mm = -gap / 2.0 - l_rx + shift_x
+    eye_r_cx_mm = +gap / 2.0 + r_rx + shift_x
+    eye_l_cy_mm = mh * 0.335
+    eye_r_cy_mm = mh * 0.335
 
-    for (ecx, ecy, rx, ry, pupil_shift_x, label) in [
-        (eye_l_cx_mm, eye_l_cy_mm, l_rx, l_ry, +l_rx * 0.28, "лев. глаз (крупнее)"),
-        (eye_r_cx_mm, eye_r_cy_mm, r_rx, r_ry, -r_rx * 0.25, "прав. глаз"),
+    for (ecx, ecy, rx, ry, p_dx, p_dy, label) in [
+        (eye_l_cx_mm, eye_l_cy_mm, l_rx, l_ry, +l_rx * 0.44, +l_ry * 0.06, "лев. глаз (крупнее)"),
+        (eye_r_cx_mm, eye_r_cy_mm, r_rx, r_ry, -r_rx * 0.32, +r_ry * 0.04, "прав. глаз"),
     ]:
         e_pts = [(x + ecx, y + ecy) for (x, y) in build_ellipse_pts(rx, ry)]
         c.setFillColor(colors.white)
@@ -750,8 +758,8 @@ def draw_muzzle_full_page(c, cfg, dims, page_num, total_pages):
         c.setLineWidth(0.85)
         c.setDash(2, 2)
         c.circle(
-            cx_pt + (ecx + pupil_shift_x) * mm,
-            top_y_pt - (ecy + ry * 0.05) * mm,
+            cx_pt + (ecx + p_dx) * mm,
+            top_y_pt - (ecy + p_dy) * mm,
             dims["pupil_r"] * mm,
             stroke=1,
             fill=0,
@@ -762,10 +770,10 @@ def draw_muzzle_full_page(c, cfg, dims, page_num, total_pages):
         c.setFillColor(COL_ACCENT)
         c.drawCentredString(cx_pt + ecx * mm, top_y_pt - (ecy + ry + 3.6) * mm, label)
 
-    # Полный Y-ротик по центру снизу
-    mouth_bot_mm = mh * 0.865
-    mouth_fork_mm = mh * 0.78
-    mouth_top_mm = mh * 0.735
+    # Полный Y-ротик по центру снизу (у подбородка, как на фото)
+    mouth_bot_mm = mh * 0.895
+    mouth_fork_mm = mh * 0.815
+    mouth_top_mm = mh * 0.770
     mouth_dx_mm = dims["mouth_w"] * 0.5
     c.setStrokeColor(COL_INK)
     c.setLineWidth(1.8)
@@ -773,26 +781,25 @@ def draw_muzzle_full_page(c, cfg, dims, page_num, total_pages):
     c.line(cx_pt, top_y_pt - mouth_bot_mm * mm, cx_pt, top_y_pt - mouth_fork_mm * mm)
     c.line(cx_pt, top_y_pt - mouth_fork_mm * mm, cx_pt - mouth_dx_mm * mm, top_y_pt - mouth_top_mm * mm)
     c.line(cx_pt, top_y_pt - mouth_fork_mm * mm, cx_pt + mouth_dx_mm * mm, top_y_pt - mouth_top_mm * mm)
-    c.setFont("DejaVu", 6.6)
+    c.setFont("DejaVu", 6.5)
     c.setFillColor(COL_INK)
-    c.drawCentredString(cx_pt, top_y_pt - mouth_bot_mm * mm - 4.2 * mm, "метка Y-ротика (mouth)")
+    c.drawCentredString(cx_pt, top_y_pt - mouth_bot_mm * mm - 4.0 * mm, "метка Y-ротика (mouth)")
 
     # Текст названия внутри свободного пространства между глазами и ротиком
-    ty = top_y_pt - (mh * 0.59) * mm
+    ty = top_y_pt - (mh * 0.625) * mm
     c.setFillColor(COL_INK)
-    c.setFont("DejaVuBold", 11.5)
+    c.setFont("DejaVuBold", 11.2)
     c.drawCentredString(cx_pt, ty + 4 * mm, "МОРДОЧКА / FACE (ЦЕЛИКОМ)")
     c.setFont("DejaVu", 7.8)
     c.setFillColor(COL_MUTED)
     c.drawCentredString(cx_pt, ty - 1.0 * mm, f"1 дет. без сгиба · бежевый вельвет в рубчик (1× full piece · corduroy)")
     c.drawCentredString(cx_pt, ty - 5.5 * mm, f"Готовая: {mw/10:.1f} × {mh/10:.1f} см · С припуском 1 см: {(mw+2*sa)/10:.1f} × {(mh+2*sa)/10:.1f} см")
 
-    # Чёткие метки крепления ушек на обоих верхних боковых краях (внутри полей сверху/снаружи не выходя за рамку)
-    # Так как полная ширина с припусками 185 мм (почти 190 мм), подпись лучше разместить внутри края мордочки!
+    # Чёткие метки крепления ушек на верхних боковых краях (на уровне верхней трети глаз, не задевая глаза)
     for side in ("left", "right"):
-        edge_x_mm = (mw / 2.0) * (1 if side == "right" else -1)
-        y1_mm = mh * 0.14
-        y2_mm = mh * 0.31
+        edge_x_mm = (mw / 2.0 * 0.96) * (1 if side == "right" else -1)
+        y1_mm = mh * 0.16
+        y2_mm = mh * 0.30
         ym_mm = (y1_mm + y2_mm) / 2.0
         ex_pt = cx_pt + edge_x_mm * mm
         c.setStrokeColor(COL_ACCENT)
@@ -800,22 +807,22 @@ def draw_muzzle_full_page(c, cfg, dims, page_num, total_pages):
         c.setLineWidth(2.4)
         c.line(ex_pt, top_y_pt - y1_mm * mm, ex_pt, top_y_pt - y2_mm * mm)
         c.setLineWidth(1.2)
-        c.line(ex_pt - 3 * mm, top_y_pt - y1_mm * mm, ex_pt + 3 * mm, top_y_pt - y1_mm * mm)
-        c.line(ex_pt - 3 * mm, top_y_pt - y2_mm * mm, ex_pt + 3 * mm, top_y_pt - y2_mm * mm)
+        c.line(ex_pt - 2.8 * mm, top_y_pt - y1_mm * mm, ex_pt + 2.8 * mm, top_y_pt - y1_mm * mm)
+        c.line(ex_pt - 2.8 * mm, top_y_pt - y2_mm * mm, ex_pt + 2.8 * mm, top_y_pt - y2_mm * mm)
 
-        c.setFont("DejaVuBold", 6.1)
+        c.setFont("DejaVuBold", 5.6)
         if side == "left":
-            c.drawString(ex_pt + 2.6 * mm, top_y_pt - (ym_mm - 1.5) * mm, "◄ УХО / EAR")
-            c.setFont("DejaVu", 5.5)
+            c.drawString(ex_pt + 2.0 * mm, top_y_pt - (ym_mm - 1.5) * mm, "◄ УХО")
+            c.setFont("DejaVu", 5.1)
             c.setFillColor(COL_MUTED)
-            c.drawString(ex_pt + 2.6 * mm, top_y_pt - (ym_mm + 2.4) * mm, "вложить под край")
+            c.drawString(ex_pt + 2.0 * mm, top_y_pt - (ym_mm + 2.2) * mm, "под край")
         else:
-            c.drawRightString(ex_pt - 2.6 * mm, top_y_pt - (ym_mm - 1.5) * mm, "УХО / EAR ►")
-            c.setFont("DejaVu", 5.5)
+            c.drawRightString(ex_pt - 2.0 * mm, top_y_pt - (ym_mm - 1.5) * mm, "УХО ►")
+            c.setFont("DejaVu", 5.1)
             c.setFillColor(COL_MUTED)
-            c.drawRightString(ex_pt - 2.6 * mm, top_y_pt - (ym_mm + 2.4) * mm, "вложить под край")
+            c.drawRightString(ex_pt - 2.0 * mm, top_y_pt - (ym_mm + 2.2) * mm, "под край")
 
-    # Информационная панель над/под мордочкой внутри листа
+    # Информационная панель под мордочкой внутри листа
     c.setFillColor(COL_ACCENT_SOFT)
     c.setStrokeColor(COL_CORDUROY_RIB)
     c.setLineWidth(0.7)
@@ -831,7 +838,7 @@ def draw_muzzle_full_page(c, cfg, dims, page_num, total_pages):
     c.setFillColor(COL_MUTED)
     c.drawCentredString(cx_pt, box_y + 21.0 * mm, "Solid line = cut line (+1 cm / 3/8\" seam allowance) · Dashed line = finished edge (fold-under line)")
     c.drawCentredString(cx_pt, box_y + 13.5 * mm, "1. Сделайте надсечки на нижних скруглениях, подверните 1 см на изнанку по пунктиру и приутюжьте с изнанки.")
-    c.drawCentredString(cx_pt, box_y + 8.0 * mm, "2. Вложите ровные основания ушек под верхние боковые края мордочки по меткам «УХО / EAR» и притачайте по периметру в 2–3 мм.")
+    c.drawCentredString(cx_pt, box_y + 8.0 * mm, "2. Вложите ровные основания ушек под верхние боковые края мордочки по меткам «УХО» и притачайте по периметру в 2–3 мм.")
     c.restoreState()
 
 
@@ -916,10 +923,10 @@ def draw_muzzle_folded_content(c, cfg, dims, origin_x_pt, origin_y_pt, split_mod
             "рубчик вертикально",
         )
 
-    # Ориентир глаза БЛИЗКО к линии сгиба (зазор ~5 мм от центра, как на фото)
+    # Ориентир глаза ВПЛОТНУЮ к линии сгиба (зазор ~4–5 мм от центра, как на фото)
     r_rx, r_ry = dims["eye_r_rx"], dims["eye_r_ry"]
-    eye_cx_mm = 5.0 + r_rx  # ~34 мм от центра при mw/2 = 110 мм
-    eye_cy_mm = mh * 0.345
+    eye_cx_mm = mw * 0.018 + (mw * 0.035) / 2.0 + r_rx
+    eye_cy_mm = mh * 0.335
     eye_pts = [(x + eye_cx_mm, y + eye_cy_mm) for (x, y) in build_ellipse_pts(r_rx, r_ry)]
     c.setFillColor(colors.white)
     c.setStrokeColor(COL_ACCENT)
@@ -933,8 +940,8 @@ def draw_muzzle_folded_content(c, cfg, dims, origin_x_pt, origin_y_pt, split_mod
     c.setLineWidth(0.8)
     c.setDash(2, 2)
     c.circle(
-        origin_x_pt + (eye_cx_mm - r_rx * 0.24) * mm,
-        origin_y_pt - (eye_cy_mm + r_ry * 0.05) * mm,
+        origin_x_pt + (eye_cx_mm - r_rx * 0.32) * mm,
+        origin_y_pt - (eye_cy_mm + r_ry * 0.04) * mm,
         dims["pupil_r"] * mm,
         stroke=1,
         fill=0,
@@ -948,14 +955,14 @@ def draw_muzzle_folded_content(c, cfg, dims, origin_x_pt, origin_y_pt, split_mod
     c.drawCentredString(origin_x_pt + eye_cx_mm * mm, origin_y_pt - (eye_cy_mm + 2.2) * mm, "близко к центру")
     c.drawCentredString(origin_x_pt + eye_cx_mm * mm, origin_y_pt - (eye_cy_mm + r_ry + 3.5) * mm, "(лев. глаз чуть крупнее)")
 
-    # Метка крепления уха на верхнем боковом крае мордочки (правый край squircle)
-    ear_edge_x_pt = origin_x_pt + (mw / 2.0) * mm
+    # Метка крепления уха на верхнем боковом крае мордочки (правый край)
+    ear_edge_x_pt = origin_x_pt + (mw / 2.0 * 0.96) * mm
     draw_ear_attach_marker(c, ear_edge_x_pt, origin_y_pt, mh, side="right")
 
     # Разметка половины Y-ротика у оси сгиба внизу
-    mouth_bot_mm = mh * 0.865
-    mouth_fork_mm = mh * 0.78
-    mouth_top_mm = mh * 0.735
+    mouth_bot_mm = mh * 0.895
+    mouth_fork_mm = mh * 0.815
+    mouth_top_mm = mh * 0.770
     mouth_dx_mm = dims["mouth_w"] * 0.5
     c.setStrokeColor(COL_INK)
     c.setLineWidth(1.5)
@@ -965,7 +972,7 @@ def draw_muzzle_folded_content(c, cfg, dims, origin_x_pt, origin_y_pt, split_mod
     c.setFillColor(COL_INK)
     c.drawString(origin_x_pt + 2.5 * mm, origin_y_pt - mouth_bot_mm * mm - 2.0 * mm, "метка Y-ротика (mouth)")
 
-    # Текст внутри нижней половины детали (без опечаток)
+    # Текст внутри нижней половины детали
     tx = origin_x_pt + (mw * 0.21) * mm
     ty = origin_y_pt - (mh * 0.635) * mm
     c.setFillColor(COL_INK)
@@ -1234,7 +1241,8 @@ def draw_details_page(c, cfg, dims, page_num, total_pages):
     ear_cut = [(-ym, xm) for (xm, ym) in ear_cut_horiz]
 
     ear_cx_pt = MARGIN + 52 * mm
-    ear_top_pt = MARGIN + TILE_H - 17.5 * mm
+    is_xl = cfg["size_cm"] >= 45
+    ear_top_pt = MARGIN + TILE_H - (18.2 if is_xl else 17.5) * mm
 
     c.saveState()
     c.setFillColor(COL_CORDUROY)
@@ -1254,21 +1262,19 @@ def draw_details_page(c, cfg, dims, page_num, total_pages):
     c.setStrokeColor(COL_ACCENT)
     c.setFillColor(COL_ACCENT)
     c.setLineWidth(1.3)
-    # Центральная метка оси защипа и две боковые границы складки
     c.line(ear_cx_pt, flat_top_y_pt + 1.8 * mm, ear_cx_pt, ear_top_pt - 7 * mm)
     c.line(ear_cx_pt - pleat_dx, flat_top_y_pt + 1.4 * mm, ear_cx_pt - pleat_dx, ear_top_pt - 5 * mm)
     c.line(ear_cx_pt + pleat_dx, flat_top_y_pt + 1.4 * mm, ear_cx_pt + pleat_dx, ear_top_pt - 5 * mm)
 
-    # Встречные стрелочки ▶|◀ к центру складки
     ay = flat_top_y_pt - 3.5 * mm
     c.line(ear_cx_pt - pleat_dx - 5 * mm, ay, ear_cx_pt - 2 * mm, ay)
     c.line(ear_cx_pt + pleat_dx + 5 * mm, ay, ear_cx_pt + 2 * mm, ay)
 
-    c.setFont("DejaVuBold", 6.3)
-    c.drawCentredString(ear_cx_pt, flat_top_y_pt + 5.0 * mm, "РОВНЫЙ СРЕЗ ОСНОВАНИЯ · ЗАЩИП 1–1.5 СМ ПО ЦЕНТРУ")
-    c.setFont("DejaVu", 5.9)
+    c.setFont("DejaVuBold", 6.2)
+    c.drawCentredString(ear_cx_pt, flat_top_y_pt + 4.5 * mm, "РОВНЫЙ СРЕЗ ОСНОВАНИЯ · ЗАЩИП 1–1.5 СМ ПО ЦЕНТРУ")
+    c.setFont("DejaVu", 5.8)
     c.setFillColor(COL_MUTED)
-    c.drawCentredString(ear_cx_pt, flat_top_y_pt + 2.1 * mm, "Flat open base · pinch center pleat & tuck under face edge")
+    c.drawCentredString(ear_cx_pt, flat_top_y_pt + 1.8 * mm, "Flat open base · pinch center pleat & tuck under face edge")
 
     draw_grain_arrow(
         c,
@@ -1278,7 +1284,6 @@ def draw_details_page(c, cfg, dims, page_num, total_pages):
         "Долевая / Grain",
     )
 
-    # Подпись уха перенесена внутрь широкой нижней части детали, чтобы освободить место для лекала угла снизу
     is_small_ear = cfg["size_cm"] <= 30
     label_y = ear_top_pt - ear_len * 0.59 * mm
     c.setFillColor(COL_INK)
@@ -1295,28 +1300,31 @@ def draw_details_page(c, cfg, dims, page_num, total_pages):
 
     # Лекало скругления 4 углов квадратной наволочки (внизу слева, 1:1)
     r_cut_mm = cfg["corner_r_mm"]
-    side_mm = min(r_cut_mm + 6.0, 53.0)
+    side_mm = min(r_cut_mm + 4.5, 49.5 if is_xl else 51.0)
     draw_corner_template(
         c,
         r_cut_mm=r_cut_mm,
         sa_mm=sa,
         x0_pt=MARGIN + 7.0 * mm,
-        y0_pt=MARGIN + 2.5 * mm,
+        y0_pt=MARGIN + 2.0 * mm,
         side_mm=side_mm,
     )
 
     # Правая колонка: ГЛАЗА, ЗРАЧКИ И Y-РОТИК
     right_cx_pt = MARGIN + 144 * mm
-    cur_y_pt = MARGIN + TILE_H - 12 * mm
+    cur_y_pt = MARGIN + TILE_H - (7.0 if is_xl else 10.5) * mm
+    block_gap_mm = 7.6 if is_xl else 12.2
+    lbl_d1 = 3.3 if is_xl else 3.8
+    lbl_d2 = 6.2 if is_xl else 7.1
 
     c.saveState()
-    c.setFont("DejaVuBold", 8.8)
+    c.setFont("DejaVuBold", 8.6)
     c.setFillColor(COL_INK)
     c.drawCentredString(right_cx_pt, cur_y_pt, "ГЛАЗА И ЗРАЧКИ (фетр)")
-    c.setFont("DejaVu", 7.0)
+    c.setFont("DejaVu", 6.8)
     c.setFillColor(COL_MUTED)
-    c.drawCentredString(right_cx_pt, cur_y_pt - 3.6 * mm, "White & black felt · 0 mm SA")
-    cur_y_pt -= 8 * mm
+    c.drawCentredString(right_cx_pt, cur_y_pt - 3.3 * mm, "White & black felt · 0 mm SA")
+    cur_y_pt -= (6.2 if is_xl else 7.5) * mm
 
     # 1. Левый белый глаз
     l_rx, l_ry = dims["eye_l_rx"], dims["eye_l_ry"]
@@ -1327,8 +1335,8 @@ def draw_details_page(c, cfg, dims, page_num, total_pages):
     c.ellipse(right_cx_pt - l_rx * mm, eye_l_cy - l_ry * mm, right_cx_pt + l_rx * mm, eye_l_cy + l_ry * mm, stroke=1, fill=1)
 
     p_r = dims["pupil_r"]
-    px_l = right_cx_pt + (l_rx * 0.28) * mm
-    py_l = eye_l_cy - (l_ry * 0.05) * mm
+    px_l = right_cx_pt + (l_rx * 0.44) * mm
+    py_l = eye_l_cy - (l_ry * 0.06) * mm
     c.setStrokeColor(COL_ACCENT)
     c.setLineWidth(0.75)
     c.setDash(2.5, 2)
@@ -1336,13 +1344,13 @@ def draw_details_page(c, cfg, dims, page_num, total_pages):
     c.setDash()
 
     c.setFillColor(COL_INK)
-    c.setFont("DejaVuBold", 7.3)
-    c.drawCentredString(right_cx_pt, eye_l_cy - l_ry * mm - 4.0 * mm, "ЛЕВЫЙ ГЛАЗ / LEFT EYE (1 дет.)")
-    c.setFont("DejaVu", 6.8)
+    c.setFont("DejaVuBold", 7.1)
+    c.drawCentredString(right_cx_pt, eye_l_cy - l_ry * mm - lbl_d1 * mm, "ЛЕВЫЙ ГЛАЗ / LEFT EYE (1 дет.)")
+    c.setFont("DejaVu", 6.5)
     c.setFillColor(COL_MUTED)
-    c.drawCentredString(right_cx_pt, eye_l_cy - l_ry * mm - 7.5 * mm, f"{l_rx*2/10:.1f} × {l_ry*2/10:.1f} см · белый фетр")
+    c.drawCentredString(right_cx_pt, eye_l_cy - l_ry * mm - lbl_d2 * mm, f"{l_rx*2/10:.1f} × {l_ry*2/10:.1f} см · белый фетр")
 
-    cur_y_pt = eye_l_cy - l_ry * mm - 12.5 * mm
+    cur_y_pt = eye_l_cy - l_ry * mm - block_gap_mm * mm
 
     # 2. Правый белый глаз
     r_rx, r_ry = dims["eye_r_rx"], dims["eye_r_ry"]
@@ -1352,7 +1360,7 @@ def draw_details_page(c, cfg, dims, page_num, total_pages):
     c.setLineWidth(1.3)
     c.ellipse(right_cx_pt - r_rx * mm, eye_r_cy - r_ry * mm, right_cx_pt + r_rx * mm, eye_r_cy + r_ry * mm, stroke=1, fill=1)
 
-    px_r = right_cx_pt - (r_rx * 0.25) * mm
+    px_r = right_cx_pt - (r_rx * 0.32) * mm
     py_r = eye_r_cy - (r_ry * 0.04) * mm
     c.setStrokeColor(COL_ACCENT)
     c.setLineWidth(0.75)
@@ -1361,36 +1369,36 @@ def draw_details_page(c, cfg, dims, page_num, total_pages):
     c.setDash()
 
     c.setFillColor(COL_INK)
-    c.setFont("DejaVuBold", 7.3)
-    c.drawCentredString(right_cx_pt, eye_r_cy - r_ry * mm - 4.0 * mm, "ПРАВЫЙ ГЛАЗ / RIGHT EYE (1 дет.)")
-    c.setFont("DejaVu", 6.8)
+    c.setFont("DejaVuBold", 7.1)
+    c.drawCentredString(right_cx_pt, eye_r_cy - r_ry * mm - lbl_d1 * mm, "ПРАВЫЙ ГЛАЗ / RIGHT EYE (1 дет.)")
+    c.setFont("DejaVu", 6.5)
     c.setFillColor(COL_MUTED)
-    c.drawCentredString(right_cx_pt, eye_r_cy - r_ry * mm - 7.5 * mm, f"{r_rx*2/10:.1f} × {r_ry*2/10:.1f} см · белый фетр")
+    c.drawCentredString(right_cx_pt, eye_r_cy - r_ry * mm - lbl_d2 * mm, f"{r_rx*2/10:.1f} × {r_ry*2/10:.1f} см · белый фетр")
 
-    cur_y_pt = eye_r_cy - r_ry * mm - 12.5 * mm
+    cur_y_pt = eye_r_cy - r_ry * mm - block_gap_mm * mm
 
     # 3. Два чёрных зрачка
     pupils_cy = cur_y_pt - p_r * mm
-    gap = max(16 * mm, p_r * 2.6 * mm)
+    gap = max(18 * mm, p_r * 2.7 * mm)
     c.setFillColor(COL_INK)
     c.setStrokeColor(COL_INK)
     c.circle(right_cx_pt - gap / 2, pupils_cy, p_r * mm, stroke=1, fill=1)
     c.circle(right_cx_pt + gap / 2, pupils_cy, p_r * mm, stroke=1, fill=1)
 
     c.setFillColor(COL_INK)
-    c.setFont("DejaVuBold", 7.3)
-    c.drawCentredString(right_cx_pt, pupils_cy - p_r * mm - 4.2 * mm, "ЗРАЧКИ / PUPILS (2 дет. чёрный фетр)")
-    c.setFont("DejaVu", 6.8)
+    c.setFont("DejaVuBold", 7.1)
+    c.drawCentredString(right_cx_pt, pupils_cy - p_r * mm - lbl_d1 * mm, "ЗРАЧКИ / PUPILS (2 дет. чёрный фетр)")
+    c.setFont("DejaVu", 6.5)
     c.setFillColor(COL_MUTED)
-    c.drawCentredString(right_cx_pt, pupils_cy - p_r * mm - 7.7 * mm, f"Ø {p_r*2/10:.1f} см ({p_r*2/25.4:.2f}\") · без припусков")
+    c.drawCentredString(right_cx_pt, pupils_cy - p_r * mm - lbl_d2 * mm, f"Ø {p_r*2/10:.1f} см ({p_r*2/25.4:.2f}\") · без припусков")
 
-    cur_y_pt = pupils_cy - p_r * mm - 12.5 * mm
+    cur_y_pt = pupils_cy - p_r * mm - block_gap_mm * mm
 
     # 4. Шаблон Y-ротика 1:1
     mw_mm = dims["mouth_w"]
     mh_mm = dims["mouth_h"]
     box_w = max(56 * mm, mw_mm * mm + 16 * mm)
-    box_h = mh_mm * mm + 10 * mm
+    box_h = mh_mm * mm + (5.5 if is_xl else 8.0) * mm
     mouth_cy = cur_y_pt - box_h / 2
 
     c.setFillColor(COL_ACCENT_SOFT)
@@ -1398,7 +1406,7 @@ def draw_details_page(c, cfg, dims, page_num, total_pages):
     c.setLineWidth(0.7)
     c.roundRect(right_cx_pt - box_w / 2, mouth_cy - box_h / 2, box_w, box_h, 2.5 * mm, stroke=1, fill=1)
 
-    stem_bot = mouth_cy - (mh_mm * 0.34) * mm
+    stem_bot = mouth_cy - (mh_mm * 0.36) * mm
     fork_y = mouth_cy + (mh_mm * 0.14) * mm
     arm_y = mouth_cy + (mh_mm * 0.44) * mm
     arm_dx = (mw_mm * 0.5) * mm
@@ -1411,12 +1419,12 @@ def draw_details_page(c, cfg, dims, page_num, total_pages):
     c.line(right_cx_pt, fork_y, right_cx_pt + arm_dx, arm_y)
 
     c.setFillColor(COL_INK)
-    c.setFont("DejaVuBold", 7.3)
-    c.drawCentredString(right_cx_pt, mouth_cy - box_h / 2 - 4.0 * mm, "ШАБЛОН Y-РОТИКА 1:1 / MOUTH")
-    c.setFont("DejaVu", 6.7)
+    c.setFont("DejaVuBold", 7.1)
+    c.drawCentredString(right_cx_pt, mouth_cy - box_h / 2 - lbl_d1 * mm, "ШАБЛОН Y-РОТИКА 1:1 / MOUTH")
+    c.setFont("DejaVu", 6.5)
     c.setFillColor(COL_MUTED)
-    dist_cm = round(dims["muzzle_h_mm"] * 0.135 / 10.0, 1)
-    c.drawCentredString(right_cx_pt, mouth_cy - box_h / 2 - 7.5 * mm, f"Низ стежка на {dist_cm:.1f} см выше низа мордочки")
+    dist_cm = round(dims["muzzle_h_mm"] * 0.105 / 10.0, 1)
+    c.drawCentredString(right_cx_pt, mouth_cy - box_h / 2 - lbl_d2 * mm, f"Низ стежка на {dist_cm:.1f} см выше низа мордочки")
 
     c.restoreState()
 
@@ -1454,11 +1462,11 @@ def generate_pdf_for_size(cfg):
 
 def dump_svg_paths():
     """Генерирует синхронные SVG-пути для веб-превью (в координатах 0..100)."""
-    full_m_pts = build_muzzle_full_curve(55.0, 59.0, offset_mm=0.0, steps=48)
-    full_m = [(x + 50.0, y + 20.5) for (x, y) in full_m_pts]
+    full_m_pts = build_muzzle_full_curve(56.7, 61.3, offset_mm=0.0, steps=48)
+    full_m = [(x + 50.0, y + 19.35) for (x, y) in full_m_pts]
     m_path = "M " + " L ".join(f"{x:.2f} {y:.2f}" for x, y in full_m) + " Z"
 
-    ear_pts = build_ear_curve(42.0, 17.5, offset_mm=0.0, steps=40)
+    ear_pts = build_ear_curve(42.5, 18.0, offset_mm=0.0, steps=40)
     e_path = "M " + " L ".join(f"{x + 4:.2f} {y + 15:.2f}" for x, y in ear_pts) + " Z"
 
     print(json.dumps({"muzzlePath": m_path, "earPath": e_path}, ensure_ascii=False, indent=2))
