@@ -19,14 +19,14 @@
   <meta property="og:site_name" content="CraftyNook Home" />
   <meta property="og:title" content="Овечка из букле и фетра своими руками: 4 размера (8–46 см) и выкройки A4" />
   <meta property="og:description" content="Сшейте милую пушистую овечку с фетровой мордочкой и розовым бантиком: игольницу или ёлочную игрушку 8 см, обнимашку 18 см или мягкую подушку 34 и 46 см. Готовые PDF-выкройки A4 с контрольным квадратом 5×5 см." />
-  <meta property="og:image" content="https://vika01083515559.github.io/ovechka-podushka/assets/sheep-hero.jpg" />
-  <meta property="og:image:width" content="682" />
-  <meta property="og:image:height" content="587" />
-  <meta property="og:image:alt" content="Мягкая овечка-подушка из молочного букле с серой фетровой мордочкой, большими глазами, ушками с белой строчкой и розовым бантиком" />
+  <meta property="og:image" content="https://vika01083515559.github.io/ovechka-podushka/images/sheep-boucle-cream-taupe.webp" />
+  <meta property="og:image:width" content="1000" />
+  <meta property="og:image:height" content="1000" />
+  <meta property="og:image:alt" content="Мягкая овечка-подушка из молочного букле с серо-бежевой фетровой мордочкой, большими глазами, ушками с белой строчкой и розовым бантиком" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Овечка из букле и фетра — бесплатные выкройки A4 в 4 размерах (8–46 см)" />
   <meta name="twitter:description" content="Пошаговый мастер-класс и 4 готовых PDF A4: игольница 8 см, мини-игрушка 18 см, детская подушка 34 см и большая подушка 46 см." />
-  <meta name="twitter:image" content="https://vika01083515559.github.io/ovechka-podushka/assets/sheep-hero.jpg" />
+  <meta name="twitter:image" content="https://vika01083515559.github.io/ovechka-podushka/images/sheep-boucle-cream-taupe.webp" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -55,7 +55,7 @@
           "@type": "Article",
           "headline": "Овечка из букле и фетра — бесплатная выкройка A4 в 4 размерах (8, 18, 34 и 46 см)",
           "description": "Бесплатный подробный мастер-класс и готовые PDF-выкройки A4 (масштаб 100%) уютной овечки из молочного букле и серого фетра в 4 размерах: 8 см, 18 см, 34 см и 46 см.",
-          "image": "https://vika01083515559.github.io/ovechka-podushka/assets/sheep-hero.jpg",
+          "image": "https://vika01083515559.github.io/ovechka-podushka/images/sheep-boucle-cream-taupe.webp",
           "mainEntityOfPage": {
             "@type": "WebPage",
             "@id": "https://vika01083515559.github.io/ovechka-podushka/"
@@ -197,22 +197,63 @@
           </div>
 
           <div class="hero-actions">
-            <a class="btn btn-primary" id="hero-cta-primary" href="#sizes">Выбрать размер и скачать выкройку</a>
+            <a class="btn btn-primary" id="hero-cta-primary" href="#fabric-builder">Примерить ткань и размер</a>
             <a class="btn btn-secondary" id="hero-cta-secondary" href="#steps">Смотреть этапы пошива</a>
           </div>
         </div>
 
         <figure class="hero-media-card">
           <img
-            src="assets/sheep-hero.jpg"
-            alt="Мягкая овечка-подушка из молочного кудрявого букле с серой фетровой мордочкой, большими глазами, ушками с белой строчкой и розовым бантиком"
-            width="682"
-            height="587"
+            id="hero-main-img"
+            src="images/sheep-boucle-cream-taupe.webp"
+            alt="Мягкая овечка-подушка из молочного кудрявого букле с серо-бежевой фетровой мордочкой, большими глазами, ушками с белой строчкой и розовым бантиком"
+            width="1000"
+            height="1000"
           />
           <figcaption class="hero-media-caption">
             <span id="hero-caption">Готовая овечка (на фото — классический размер M, 34 см)</span>
             <span class="hero-media-badge" id="hero-badge">4 размера в PDF</span>
           </figcaption>
+
+          <div class="fabric-studio" id="fabric-builder" aria-label="Конструктор тканей и мордочек">
+            <p class="fabric-builder-hint" id="fabric-builder-hint">
+              Сначала примерьте ткань и цвет мордочки, затем выберите размер для PDF
+            </p>
+
+            <div class="fabric-group">
+              <div class="fabric-studio-head">
+                <span class="fabric-studio-label" id="fabric-studio-label">Ткань туловища:</span>
+                <strong class="fabric-studio-current" id="fabric-current-name">Молочное букле</strong>
+              </div>
+              <div class="fabric-swatches" id="fabric-swatches" role="group" aria-label="Выбор ткани туловища"></div>
+            </div>
+
+            <div class="fabric-group fabric-group-muzzle">
+              <div class="fabric-studio-head">
+                <span class="fabric-studio-label" id="muzzle-studio-label">Цвет мордочки:</span>
+                <strong class="fabric-studio-current" id="muzzle-current-name">Тауп</strong>
+              </div>
+              <div class="muzzle-swatches" id="muzzle-swatches" role="group" aria-label="Выбор цвета мордочки"></div>
+            </div>
+
+            <div class="fabric-group fabric-group-size">
+              <div class="fabric-studio-head">
+                <span class="fabric-studio-label" id="builder-size-label">Размер для PDF:</span>
+                <strong class="fabric-studio-current" id="builder-size-current">M · 34 см</strong>
+              </div>
+              <div class="builder-size-pills" id="builder-size-pills" role="group" aria-label="Выбор размера овечки">
+                <button type="button" class="builder-size-pill" data-size="XS" aria-pressed="false">XS · 8 см</button>
+                <button type="button" class="builder-size-pill" data-size="S" aria-pressed="false">S · 18 см</button>
+                <button type="button" class="builder-size-pill is-active" data-size="M" aria-pressed="true">M · 34 см</button>
+                <button type="button" class="builder-size-pill" data-size="L" aria-pressed="false">L · 46 см</button>
+              </div>
+            </div>
+
+            <div class="fabric-tip-box" id="fabric-tip-box" aria-live="polite">
+              <span class="fabric-tip-label" id="fabric-tip-label">Совет швеи:</span>
+              <span id="fabric-tip-text">Кроите букле с изнанки кончиками ножниц, не разрезая завитки; используйте иглу Jersey / Stretch № 80–90.</span>
+            </div>
+          </div>
         </figure>
       </div>
     </section>
@@ -567,6 +608,9 @@
 
   <footer class="site-footer">
     <div class="container">
+      <!-- Виджет обратной связи CraftyNook Home -->
+      <div id="feedback-widget-root" data-page="ovechka-podushka"></div>
+
       <!-- Другие выкройки и полезные советы -->
       <section class="more-patterns" aria-label="Другие выкройки и полезные советы">
         <h2 class="more-patterns-title" id="more-patterns-title">Другие выкройки и полезные советы</h2>
@@ -597,7 +641,7 @@
           <a id="footer-pinterest-link" href="https://www.pinterest.com/craftynookhome/" target="_blank" rel="noopener noreferrer">Pinterest</a>
           <a class="footer-privacy" id="footer-privacy-link" href="../privacy.html?lang=ru">Политика конфиденциальности</a>
           <a id="footer-top-link" href="#top">Наверх ↑</a>
-          <span class="footer-version" id="app-version" title="Версия страницы">v1.1.8</span>
+          <span class="footer-version" id="app-version" title="Версия страницы">v1.1.12</span>
         </div>
       </div>
     </div>
@@ -605,6 +649,7 @@
 
   <script src="i18n.js"></script>
   <script src="app.js"></script>
+  <script src="../assets/feedback-widget.js" defer></script>
   <script src="../cookie-banner.js" data-privacy-href="../privacy.html"></script>
 </body>
 </html>

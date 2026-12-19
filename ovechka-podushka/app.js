@@ -1,19 +1,57 @@
 /* ==========================================================================
    Овечка из букле и фетра — интерактивная логика страницы мастер-класса
    Мультиязычность (RU / EN / FR / ES / DE), калькулятор 4 размеров и сохранение прогресса
-   Версия: v1.1.7
+   Версия: v1.1.12
    ========================================================================== */
 
 (() => {
   'use strict';
 
-  const APP_VERSION = '1.1.8';
+  const APP_VERSION = '1.1.12';
   const YM_COUNTER_ID = 114926101;
   const STORAGE_KEY = 'ovechka_podushka_state_v1';
   const GLOBAL_LANG_KEY = 'craftynook_home_lang_v1';
   const SUPPORTED_LANGS = ['ru', 'en', 'fr', 'es', 'de'];
   const PINTEREST_PROFILE_URL = 'https://www.pinterest.com/craftynookhome/';
   const DZEN_CHANNEL_URL = 'https://dzen.ru/id/6b1dd7db43a3a02f49623752';
+
+  const DEFAULT_FABRIC = 'boucle-cream';
+  const DEFAULT_MUZZLE = 'taupe';
+
+  const FABRIC_META = [
+    {
+      id: 'boucle-cream',
+      img: 'images/sheep-boucle-cream-taupe.webp',
+      defaultMuzzle: 'taupe',
+      muzzleImgs: {
+        taupe: 'images/sheep-boucle-cream-taupe.webp',
+        cocoa: 'images/sheep-boucle-cream-brown.webp',
+        charcoal: 'images/sheep-boucle-cream-charcoal.webp',
+        grey: 'assets/sheep-hero.jpg',
+      },
+      swatch: '#F3E7D4',
+      pattern: '',
+    },
+    { id: 'boucle-caramel', img: 'images/sheep-boucle-beige.webp', defaultMuzzle: 'grey', swatch: '#E7CFB0', pattern: '' },
+    { id: 'boucle-chocolate', img: 'images/sheep-boucle-cocoa.webp', defaultMuzzle: 'taupe', swatch: '#B98F6C', pattern: '' },
+    { id: 'waffle', img: 'images/sheep-waffle-sage.webp', defaultMuzzle: 'grey', swatch: '#BAC4B6', pattern: 'is-waffle' },
+    { id: 'plush-blush', img: 'images/sheep-plush-blush.webp', defaultMuzzle: 'grey', swatch: '#F3D9D1', pattern: '' },
+    { id: 'linen', img: 'images/sheep-gingham-beige.webp', defaultMuzzle: 'caramel', swatch: '#E2D4C0', pattern: 'is-linen' },
+    { id: 'corduroy', img: 'images/sheep-corduroy-beige.webp', defaultMuzzle: 'grey', swatch: '#D6BE9C', pattern: 'is-corduroy' },
+    { id: 'gingham', img: 'images/sheep-gingham-beige.webp', defaultMuzzle: 'caramel', swatch: '#E6D5BE', pattern: 'is-gingham' },
+    { id: 'denim', img: 'images/sheep-denim-blue.webp', defaultMuzzle: 'dusty-rose', swatch: '#96B1C4', pattern: 'is-denim' },
+  ];
+  const FABRIC_MAP = Object.fromEntries(FABRIC_META.map((item) => [item.id, item]));
+
+  const MUZZLE_META = [
+    { id: 'grey', swatch: '#8A8784', fallbackImg: 'assets/sheep-hero.jpg' },
+    { id: 'caramel', swatch: '#B3906A', fallbackImg: 'images/sheep-gingham-beige.webp' },
+    { id: 'cocoa', swatch: '#6C523D', fallbackImg: 'images/sheep-boucle-cream-brown.webp' },
+    { id: 'charcoal', swatch: '#414141', fallbackImg: 'images/sheep-boucle-cream-charcoal.webp' },
+    { id: 'taupe', swatch: '#9E8C7D', fallbackImg: 'images/sheep-boucle-cream-taupe.webp' },
+    { id: 'dusty-rose', swatch: '#A78A84', fallbackImg: 'images/sheep-denim-blue.webp' },
+  ];
+  const MUZZLE_MAP = Object.fromEntries(MUZZLE_META.map((item) => [item.id, item]));
 
   function buildRelHref(basePath, lang) {
     let target = basePath;
@@ -49,6 +87,8 @@
         const parsed = JSON.parse(raw);
         return {
           size: SIZE_META[parsed.size] ? parsed.size : 'M',
+          fabric: FABRIC_MAP[parsed.fabric] ? parsed.fabric : DEFAULT_FABRIC,
+          muzzle: MUZZLE_MAP[parsed.muzzle] ? parsed.muzzle : DEFAULT_MUZZLE,
           lang: SUPPORTED_LANGS.includes(parsed.lang) ? parsed.lang : null,
           materials: parsed.materials || {},
           steps: parsed.steps || {},
@@ -57,7 +97,7 @@
     } catch (_) {
       // Игнорируем ограничения localStorage
     }
-    return { size: 'M', lang: null, materials: {}, steps: {} };
+    return { size: 'M', fabric: DEFAULT_FABRIC, muzzle: DEFAULT_MUZZLE, lang: null, materials: {}, steps: {} };
   }
 
   function saveState(nextState) {
@@ -110,6 +150,182 @@
   function getT() {
     const dict = window.SHEEP_I18N || {};
     return dict[currentLang] || dict.en || dict.ru;
+  }
+
+  function getFabricT() {
+    const dict = window.SHEEP_FABRICS_I18N || {};
+    return dict[currentLang] || dict.en || dict.ru;
+  }
+
+  function getActiveConstructorData() {
+    const fabricMeta = FABRIC_MAP[state.fabric] || FABRIC_MAP[DEFAULT_FABRIC];
+    const muzzleMeta = MUZZLE_MAP[state.muzzle] || MUZZLE_MAP[DEFAULT_MUZZLE];
+    const ft = getFabricT();
+    const fabricText = (ft && ft.body && ft.body[fabricMeta.id]) || {};
+    const muzzleText = (ft && ft.muzzle && ft.muzzle[muzzleMeta.id]) || {};
+    return { fabricMeta, muzzleMeta, ft, fabricText, muzzleText };
+  }
+
+  function resolveConstructorImage(fabricMeta, muzzleMeta, source) {
+    if (fabricMeta.muzzleImgs && fabricMeta.muzzleImgs[muzzleMeta.id]) {
+      return fabricMeta.muzzleImgs[muzzleMeta.id];
+    }
+    if (source === 'muzzle') {
+      if (fabricMeta.defaultMuzzle === muzzleMeta.id) {
+        return fabricMeta.img;
+      }
+      return muzzleMeta.fallbackImg || fabricMeta.img;
+    }
+    return fabricMeta.img;
+  }
+
+  function renderFabricSwatches() {
+    const bodyWrap = document.getElementById('fabric-swatches');
+    const muzzleWrap = document.getElementById('muzzle-swatches');
+    const ft = getFabricT();
+    if (!ft) return;
+
+    setText('fabric-builder-hint', ft.builderHint || '');
+    setText('fabric-studio-label', ft.bodyLabel);
+    setText('muzzle-studio-label', ft.muzzleLabel);
+    setText('builder-size-label', ft.sizeLabel || '');
+    setText('fabric-tip-label', ft.tipLabel);
+
+    if (bodyWrap) {
+      bodyWrap.setAttribute('aria-label', ft.bodyAria);
+      bodyWrap.innerHTML = FABRIC_META.map((f) => {
+        const info = (ft.body && ft.body[f.id]) || {};
+        const isAct = f.id === state.fabric;
+        return `
+          <button
+            type="button"
+            class="fabric-swatch${isAct ? ' is-active' : ''}"
+            data-fabric="${f.id}"
+            aria-pressed="${isAct}"
+            title="${info.name || f.id}"
+          >
+            <span class="fabric-swatch-dot ${f.pattern}" style="background-color:${f.swatch}"></span>
+            <span class="fabric-swatch-name">${info.shortName || info.name || f.id}</span>
+          </button>
+        `;
+      }).join('');
+
+      bodyWrap.querySelectorAll('.fabric-swatch[data-fabric]').forEach((btn) => {
+        btn.addEventListener('click', () => setActiveFabric(btn.dataset.fabric, true));
+      });
+    }
+
+    if (muzzleWrap) {
+      muzzleWrap.setAttribute('aria-label', ft.muzzleAria);
+      muzzleWrap.innerHTML = MUZZLE_META.map((m) => {
+        const info = (ft.muzzle && ft.muzzle[m.id]) || {};
+        const isAct = m.id === state.muzzle;
+        return `
+          <button
+            type="button"
+            class="fabric-swatch${isAct ? ' is-active' : ''}"
+            data-muzzle="${m.id}"
+            aria-pressed="${isAct}"
+            title="${info.name || m.id}"
+          >
+            <span class="fabric-swatch-dot" style="background-color:${m.swatch}"></span>
+            <span class="fabric-swatch-name">${info.shortName || info.name || m.id}</span>
+          </button>
+        `;
+      }).join('');
+
+      muzzleWrap.querySelectorAll('.fabric-swatch[data-muzzle]').forEach((btn) => {
+        btn.addEventListener('click', () => setActiveMuzzle(btn.dataset.muzzle, true));
+      });
+    }
+  }
+
+  function applyConstructorUI(source) {
+    const { fabricMeta, muzzleMeta, ft, fabricText, muzzleText } = getActiveConstructorData();
+
+    if (ft) {
+      setText('fabric-current-name', fabricText.name || fabricMeta.id);
+      setText('muzzle-current-name', muzzleText.name || muzzleMeta.id);
+      const tipText = source === 'muzzle' && muzzleText.tip
+        ? `${muzzleText.tip} ${fabricText.tip || ''}`.trim()
+        : `${fabricText.tip || ''} ${muzzleText.tip || ''}`.trim();
+      setText('fabric-tip-text', tipText);
+    }
+
+    document.querySelectorAll('.fabric-swatch[data-fabric]').forEach((btn) => {
+      const isAct = btn.dataset.fabric === fabricMeta.id;
+      btn.classList.toggle('is-active', isAct);
+      btn.setAttribute('aria-pressed', String(isAct));
+    });
+
+    document.querySelectorAll('.fabric-swatch[data-muzzle]').forEach((btn) => {
+      const isAct = btn.dataset.muzzle === muzzleMeta.id;
+      btn.classList.toggle('is-active', isAct);
+      btn.setAttribute('aria-pressed', String(isAct));
+    });
+
+    const targetImg = resolveConstructorImage(fabricMeta, muzzleMeta, source);
+    const altText = `${fabricText.name || fabricMeta.id} + ${muzzleText.name || muzzleMeta.id}`;
+    const heroImg = document.getElementById('hero-main-img');
+    if (heroImg && targetImg) {
+      const currentSrc = heroImg.getAttribute('src');
+      if (currentSrc !== targetImg) {
+        heroImg.classList.add('is-switching');
+        const nextImg = new Image();
+        nextImg.onload = () => {
+          heroImg.src = targetImg;
+          heroImg.alt = altText;
+          heroImg.classList.remove('is-switching');
+        };
+        nextImg.onerror = () => {
+          heroImg.src = targetImg;
+          heroImg.alt = altText;
+          heroImg.classList.remove('is-switching');
+        };
+        nextImg.src = targetImg;
+      } else {
+        heroImg.alt = altText;
+      }
+    }
+
+    const sizeMeta = SIZE_META[state.size] || SIZE_META.M;
+    const sizeData = getT().sizesData[sizeMeta.id];
+    if (sizeData) {
+      renderMaterials(sizeMeta, sizeData);
+    }
+  }
+
+  function setActiveFabric(fabricId, trackAnalytics) {
+    const meta = FABRIC_MAP[fabricId] || FABRIC_MAP[DEFAULT_FABRIC];
+    state.fabric = meta.id;
+    if (!(meta.muzzleImgs && meta.muzzleImgs[state.muzzle])) {
+      state.muzzle = meta.defaultMuzzle || DEFAULT_MUZZLE;
+    }
+    saveState(state);
+    applyConstructorUI('fabric');
+
+    if (trackAnalytics && typeof ym === 'function') {
+      ym(YM_COUNTER_ID, 'reachGoal', 'select_fabric', {
+        fabric: state.fabric,
+        muzzle: state.muzzle,
+        lang: currentLang,
+      });
+    }
+  }
+
+  function setActiveMuzzle(muzzleId, trackAnalytics) {
+    const meta = MUZZLE_MAP[muzzleId] || MUZZLE_MAP[DEFAULT_MUZZLE];
+    state.muzzle = meta.id;
+    saveState(state);
+    applyConstructorUI('muzzle');
+
+    if (trackAnalytics && typeof ym === 'function') {
+      ym(YM_COUNTER_ID, 'reachGoal', 'select_muzzle', {
+        fabric: state.fabric,
+        muzzle: state.muzzle,
+        lang: currentLang,
+      });
+    }
   }
 
   function fmtNum(num) {
@@ -326,25 +542,38 @@
     `;
   }
 
-  // Чек-лист материалов под выбранный размер и язык
+  // Чек-лист материалов под выбранный размер, ткань, мордочку и язык
   function renderMaterials(meta, sizeData) {
     const tMat = getT().materialsSection;
     const list = document.getElementById('materials-list');
     setText('materials-size-badge', `${tMat.sizeBadgePrefix} ${meta.id} (${sizeData.scaleLabel})`);
     if (!list) return;
 
+    const { ft, fabricText, muzzleText } = getActiveConstructorData();
+
     list.innerHTML = sizeData.materials
       .map((item) => {
         const checked = Boolean(state.materials[item.id]);
+        let itemName = item.name;
+        if (item.id === 'mat-body' && fabricText && fabricText.materialName) {
+          if (meta.id === 'XS' && ft && ft.xsNoteTpl) {
+            itemName = ft.xsNoteTpl.replace('{material}', fabricText.materialName);
+          } else {
+            itemName = fabricText.materialName;
+          }
+        } else if (item.id === 'mat-gray-felt' && muzzleText && muzzleText.feltLabel && ft && ft.feltMaterialTpl) {
+          itemName = ft.feltMaterialTpl.replace('{color}', muzzleText.feltLabel);
+        }
         return `
           <li class="check-item${checked ? ' is-checked' : ''}">
             <label>
               <input type="checkbox" data-mat-id="${item.id}" ${checked ? 'checked' : ''} />
               <span>
-                <span class="check-title">${item.name}</span>
+                <span class="check-title">${itemName}</span>
                 <span class="check-amount">${item.amount}</span>
               </span>
             </label>
+            <!-- AFFILIATE_LINK_SLOT -->
           </li>
         `;
       })
@@ -632,10 +861,13 @@
     });
 
     // Динамические секции
+    renderFabricSwatches();
     renderIdeasSection();
     renderStepsSection();
     renderFaqSection();
     setActiveSize(state.size);
+    applyConstructorUI('fabric');
+    window.dispatchEvent(new CustomEvent('craftynook:langchange', { detail: { lang: normalized } }));
   }
 
   // Обновление панели активного размера
@@ -647,11 +879,18 @@
     state.size = meta.id;
     saveState(state);
 
-    document.querySelectorAll('.size-card[data-size]').forEach((btn) => {
+    document.querySelectorAll('.size-card[data-size], .builder-size-pill[data-size]').forEach((btn) => {
       const isAct = btn.dataset.size === meta.id;
       btn.classList.toggle('is-active', isAct);
       btn.setAttribute('aria-pressed', String(isAct));
+      if (btn.classList.contains('builder-size-pill') && t.sizeCards && t.sizeCards[btn.dataset.size]) {
+        btn.textContent = `${btn.dataset.size} · ${t.sizeCards[btn.dataset.size].cmLabel}`;
+      }
     });
+
+    if (t.sizeCards && t.sizeCards[meta.id]) {
+      setText('builder-size-current', `${meta.id} · ${t.sizeCards[meta.id].cmLabel}`);
+    }
 
     document.querySelectorAll('.pdf-tile[data-pdf-size]').forEach((tile) => {
       tile.classList.toggle('is-current', tile.dataset.pdfSize === meta.id);
@@ -764,7 +1003,7 @@
       selectEl.addEventListener('change', () => applyLanguage(selectEl.value, true));
     }
 
-    document.querySelectorAll('.size-card[data-size]').forEach((btn) => {
+    document.querySelectorAll('.size-card[data-size], .builder-size-pill[data-size]').forEach((btn) => {
       btn.addEventListener('click', () => setActiveSize(btn.dataset.size));
     });
 
@@ -773,7 +1012,10 @@
         const pdfSize = extractPdfSize(link);
         if (typeof ym === 'function') {
           ym(YM_COUNTER_ID, 'reachGoal', 'download_pdf', {
+            pattern: 'ovechka-podushka',
             size: pdfSize,
+            fabric: state.fabric,
+            muzzle: state.muzzle,
             lang: currentLang,
           });
         }

@@ -408,7 +408,12 @@ a:hover {
   width: 100%;
   border-radius: 16px;
   object-fit: cover;
-  aspect-ratio: 682 / 587;
+  aspect-ratio: 1 / 1;
+  transition: opacity 0.22s ease;
+}
+
+.hero-media-card img.is-switching {
+  opacity: 0.45;
 }
 
 .hero-media-caption {
@@ -429,6 +434,221 @@ a:hover {
   padding: 3px 10px;
   border-radius: var(--radius-pill);
   white-space: nowrap;
+}
+
+/* ==========================================================================
+   Конструктор 10 тканей под главным фото
+   ========================================================================== */
+
+.fabric-studio {
+  margin-top: 12px;
+  padding: 12px 10px 10px;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-tint);
+  border-radius: 14px;
+  scroll-margin-top: 84px;
+}
+
+.fabric-builder-hint {
+  margin: 0 0 10px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: var(--bg-rose-soft);
+  border: 1px solid var(--accent-rose-line);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--accent-rose-hover);
+}
+
+.fabric-group + .fabric-group {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-subtle);
+}
+
+.fabric-studio-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-bottom: 8px;
+}
+
+.fabric-studio-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+
+.fabric-studio-current {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink-primary);
+}
+
+.fabric-swatches {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px 5px;
+}
+
+.muzzle-swatches {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px 5px;
+}
+
+.fabric-swatch {
+  appearance: none;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 11px;
+  padding: 6px 3px 5px;
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px;
+  cursor: pointer;
+  color: var(--ink-secondary);
+  transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
+}
+
+.fabric-swatch:hover {
+  border-color: var(--accent-rose-line);
+  transform: translateY(-1px);
+  color: var(--ink-primary);
+}
+
+.fabric-swatch:focus-visible {
+  outline: 2px solid var(--accent-rose);
+  outline-offset: 2px;
+}
+
+.fabric-swatch.is-active {
+  border-color: var(--accent-rose);
+  background: #ffffff;
+  color: var(--ink-primary);
+  box-shadow: 0 4px 12px -4px rgba(174, 79, 103, 0.35);
+}
+
+.fabric-swatch-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1.5px rgba(59, 47, 47, 0.22);
+  position: relative;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.muzzle-swatches .fabric-swatch-dot {
+  width: 24px;
+  height: 24px;
+}
+
+.fabric-swatch.is-active .fabric-swatch-dot {
+  box-shadow: 0 0 0 2px var(--accent-rose);
+}
+
+.fabric-swatch-dot.is-corduroy {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(59, 47, 47, 0.08) 0 2px,
+    transparent 2px 5px
+  );
+}
+
+.fabric-swatch-dot.is-waffle {
+  background-image:
+    linear-gradient(rgba(59, 47, 47, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59, 47, 47, 0.09) 1px, transparent 1px);
+  background-size: 5px 5px;
+}
+
+.fabric-swatch-dot.is-linen {
+  background-image:
+    linear-gradient(rgba(59, 47, 47, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59, 47, 47, 0.05) 1px, transparent 1px);
+  background-size: 3px 3px;
+}
+
+.fabric-swatch-dot.is-gingham {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.45) 50%, transparent 50%),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.45) 50%, transparent 50%);
+  background-size: 6px 6px;
+}
+
+.fabric-swatch-dot.is-denim {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.14) 0 2px,
+    transparent 2px 4px
+  );
+}
+
+.fabric-swatch-name {
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  word-break: break-word;
+  hyphens: auto;
+}
+
+.builder-size-pills {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.builder-size-pill {
+  appearance: none;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 7px 4px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.builder-size-pill:hover {
+  border-color: var(--accent-rose-line);
+  color: var(--ink-primary);
+}
+
+.builder-size-pill.is-active {
+  border-color: var(--accent-rose);
+  background: var(--accent-rose);
+  color: #ffffff;
+}
+
+.fabric-tip-box {
+  margin-top: 10px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  font-size: 13px;
+  line-height: 1.42;
+  color: var(--ink-secondary);
+}
+
+.fabric-tip-label {
+  font-weight: 800;
+  color: var(--accent-rose-hover);
+  margin-right: 4px;
 }
 
 /* ==========================================================================
@@ -1819,6 +2039,49 @@ a:hover {
   .piece-dim-size {
     white-space: normal;
     text-align: left;
+  }
+
+  .fabric-studio {
+    padding: 10px 8px 8px;
+  }
+
+  .fabric-swatches {
+    gap: 5px 4px;
+  }
+
+  .muzzle-swatches {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px 4px;
+  }
+
+  .fabric-swatch {
+    padding: 6px 2px 5px;
+    border-radius: 10px;
+  }
+
+  .fabric-swatch-dot {
+    width: 24px;
+    height: 24px;
+  }
+
+  .fabric-swatch-name {
+    font-size: 9.8px;
+    line-height: 1.12;
+  }
+
+  .builder-size-pill {
+    font-size: 11px;
+    padding: 7px 2px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-media-caption {
+    display: none;
+  }
+
+  .fabric-studio {
+    margin-top: 10px;
   }
 }
 
