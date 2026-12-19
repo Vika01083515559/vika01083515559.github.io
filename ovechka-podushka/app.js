@@ -7,7 +7,7 @@
 (() => {
   'use strict';
 
-  const APP_VERSION = '1.1.7';
+  const APP_VERSION = '1.1.8';
   const YM_COUNTER_ID = 114926101;
   const STORAGE_KEY = 'ovechka_podushka_state_v1';
   const GLOBAL_LANG_KEY = 'craftynook_home_lang_v1';

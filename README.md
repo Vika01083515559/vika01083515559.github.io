@@ -1,4 +1,4 @@
-# CraftyNook Home (`v1.1.14`)
+# CraftyNook Home (`v1.1.16`)
 
 Единый репозиторий рукодельного сайта **CraftyNook Home** для GitHub Pages:
 https://vika01083515559.github.io/

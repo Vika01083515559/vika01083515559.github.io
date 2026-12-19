@@ -7,7 +7,7 @@
 (() => {
   'use strict';
 
-  const APP_VERSION = '1.0.6';
+  const APP_VERSION = '1.0.7';
   const YM_COUNTER_ID = 114926101;
   const STORAGE_KEY = 'square_sheep_pillow_state_v1';
   const GLOBAL_LANG_KEY = 'craftynook_home_lang_v1';
