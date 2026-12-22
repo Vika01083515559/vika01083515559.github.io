@@ -1,13 +1,13 @@
 /* ==========================================================================
    Овечка из букле и фетра — интерактивная логика страницы мастер-класса
    Мультиязычность (RU / EN / FR / ES / DE), калькулятор 4 размеров и сохранение прогресса
-   Версия: v1.1.13
+   Версия: v1.1.14
    ========================================================================== */
 
 (() => {
   'use strict';
 
-  const APP_VERSION = '1.1.13';
+  const APP_VERSION = '1.1.14';
   const YM_COUNTER_ID = 114926101;
   const STORAGE_KEY = 'ovechka_podushka_state_v1';
   const GLOBAL_LANG_KEY = 'craftynook_home_lang_v1';
@@ -774,6 +774,9 @@
     // Hero
     setText('hero-breadcrumbs', t.hero.breadcrumbs);
     setText('hero-title', t.hero.title);
+    if (t.hero.builderCallout) {
+      setText('hero-builder-callout-text', t.hero.builderCallout);
+    }
     setHtml('hero-lead', t.hero.leadHtml);
     t.hero.specs.forEach((sp, i) => {
       setText(`hero-spec-label-${i}`, sp.label);
