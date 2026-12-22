@@ -1,13 +1,13 @@
 /* ==========================================================================
    Овечка из букле и фетра — интерактивная логика страницы мастер-класса
    Мультиязычность (RU / EN / FR / ES / DE), калькулятор 4 размеров и сохранение прогресса
-   Версия: v1.1.12
+   Версия: v1.1.13
    ========================================================================== */
 
 (() => {
   'use strict';
 
-  const APP_VERSION = '1.1.12';
+  const APP_VERSION = '1.1.13';
   const YM_COUNTER_ID = 114926101;
   const STORAGE_KEY = 'ovechka_podushka_state_v1';
   const GLOBAL_LANG_KEY = 'craftynook_home_lang_v1';
@@ -92,12 +92,13 @@
           lang: SUPPORTED_LANGS.includes(parsed.lang) ? parsed.lang : null,
           materials: parsed.materials || {},
           steps: parsed.steps || {},
+          actions: parsed.actions || {},
         };
       }
     } catch (_) {
       // Игнорируем ограничения localStorage
     }
-    return { size: 'M', fabric: DEFAULT_FABRIC, muzzle: DEFAULT_MUZZLE, lang: null, materials: {}, steps: {} };
+    return { size: 'M', fabric: DEFAULT_FABRIC, muzzle: DEFAULT_MUZZLE, lang: null, materials: {}, steps: {}, actions: {} };
   }
 
   function saveState(nextState) {
@@ -301,8 +302,12 @@
     if (!(meta.muzzleImgs && meta.muzzleImgs[state.muzzle])) {
       state.muzzle = meta.defaultMuzzle || DEFAULT_MUZZLE;
     }
+    if (trackAnalytics) {
+      state.actions.fabric = true;
+    }
     saveState(state);
     applyConstructorUI('fabric');
+    updateProgressUI();
 
     if (trackAnalytics && typeof ym === 'function') {
       ym(YM_COUNTER_ID, 'reachGoal', 'select_fabric', {
@@ -316,8 +321,12 @@
   function setActiveMuzzle(muzzleId, trackAnalytics) {
     const meta = MUZZLE_MAP[muzzleId] || MUZZLE_MAP[DEFAULT_MUZZLE];
     state.muzzle = meta.id;
+    if (trackAnalytics) {
+      state.actions.muzzle = true;
+    }
     saveState(state);
     applyConstructorUI('muzzle');
+    updateProgressUI();
 
     if (trackAnalytics && typeof ym === 'function') {
       ym(YM_COUNTER_ID, 'reachGoal', 'select_muzzle', {
@@ -420,11 +429,11 @@
 
     svg.innerHTML = content;
     svg.querySelectorAll('[data-select-size]').forEach((el) => {
-      el.addEventListener('click', () => setActiveSize(el.dataset.selectSize));
+      el.addEventListener('click', () => setActiveSize(el.dataset.selectSize, true));
       el.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          setActiveSize(el.dataset.selectSize);
+          setActiveSize(el.dataset.selectSize, true);
         }
       });
     });
@@ -871,13 +880,25 @@
   }
 
   // Обновление панели активного размера
-  function setActiveSize(sizeId) {
+  function setActiveSize(sizeId, trackAnalytics) {
     const meta = SIZE_META[sizeId] || SIZE_META.M;
     const t = getT();
     const sizeData = t.sizesData[meta.id];
 
     state.size = meta.id;
+    if (trackAnalytics) {
+      state.actions.size = true;
+    }
     saveState(state);
+
+    if (trackAnalytics && typeof ym === 'function') {
+      ym(YM_COUNTER_ID, 'reachGoal', 'select_size', {
+        size: meta.id,
+        fabric: state.fabric,
+        muzzle: state.muzzle,
+        lang: currentLang,
+      });
+    }
 
     document.querySelectorAll('.size-card[data-size], .builder-size-pill[data-size]').forEach((btn) => {
       const isAct = btn.dataset.size === meta.id;
@@ -965,19 +986,23 @@
       if (state.steps[c.dataset.stepId]) doneSteps++;
     });
 
-    const pct = totalSteps ? Math.round((doneSteps / totalSteps) * 100) : 0;
+    const actionKeys = ['fabric', 'muzzle', 'size', 'pdf'];
+    const doneActions = actionKeys.filter((k) => Boolean(state.actions && state.actions[k])).length;
+    const totalCombined = totalSteps + actionKeys.length;
+    const headerPct = totalCombined ? Math.round(((doneSteps + doneActions) / totalCombined) * 100) : 0;
+    const stepsPct = totalSteps ? Math.round((doneSteps / totalSteps) * 100) : 0;
 
-    setText('header-progress-text', `${pct}%`);
+    setText('header-progress-text', `${headerPct}%`);
     const headerPill = document.getElementById('header-progress');
-    if (headerPill) headerPill.classList.toggle('is-done', pct === 100);
+    if (headerPill) headerPill.classList.toggle('is-done', headerPct === 100);
 
     const barFill = document.getElementById('steps-progress-fill');
-    if (barFill) barFill.style.width = `${pct}%`;
+    if (barFill) barFill.style.width = `${stepsPct}%`;
 
     const tpl = getT().stepsSection.progressTpl;
     setText(
       'steps-progress-count',
-      tpl.replace('{done}', doneSteps).replace('{total}', totalSteps).replace('{pct}', pct)
+      tpl.replace('{done}', doneSteps).replace('{total}', totalSteps).replace('{pct}', stepsPct)
     );
   }
 
@@ -1004,12 +1029,15 @@
     }
 
     document.querySelectorAll('.size-card[data-size], .builder-size-pill[data-size]').forEach((btn) => {
-      btn.addEventListener('click', () => setActiveSize(btn.dataset.size));
+      btn.addEventListener('click', () => setActiveSize(btn.dataset.size, true));
     });
 
     document.querySelectorAll('a[href$=".pdf"]').forEach((link) => {
       link.addEventListener('click', () => {
         const pdfSize = extractPdfSize(link);
+        state.actions.pdf = true;
+        saveState(state);
+        updateProgressUI();
         if (typeof ym === 'function') {
           ym(YM_COUNTER_ID, 'reachGoal', 'download_pdf', {
             pattern: 'ovechka-podushka',
@@ -1027,9 +1055,10 @@
       resetBtn.addEventListener('click', () => {
         state.materials = {};
         state.steps = {};
+        state.actions = {};
         saveState(state);
         renderStepsSection();
-        setActiveSize(state.size);
+        setActiveSize(state.size, false);
       });
     }
 

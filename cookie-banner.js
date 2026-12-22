@@ -100,7 +100,7 @@
     var style = document.createElement('style');
     style.id = 'cn-cookie-banner-style';
     style.textContent =
-      'body.cn-cookie-open{padding-bottom:84px;}' +
+      'body.cn-cookie-open,body.has-cookie-banner{padding-bottom:108px;scroll-padding-bottom:124px;}' +
       '.cn-cookie-banner{position:fixed;left:16px;right:16px;bottom:14px;z-index:9999;max-width:860px;margin:0 auto;' +
       'padding:12px 16px;border-radius:16px;background:rgba(255,253,251,0.97);color:#3B2F2F;' +
       'border:1.5px solid rgba(139,98,59,0.28);box-shadow:0 14px 36px -12px rgba(59,47,47,0.26);' +
@@ -116,11 +116,11 @@
       '.cn-cookie-btn:hover{background:#704C2B;transform:translateY(-1px);}' +
       '.cn-cookie-btn:focus-visible,.cn-cookie-link:focus-visible{outline:2px solid #8B623B;outline-offset:2px;}' +
       '@media (max-width:600px){' +
-      'body.cn-cookie-open{padding-bottom:124px;}' +
+      'body.cn-cookie-open,body.has-cookie-banner{padding-bottom:152px;scroll-padding-bottom:164px;}' +
       '.cn-cookie-banner{left:10px;right:10px;bottom:10px;padding:11px 13px;gap:10px;flex-direction:column;align-items:stretch;font-size:13px;line-height:1.4;}' +
       '.cn-cookie-btn{width:100%;min-height:36px;padding:8px 14px;}' +
       '}' +
-      '@media print{.cn-cookie-banner{display:none !important;}body.cn-cookie-open{padding-bottom:0 !important;}}';
+      '@media print{.cn-cookie-banner{display:none !important;}body.cn-cookie-open,body.has-cookie-banner{padding-bottom:0 !important;}}';
     document.head.appendChild(style);
   }
 
@@ -176,14 +176,14 @@
       try {
         window.localStorage.setItem(CONSENT_KEY, '1');
       } catch (_) {}
-      document.body.classList.remove('cn-cookie-open');
+      document.body.classList.remove('cn-cookie-open', 'has-cookie-banner');
       if (banner.parentNode) {
         banner.parentNode.removeChild(banner);
       }
       if (observer) observer.disconnect();
     });
 
-    document.body.classList.add('cn-cookie-open');
+    document.body.classList.add('cn-cookie-open', 'has-cookie-banner');
     document.body.appendChild(banner);
 
     var selectEl = document.getElementById('lang-select');

@@ -392,6 +392,7 @@ a:hover {
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 12px;
 }
 
@@ -469,7 +470,7 @@ a:hover {
 
 .fabric-studio-head {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 4px 10px;
@@ -485,9 +486,13 @@ a:hover {
 }
 
 .fabric-studio-current {
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 800;
-  color: var(--ink-primary);
+  color: var(--accent-rose-hover);
+  background: var(--bg-surface);
+  border: 1px solid var(--accent-rose-line);
+  border-radius: var(--radius-pill);
+  padding: 2px 9px;
 }
 
 .fabric-swatches {
@@ -503,6 +508,7 @@ a:hover {
 }
 
 .fabric-swatch {
+  position: relative;
   appearance: none;
   background: var(--bg-surface);
   border: 1.5px solid var(--border-subtle);
@@ -520,9 +526,10 @@ a:hover {
 }
 
 .fabric-swatch:hover {
-  border-color: var(--accent-rose-line);
-  transform: translateY(-1px);
+  border-color: var(--accent-rose);
+  transform: translateY(-2px);
   color: var(--ink-primary);
+  box-shadow: 0 6px 14px -6px rgba(59, 47, 47, 0.28);
 }
 
 .fabric-swatch:focus-visible {
@@ -532,9 +539,28 @@ a:hover {
 
 .fabric-swatch.is-active {
   border-color: var(--accent-rose);
+  outline: 2px solid rgba(174, 79, 103, 0.28);
+  outline-offset: 1px;
   background: #ffffff;
   color: var(--ink-primary);
-  box-shadow: 0 4px 12px -4px rgba(174, 79, 103, 0.35);
+  box-shadow: 0 5px 14px -5px rgba(174, 79, 103, 0.42);
+}
+
+.fabric-swatch.is-active::after {
+  content: '✓';
+  position: absolute;
+  top: 3px;
+  right: 4px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent-rose);
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 14px;
+  text-align: center;
+  pointer-events: none;
 }
 
 .fabric-swatch-dot {
@@ -610,6 +636,7 @@ a:hover {
 }
 
 .builder-size-pill {
+  position: relative;
   appearance: none;
   background: var(--bg-surface);
   border: 1.5px solid var(--border-subtle);
@@ -620,18 +647,34 @@ a:hover {
   font-weight: 700;
   color: var(--ink-secondary);
   cursor: pointer;
-  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
 }
 
 .builder-size-pill:hover {
-  border-color: var(--accent-rose-line);
+  border-color: var(--accent-rose);
   color: var(--ink-primary);
+  transform: translateY(-1px);
+  box-shadow: 0 5px 12px -6px rgba(59, 47, 47, 0.25);
+}
+
+.builder-size-pill:focus-visible {
+  outline: 2px solid var(--accent-rose);
+  outline-offset: 2px;
 }
 
 .builder-size-pill.is-active {
   border-color: var(--accent-rose);
+  outline: 2px solid rgba(174, 79, 103, 0.28);
+  outline-offset: 1px;
   background: var(--accent-rose);
   color: #ffffff;
+  box-shadow: 0 5px 14px -5px rgba(174, 79, 103, 0.48);
+}
+
+.builder-size-pill.is-active::before {
+  content: '✓ ';
+  font-weight: 800;
+  pointer-events: none;
 }
 
 .fabric-tip-box {
@@ -2083,6 +2126,11 @@ a:hover {
   .fabric-studio {
     margin-top: 10px;
   }
+}
+
+body.has-cookie-banner .site-footer,
+body.cn-cookie-open .site-footer {
+  padding-bottom: 44px;
 }
 
 /* ==========================================================================
