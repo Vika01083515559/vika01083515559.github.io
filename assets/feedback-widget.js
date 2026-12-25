@@ -1,80 +1,66 @@
 /* ==========================================================================
-   CraftyNook Home — Общий виджет обратной связи (1-кликовая оценка + форма)
-   Поддержка RU / EN, отправка в Web3Forms по ключу из константы
-   Версия: v1.0.0
+   CraftyNook Home — Общий виджет обратной связи (2 кнопки + форма с чипсами)
+   Поддержка RU / EN, реальная отправка в Web3Forms + Яндекс.Метрика
+   Версия: v1.1.0
    ========================================================================== */
 
 (() => {
   'use strict';
 
-  const WIDGET_VERSION = '1.0.0';
+  const WIDGET_VERSION = '1.1.0';
   const YM_COUNTER_ID = 114926101;
-  // Вставьте сюда ваш Access Key от https://web3forms.com/
-  const WEB3FORMS_ACCESS_KEY = '';
+  const WEB3FORMS_ACCESS_KEY = 'f6a4b49f-2e80-4435-8d64-a833e1471eb7';
   const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+  const WEB3FORMS_SUBJECT = 'CraftyNook Home — Обратная связь';
 
   const I18N = {
     ru: {
       kicker: 'Обратная связь',
-      title: 'Полезна ли эта выкройка?',
-      subtitle: 'Оцените мастер-класс в один клик или напишите нам — мы читаем каждое сообщение.',
-      rates: [
-        { value: 'love', emoji: '😍', label: 'Супер!' },
-        { value: 'helpful', emoji: '👍', label: 'Полезно' },
-        { value: 'idea', emoji: '💡', label: 'Есть идея' },
-        { value: 'issue', emoji: '🛠️', label: 'Нашли ошибку' },
-      ],
-      ratedThanks: 'Спасибо за оценку! При желании напишите пару слов ниже:',
-      topicLabel: 'Тема сообщения',
+      titlePattern: 'Всё понятно по выкройке?',
+      titleHome: 'Есть вопрос или идея новой выкройки?',
+      subtitle: 'Ответьте в один клик или напишите нам — мы читаем каждое сообщение.',
+      btnYes: '👍 Да, всё понятно',
+      btnAsk: '💬 Есть вопрос или идея',
+      yesNote: 'Спасибо за отклик! Рады, что всё понятно. Если появится вопрос или идея — нажмите кнопку рядом.',
+      topicsLabel: 'Тема обращения',
       topics: [
-        { value: 'pattern-question', label: 'Вопрос по выкройке или пошиву' },
-        { value: 'bug-typo', label: 'Ошибка на странице или в PDF' },
-        { value: 'new-pattern', label: 'Идея новой выкройки' },
-        { value: 'review', label: 'Отзыв и благодарность' },
+        { value: 'pattern-question', label: 'Вопрос по выкройке' },
+        { value: 'new-idea', label: 'Идея новой выкройки' },
+        { value: 'page-issue', label: 'Ошибка на странице / в PDF' },
       ],
       messageLabel: 'Ваше сообщение',
-      messagePlaceholder: 'Расскажите, что понравилось, какую ткань выбрали или что можно улучшить...',
+      messagePlaceholder: 'Опишите вопрос, пожелание или идею новой выкройки...',
       emailLabel: 'Email для ответа (необязательно)',
       emailPlaceholder: 'name@example.com',
-      submitBtn: 'Отправить отзыв',
+      submitBtn: 'Отправить',
       sendingBtn: 'Отправка...',
-      toggleOpen: 'Написать комментарий или вопрос',
-      toggleClose: 'Скрыть форму',
       errEmpty: 'Пожалуйста, напишите короткое сообщение перед отправкой.',
-      errNoKey: 'Форма готова к работе, но ключ Web3Forms (WEB3FORMS_ACCESS_KEY) ещё не указан в assets/feedback-widget.js.',
-      errNetwork: 'Не удалось отправить сообщение. Проверьте подключение и попробуйте ещё раз.',
-      successMsg: 'Спасибо! Сообщение отправлено.',
+      errNetwork: 'Не удалось отправить сообщение. Проверьте подключение и попробуйте ещё раз — ваш текст сохранён.',
+      successMsg: 'Спасибо! Ваше пожелание отправлено',
     },
     en: {
       kicker: 'Feedback',
-      title: 'Was this pattern helpful?',
-      subtitle: 'Rate the tutorial in one click or send us a quick note — we read every message.',
-      rates: [
-        { value: 'love', emoji: '😍', label: 'Love it!' },
-        { value: 'helpful', emoji: '👍', label: 'Helpful' },
-        { value: 'idea', emoji: '💡', label: 'Have an idea' },
-        { value: 'issue', emoji: '🛠️', label: 'Found an issue' },
-      ],
-      ratedThanks: 'Thanks for your rating! Feel free to add a short note below:',
-      topicLabel: 'Topic',
+      titlePattern: 'Is everything clear with the pattern?',
+      titleHome: 'Have a question or a new pattern idea?',
+      subtitle: 'Reply in one click or send us a note — we read every message.',
+      btnYes: '👍 Yes, everything is clear',
+      btnAsk: '💬 I have a question or idea',
+      yesNote: 'Thanks for letting us know! Glad everything is clear. If you have a question or idea, click the button next to it.',
+      topicsLabel: 'Topic',
       topics: [
-        { value: 'pattern-question', label: 'Pattern or sewing question' },
-        { value: 'bug-typo', label: 'Page or PDF issue' },
-        { value: 'new-pattern', label: 'New pattern idea' },
-        { value: 'review', label: 'Review & feedback' },
+        { value: 'pattern-question', label: 'Pattern question' },
+        { value: 'new-idea', label: 'New pattern idea' },
+        { value: 'page-issue', label: 'Page or PDF issue' },
       ],
       messageLabel: 'Your message',
-      messagePlaceholder: 'Tell us what you liked, which fabric you chose, or how we can improve...',
+      messagePlaceholder: 'Share your question, suggestion, or idea for a new pattern...',
       emailLabel: 'Email for reply (optional)',
       emailPlaceholder: 'name@example.com',
       submitBtn: 'Send feedback',
       sendingBtn: 'Sending...',
-      toggleOpen: 'Write a comment or question',
-      toggleClose: 'Hide form',
       errEmpty: 'Please enter a short message before sending.',
-      errNoKey: 'Form is ready, but WEB3FORMS_ACCESS_KEY is not configured yet in assets/feedback-widget.js.',
-      errNetwork: 'Could not send your message. Please check your connection and try again.',
-      successMsg: 'Thank you! Your message has been sent.',
+      errNetwork: 'Could not send your message. Please check your connection and try again — your text was preserved.',
+      successMsg: 'Thank you! Your message has been sent',
     },
   };
 
@@ -83,12 +69,21 @@
     return docLang === 'ru' ? 'ru' : 'en';
   }
 
+  function escapeHtml(value) {
+    return String(value ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
   function injectStyles() {
     if (document.getElementById('cn-feedback-styles')) return;
     const style = document.createElement('style');
     style.id = 'cn-feedback-styles';
     style.textContent = `
       .cn-feedback-wrap {
+        position: relative;
         margin: 0 auto 32px;
         background: var(--bg-surface, #fffdf9);
         border: 1px solid var(--border-subtle, #e6dccf);
@@ -99,9 +94,9 @@
       .cn-feedback-head {
         display: flex;
         flex-wrap: wrap;
-        align-items: flex-end;
+        align-items: flex-start;
         justify-content: space-between;
-        gap: 10px 18px;
+        gap: 8px 18px;
         margin-bottom: 16px;
       }
       .cn-feedback-kicker {
@@ -110,7 +105,18 @@
         font-weight: 800;
         text-transform: uppercase;
         letter-spacing: 0.09em;
-        color: var(--accent-rose-hover, #8e3b50);
+        color: var(--accent-primary, var(--accent-corduroy, var(--accent, var(--accent-rose, #8b623b))));
+      }
+      .cn-feedback-ver {
+        font-size: 11.5px;
+        font-weight: 700;
+        color: var(--ink-muted, #8a7b6e);
+        background: var(--bg-tint, #faf6f0);
+        border: 1px solid var(--border-subtle, #e6dccf);
+        border-radius: 999px;
+        padding: 2px 9px;
+        line-height: 1.5;
+        white-space: nowrap;
       }
       .cn-feedback-title {
         margin: 0 0 4px;
@@ -125,72 +131,87 @@
         font-size: 14.5px;
         color: var(--ink-secondary, #625650);
       }
-      .cn-feedback-rates {
+      .cn-feedback-choices {
         display: flex;
         flex-wrap: wrap;
         gap: 10px;
-        margin-bottom: 14px;
       }
-      .cn-rate-btn {
+      .cn-choice-btn {
         appearance: none;
         display: inline-flex;
         align-items: center;
+        justify-content: center;
         gap: 8px;
-        padding: 10px 16px;
+        padding: 11px 18px;
         border-radius: 999px;
         border: 1.5px solid var(--border-strong, #d9cbb9);
         background: var(--bg-tint, #faf6f0);
         color: var(--ink-primary, #3b2f2f);
         font-family: inherit;
-        font-size: 14.5px;
+        font-size: 15px;
         font-weight: 700;
         cursor: pointer;
-        transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
+        transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
       }
-      .cn-rate-btn:hover {
-        border-color: var(--accent-rose, #ae4f67);
-        background: var(--bg-rose-soft, #f9edf0);
+      .cn-choice-btn:hover {
+        border-color: var(--accent-primary, var(--accent-corduroy, var(--accent, var(--accent-rose, #8b623b))));
+        background: var(--bg-accent-soft, var(--bg-rose-soft, #f5ece1));
         transform: translateY(-1px);
       }
-      .cn-rate-btn.is-active {
-        border-color: var(--accent-rose, #ae4f67);
-        background: var(--accent-rose, #ae4f67);
+      .cn-choice-btn.is-active {
+        border-color: var(--accent-primary, var(--accent-corduroy, var(--accent, var(--accent-rose, #8b623b))));
+        background: var(--accent-primary, var(--accent-corduroy, var(--accent, var(--accent-rose, #8b623b))));
         color: #ffffff;
-        box-shadow: 0 8px 18px -10px rgba(174, 79, 103, 0.65);
+        box-shadow: 0 8px 18px -10px rgba(59, 47, 47, 0.45);
       }
-      .cn-feedback-rate-note {
-        margin: 0 0 12px;
-        font-size: 14px;
+      .cn-feedback-yes-note {
+        margin: 14px 0 0;
+        font-size: 14.5px;
         font-weight: 700;
         color: var(--accent-sage, #4d7c5f);
       }
-      .cn-feedback-toggle {
-        appearance: none;
-        background: transparent;
-        border: none;
-        padding: 4px 0;
-        font-family: inherit;
-        font-size: 14px;
-        font-weight: 700;
-        color: var(--accent-rose-hover, #8e3b50);
-        text-decoration: underline;
-        text-underline-offset: 3px;
-        cursor: pointer;
-      }
       .cn-feedback-form {
-        margin-top: 14px;
-        padding-top: 14px;
+        margin-top: 16px;
+        padding-top: 16px;
         border-top: 1px solid var(--border-subtle, #e6dccf);
         display: grid;
-        gap: 12px;
+        gap: 14px;
       }
       .cn-feedback-form[hidden] {
         display: none;
       }
-      .cn-feedback-row {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
+      .cn-feedback-topics-label {
+        margin: 0 0 8px;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--ink-primary, #3b2f2f);
+      }
+      .cn-feedback-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .cn-topic-chip {
+        appearance: none;
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--border-strong, #d9cbb9);
+        background: #ffffff;
+        color: var(--ink-primary, #3b2f2f);
+        font-family: inherit;
+        font-size: 13.5px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+      }
+      .cn-topic-chip:hover {
+        border-color: var(--accent-primary, var(--accent-corduroy, var(--accent, var(--accent-rose, #8b623b))));
+        background: var(--bg-tint, #faf6f0);
+      }
+      .cn-topic-chip.is-active {
+        border-color: var(--accent-primary, var(--accent-corduroy, var(--accent, var(--accent-rose, #8b623b))));
+        background: var(--accent-primary, var(--accent-corduroy, var(--accent, var(--accent-rose, #8b623b))));
+        color: #ffffff;
       }
       .cn-feedback-field {
         display: flex;
@@ -202,10 +223,10 @@
         font-weight: 700;
         color: var(--ink-primary, #3b2f2f);
       }
-      .cn-feedback-field select,
       .cn-feedback-field input,
       .cn-feedback-field textarea {
         width: 100%;
+        box-sizing: border-box;
         font-family: inherit;
         font-size: 15px;
         color: var(--ink-primary, #3b2f2f);
@@ -214,9 +235,23 @@
         border-radius: 12px;
         padding: 10px 12px;
       }
+      .cn-feedback-field input:focus,
+      .cn-feedback-field textarea:focus {
+        outline: 2px solid var(--accent-primary, var(--accent-corduroy, var(--accent, var(--accent-rose, #8b623b))));
+        outline-offset: 1px;
+        border-color: transparent;
+      }
       .cn-feedback-field textarea {
-        min-height: 88px;
+        min-height: 92px;
         resize: vertical;
+      }
+      .cn-fb-botcheck {
+        position: absolute;
+        left: -9999px;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+        pointer-events: none;
       }
       .cn-feedback-actions {
         display: flex;
@@ -229,19 +264,19 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        padding: 11px 22px;
+        padding: 11px 24px;
         border-radius: 999px;
         border: none;
-        background: var(--accent-rose, #ae4f67);
+        background: var(--accent-primary, var(--accent-corduroy, var(--accent, var(--accent-rose, #8b623b))));
         color: #ffffff;
         font-family: inherit;
-        font-size: 14.5px;
+        font-size: 15px;
         font-weight: 700;
         cursor: pointer;
         transition: background-color 0.16s ease, transform 0.14s ease;
       }
       .cn-feedback-submit:hover {
-        background: var(--accent-rose-hover, #8e3b50);
+        background: var(--accent-primary-hover, var(--accent-corduroy-hover, var(--accent-hover, var(--accent-rose-hover, #704c2b))));
         transform: translateY(-1px);
       }
       .cn-feedback-submit:disabled {
@@ -263,13 +298,9 @@
         .cn-feedback-wrap {
           padding: 18px 16px;
         }
-        .cn-feedback-row {
-          grid-template-columns: 1fr;
-        }
-        .cn-rate-btn {
-          flex: 1 1 calc(50% - 6px);
-          justify-content: center;
-          padding: 10px 12px;
+        .cn-choice-btn {
+          flex: 1 1 100%;
+          padding: 11px 14px;
         }
       }
       @media print {
@@ -285,13 +316,14 @@
     injectStyles();
 
     const pageId = root.dataset.page || window.location.pathname;
+    const isHome = pageId === 'home';
     const state = {
-      rating: null,
-      formOpen: false,
+      mode: null, // 'yes' | 'ask' | null
       topic: 'pattern-question',
       message: '',
       email: '',
-      statusText: '',
+      botcheck: false,
+      statusTextKey: '', // '' | 'errEmpty' | 'errNetwork' | 'successMsg'
       statusType: '',
       submitting: false,
     };
@@ -299,83 +331,98 @@
     function render() {
       const lang = getLang();
       const t = I18N[lang];
+      const titleText = isHome ? t.titleHome : t.titlePattern;
+      const statusText = state.statusTextKey ? t[state.statusTextKey] : '';
+      const pageUrl = window.location.href;
 
       root.innerHTML = `
         <section class="cn-feedback-wrap" aria-labelledby="cn-feedback-title" data-widget-version="${WIDGET_VERSION}">
           <div class="cn-feedback-head">
             <div>
-              <p class="cn-feedback-kicker">${t.kicker}</p>
-              <h2 class="cn-feedback-title" id="cn-feedback-title">${t.title}</h2>
-              <p class="cn-feedback-sub">${t.subtitle}</p>
+              <p class="cn-feedback-kicker">${escapeHtml(t.kicker)}</p>
+              <h2 class="cn-feedback-title" id="cn-feedback-title">${escapeHtml(titleText)}</h2>
+              <p class="cn-feedback-sub">${escapeHtml(t.subtitle)}</p>
             </div>
+            <span class="cn-feedback-ver" title="Версия виджета">v${WIDGET_VERSION}</span>
           </div>
 
-          <div class="cn-feedback-rates" role="group" aria-label="${t.title}">
-            ${t.rates
-              .map(
-                (r) => `
-              <button
-                type="button"
-                class="cn-rate-btn${state.rating === r.value ? ' is-active' : ''}"
-                data-rate="${r.value}"
-                aria-pressed="${state.rating === r.value}"
-              >
-                <span aria-hidden="true">${r.emoji}</span>
-                <span>${r.label}</span>
-              </button>
-            `
-              )
-              .join('')}
+          <div class="cn-feedback-choices" role="group" aria-label="${escapeHtml(titleText)}">
+            <button
+              type="button"
+              class="cn-choice-btn${state.mode === 'yes' ? ' is-active' : ''}"
+              data-choice="yes"
+              aria-pressed="${state.mode === 'yes'}"
+            >${escapeHtml(t.btnYes)}</button>
+            <button
+              type="button"
+              class="cn-choice-btn${state.mode === 'ask' ? ' is-active' : ''}"
+              data-choice="ask"
+              aria-pressed="${state.mode === 'ask'}"
+            >${escapeHtml(t.btnAsk)}</button>
           </div>
 
-          ${state.rating ? `<p class="cn-feedback-rate-note">${t.ratedThanks}</p>` : ''}
+          ${state.mode === 'yes' ? `<p class="cn-feedback-yes-note" role="status">${escapeHtml(t.yesNote)}</p>` : ''}
 
-          <button type="button" class="cn-feedback-toggle" id="cn-feedback-toggle" aria-expanded="${state.formOpen}">
-            ${state.formOpen ? t.toggleClose : t.toggleOpen}
-          </button>
+          <form class="cn-feedback-form" id="cn-feedback-form" ${state.mode === 'ask' ? '' : 'hidden'} novalidate>
+            <input type="hidden" name="page_url" value="${escapeHtml(pageUrl)}" />
+            <input type="hidden" name="lang" value="${escapeHtml(lang)}" />
+            <input
+              type="checkbox"
+              name="botcheck"
+              id="cn-fb-botcheck"
+              class="cn-fb-botcheck"
+              tabindex="-1"
+              autocomplete="off"
+              aria-hidden="true"
+              ${state.botcheck ? 'checked' : ''}
+            />
 
-          <form class="cn-feedback-form" id="cn-feedback-form" ${state.formOpen ? '' : 'hidden'} novalidate>
-            <div class="cn-feedback-row">
-              <div class="cn-feedback-field">
-                <label for="cn-fb-topic">${t.topicLabel}</label>
-                <select id="cn-fb-topic" name="topic">
-                  ${t.topics
-                    .map(
-                      (tp) =>
-                        `<option value="${tp.value}"${state.topic === tp.value ? ' selected' : ''}>${tp.label}</option>`
-                    )
-                    .join('')}
-                </select>
-              </div>
-              <div class="cn-feedback-field">
-                <label for="cn-fb-email">${t.emailLabel}</label>
-                <input
-                  id="cn-fb-email"
-                  name="email"
-                  type="email"
-                  value="${state.email.replace(/"/g, '&quot;')}"
-                  placeholder="${t.emailPlaceholder}"
-                />
+            <div>
+              <p class="cn-feedback-topics-label" id="cn-fb-topics-label">${escapeHtml(t.topicsLabel)}</p>
+              <div class="cn-feedback-chips" role="group" aria-labelledby="cn-fb-topics-label">
+                ${t.topics
+                  .map(
+                    (tp) => `
+                  <button
+                    type="button"
+                    class="cn-topic-chip${state.topic === tp.value ? ' is-active' : ''}"
+                    data-topic="${escapeHtml(tp.value)}"
+                    aria-pressed="${state.topic === tp.value}"
+                  >${escapeHtml(tp.label)}</button>
+                `
+                  )
+                  .join('')}
               </div>
             </div>
 
             <div class="cn-feedback-field">
-              <label for="cn-fb-message">${t.messageLabel}</label>
+              <label for="cn-fb-message">${escapeHtml(t.messageLabel)}</label>
               <textarea
                 id="cn-fb-message"
                 name="message"
-                placeholder="${t.messagePlaceholder}"
+                placeholder="${escapeHtml(t.messagePlaceholder)}"
                 required
-              >${state.message}</textarea>
+              >${escapeHtml(state.message)}</textarea>
+            </div>
+
+            <div class="cn-feedback-field">
+              <label for="cn-fb-email">${escapeHtml(t.emailLabel)}</label>
+              <input
+                id="cn-fb-email"
+                name="email"
+                type="email"
+                value="${escapeHtml(state.email)}"
+                placeholder="${escapeHtml(t.emailPlaceholder)}"
+              />
             </div>
 
             <div class="cn-feedback-actions">
               <button type="submit" class="cn-feedback-submit" ${state.submitting ? 'disabled' : ''}>
-                ${state.submitting ? t.sendingBtn : t.submitBtn}
+                ${escapeHtml(state.submitting ? t.sendingBtn : t.submitBtn)}
               </button>
               ${
-                state.statusText
-                  ? `<p class="cn-feedback-status ${state.statusType === 'ok' ? 'is-ok' : 'is-error'}" role="status">${state.statusText}</p>`
+                statusText
+                  ? `<p class="cn-feedback-status ${state.statusType === 'ok' ? 'is-ok' : 'is-error'}" role="status">${escapeHtml(statusText)}</p>`
                   : ''
               }
             </div>
@@ -383,103 +430,102 @@
         </section>
       `;
 
-      root.querySelectorAll('.cn-rate-btn[data-rate]').forEach((btn) => {
+      root.querySelectorAll('.cn-choice-btn[data-choice]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          state.rating = btn.dataset.rate;
-          state.formOpen = true;
-          if (btn.dataset.rate === 'issue') state.topic = 'bug-typo';
-          else if (btn.dataset.rate === 'idea') state.topic = 'new-pattern';
-          else state.topic = 'review';
-
-          if (typeof ym === 'function') {
-            ym(YM_COUNTER_ID, 'reachGoal', 'feedback_rate', {
-              page: pageId,
-              rating: state.rating,
-              lang,
-            });
+          const choice = btn.dataset.choice;
+          if (choice === 'yes') {
+            state.mode = 'yes';
+            state.statusTextKey = '';
+            state.statusType = '';
+            if (typeof ym === 'function') {
+              ym(YM_COUNTER_ID, 'reachGoal', 'feedback_helpful', {
+                page: pageId,
+                lang: getLang(),
+              });
+            }
+          } else {
+            state.mode = 'ask';
           }
           render();
         });
       });
 
-      const toggleBtn = root.querySelector('#cn-feedback-toggle');
-      if (toggleBtn) {
-        toggleBtn.addEventListener('click', () => {
-          state.formOpen = !state.formOpen;
+      root.querySelectorAll('.cn-topic-chip[data-topic]').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          state.topic = chip.dataset.topic;
           render();
         });
-      }
+      });
 
-      const topicEl = root.querySelector('#cn-fb-topic');
-      const emailEl = root.querySelector('#cn-fb-email');
       const msgEl = root.querySelector('#cn-fb-message');
-      if (topicEl) topicEl.addEventListener('change', () => { state.topic = topicEl.value; });
-      if (emailEl) emailEl.addEventListener('input', () => { state.email = emailEl.value; });
+      const emailEl = root.querySelector('#cn-fb-email');
+      const botcheckEl = root.querySelector('#cn-fb-botcheck');
       if (msgEl) msgEl.addEventListener('input', () => { state.message = msgEl.value; });
+      if (emailEl) emailEl.addEventListener('input', () => { state.email = emailEl.value; });
+      if (botcheckEl) botcheckEl.addEventListener('change', () => { state.botcheck = botcheckEl.checked; });
 
       const formEl = root.querySelector('#cn-feedback-form');
       if (formEl) {
         formEl.addEventListener('submit', async (ev) => {
           ev.preventDefault();
           const curLang = getLang();
-          const curT = I18N[curLang];
+          const currentUrl = window.location.href;
           const trimmed = state.message.trim();
 
           if (!trimmed) {
-            state.statusText = curT.errEmpty;
-            state.statusType = 'error';
-            render();
-            return;
-          }
-
-          if (!WEB3FORMS_ACCESS_KEY) {
-            state.statusText = curT.errNoKey;
+            state.statusTextKey = 'errEmpty';
             state.statusType = 'error';
             render();
             return;
           }
 
           state.submitting = true;
-          state.statusText = '';
+          state.statusTextKey = '';
+          state.statusType = '';
           render();
 
           try {
             const payload = {
               access_key: WEB3FORMS_ACCESS_KEY,
-              subject: `CraftyNook Home [${pageId}] — ${state.topic}`,
-              from_name: 'CraftyNook Home Visitor',
-              page: pageId,
+              subject: WEB3FORMS_SUBJECT,
+              page_url: currentUrl,
               lang: curLang,
-              rating: state.rating || 'none',
               topic: state.topic,
-              email: state.email.trim() || undefined,
               message: trimmed,
+              email: state.email.trim(),
+              botcheck: Boolean(state.botcheck || (botcheckEl && botcheckEl.checked)),
             };
 
             const res = await fetch(WEB3FORMS_ENDPOINT, {
               method: 'POST',
-              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              headers: {
+                'Content-Type': 'application/json',
+                Accept: 'application/json',
+              },
               body: JSON.stringify(payload),
             });
+
             const data = await res.json();
-            if (res.ok && data.success) {
+            if (res.ok && data && data.success === true) {
               state.message = '';
-              state.statusText = curT.successMsg;
+              state.email = '';
+              state.botcheck = false;
+              state.statusTextKey = 'successMsg';
               state.statusType = 'ok';
               if (typeof ym === 'function') {
-                ym(YM_COUNTER_ID, 'reachGoal', 'feedback_submit', {
+                ym(YM_COUNTER_ID, 'reachGoal', 'feedback_sent', {
                   page: pageId,
+                  page_url: currentUrl,
                   topic: state.topic,
-                  rating: state.rating || 'none',
                   lang: curLang,
                 });
               }
             } else {
-              state.statusText = curT.errNetwork;
+              state.statusTextKey = 'errNetwork';
               state.statusType = 'error';
             }
           } catch (_) {
-            state.statusText = curT.errNetwork;
+            state.statusTextKey = 'errNetwork';
             state.statusType = 'error';
           } finally {
             state.submitting = false;
