@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конструктор выкроек — CraftyNook Home</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Верхняя панель -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">✂</div>
+        <div class="brand-text">
+          <div class="brand-title">
+            Конструктор выкроек
+            <span class="version-badge" id="app-version">v1.0.0</span>
+          </div>
+          <div class="brand-sub">CraftyNook Home • Сборка и раскладка A4 1:1</div>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist" aria-label="Разделы конструктора">
+        <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="assembly">
+          1. Сборка и проверка пропорций
+        </button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="sheet">
+          2. Раскладка A4 (1:1) и экспорт
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="btn btn-sm btn-accent-soft" type="button" id="btn-load-elephant" title="Загрузить felt-elephant-pattern-a4.svg из этой же папки">
+          🐘 Загрузить слонёнка
+        </button>
+        <button class="btn btn-sm btn-primary" type="button" id="btn-upload-svg" title="Импортировать любой SVG-файл с выкройкой">
+          📂 Загрузить любой SVG
+        </button>
+        <input type="file" id="input-svg" accept=".svg,image/svg+xml" hidden>
+        <button class="btn btn-sm" type="button" id="btn-save-project" title="Сохранить проект (.json)">
+          💾 Проект
+        </button>
+        <button class="btn btn-sm" type="button" id="btn-load-project" title="Открыть сохранённый проект (.json)">
+          📥 Открыть проект
+        </button>
+        <input type="file" id="input-project" accept=".json,application/json" hidden>
+      </div>
+    </header>
+
+    <!-- ВКЛАДКА 1: СБОРКА И ПРОВЕРКА ПРОПОРЦИЙ -->
+    <section class="tab-panel active" id="tab-assembly" role="tabpanel">
+      <div class="assembly-stage">
+        <!-- Панель управления холстом -->
+        <div class="stage-toolbar">
+          <div class="toolbar-group">
+            <button class="btn btn-sm" type="button" id="btn-fit" title="Поместить все видимые детали в экран">
+              ⌖ Поместить всё в экран
+            </button>
+            <div class="zoom-stepper" role="group" aria-label="Масштаб холста">
+              <button class="btn btn-sm btn-icon" type="button" id="btn-zoom-out" title="Уменьшить">−</button>
+              <span class="zoom-readout" id="zoom-readout">100%</span>
+              <button class="btn btn-sm btn-icon" type="button" id="btn-zoom-in" title="Увеличить">+</button>
+            </div>
+          </div>
+
+          <div class="toolbar-divider"></div>
+
+          <div class="toolbar-group global-scale-group">
+            <label class="toolbar-label" for="global-scale-range">Общий размер игрушки</label>
+            <input type="range" id="global-scale-range" min="40" max="220" step="1" value="100">
+            <span class="percent-readout" id="global-scale-val">100%</span>
+            <button class="btn btn-xs" type="button" id="btn-global-scale-reset" title="Сбросить общий масштаб к 100%">100%</button>
+            <span class="height-badge" id="toy-height-badge" title="Итоговая высота всех видимых деталей в сборке">
+              Высота: 0.0 см
+            </span>
+          </div>
+
+          <div class="toolbar-divider"></div>
+
+          <div class="toolbar-group">
+            <button class="btn btn-sm btn-toggle" type="button" id="btn-seam-xray" aria-pressed="false" title="Полупрозрачный режим для проверки стыков">
+              ◐ Прозрачность стыков
+            </button>
+            <button class="btn btn-sm btn-toggle" type="button" id="btn-assemble-toggle" aria-pressed="false" title="Плавно сдвинуть детали к центру или раздвинуть в стороны">
+              ⤡ Разобрать
+            </button>
+          </div>
+        </div>
+
+        <!-- Полноэкранный интерактивный SVG-холст -->
+        <div class="canvas-viewport" id="assembly-viewport">
+          <svg id="assembly-svg" xmlns="http://www.w3.org/2000/svg" aria-label="Холст сборки выкройки">
+            <defs id="assembly-defs">
+              <pattern id="grid-10mm" width="10" height="10" patternUnits="userSpaceOnUse">
+                <path d="M 10 0 L 0 0 0 10" fill="none" stroke="#ded6c9" stroke-width="0.35" vector-effect="non-scaling-stroke"/>
+              </pattern>
+              <pattern id="grid-5mm" width="5" height="5" patternUnits="userSpaceOnUse">
+                <path d="M 5 0 L 0 0 0 5" fill="none" stroke="#ece6dc" stroke-width="0.25" vector-effect="non-scaling-stroke"/>
+              </pattern>
+            </defs>
+            <g id="assembly-grid-layer"></g>
+            <g id="assembly-parts-layer"></g>
+            <g id="assembly-selection-layer"></g>
+          </svg>
+
+          <!-- Стартовый экран -->
+          <div class="empty-overlay" id="empty-overlay">
+            <div class="empty-card">
+              <div class="empty-icon" aria-hidden="true">🐘</div>
+              <h2>Загрузите SVG-выкройку для разбора</h2>
+              <p>
+                Конструктор автоматически извлечёт каждую деталь отдельно (группы <code>&lt;g id="part-..."&gt;</code>
+                или крупные контуры из стороннего SVG), определит реальные размеры в миллиметрах и уберёт фон,
+                подписи и контрольный квадрат.
+              </p>
+              <div class="empty-actions">
+                <button class="btn btn-primary" type="button" id="empty-btn-elephant">🐘 Загрузить слонёнка (felt-elephant-pattern-a4.svg)</button>
+                <button class="btn" type="button" id="empty-btn-upload">📂 Выбрать любой SVG</button>
+                <button class="btn btn-ghost" type="button" id="empty-btn-demo">✨ Загрузить тестовый набор (демо)</button>
+              </div>
+              <div class="empty-hint">
+                Можно также просто перетащить любой файл <strong>.svg</strong> прямо на это окно.
+              </div>
+            </div>
+          </div>
+
+          <div class="canvas-hint" id="assembly-hint">
+            Колёсико — зум • Перетаскивание фона — сдвиг • Ручка сверху — поворот (Shift: шаг 15°) • Стрелки — сдвиг 1 мм
+          </div>
+
+          <div class="drop-banner" id="drop-banner" hidden>
+            Отпустите SVG-файл, чтобы разобрать его на детали
+          </div>
+        </div>
+      </div>
+
+      <!-- Правая боковая панель -->
+      <aside class="sidebar" aria-label="Свойства и список деталей">
+        <div class="sidebar-card" id="selected-part-panel">
+          <div class="card-header">
+            <h3 class="card-title">Выбранная деталь</h3>
+            <span class="size-pill" id="sel-size-pill">—</span>
+          </div>
+
+          <div class="empty-selection" id="no-selection-msg">
+            Кликните по детали на холсте или выберите её в списке ниже, чтобы изменить масштаб, поворот, зеркальность и слой.
+          </div>
+
+          <div class="prop-form" id="selection-controls" hidden>
+            <div class="field-row">
+              <label for="sel-name-input">Название детали</label>
+              <input type="text" id="sel-name-input" class="text-input" placeholder="Например: Шляпка">
+            </div>
+
+            <div class="field-row">
+              <div class="field-label-line">
+                <label for="sel-scale-range">Масштаб детали (%)</label>
+                <button class="btn btn-xs" type="button" id="btn-sel-scale-reset">100%</button>
+              </div>
+              <div class="range-num-row">
+                <input type="range" id="sel-scale-range" min="30" max="250" step="1" value="100">
+                <input type="number" id="sel-scale-num" class="num-input" min="30" max="250" step="1" value="100">
+              </div>
+              <div class="field-subnote" id="sel-live-dims">Размер: — × — мм</div>
+            </div>
+
+            <div class="field-row">
+              <div class="field-label-line">
+                <label for="sel-rot-range">Поворот (°)</label>
+                <div class="quick-btns">
+                  <button class="btn btn-xs" type="button" id="btn-sel-rot-m90">-90°</button>
+                  <button class="btn btn-xs" type="button" id="btn-sel-rot-0">0°</button>
+                  <button class="btn btn-xs" type="button" id="btn-sel-rot-p90">+90°</button>
+                </div>
+              </div>
+              <div class="range-num-row">
+                <input type="range" id="sel-rot-range" min="-180" max="180" step="1" value="0">
+                <input type="number" id="sel-rot-num" class="num-input" min="-180" max="180" step="1" value="0">
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="btn-grid-2">
+                <button class="btn btn-sm" type="button" id="btn-sel-flip">⇄ Отразить</button>
+                <button class="btn btn-sm" type="button" id="btn-sel-duplicate">⧉ Дублировать</button>
+              </div>
+              <button class="btn btn-sm btn-danger-outline" type="button" id="btn-sel-delete-copy" hidden>
+                🗑 Удалить копию
+              </button>
+            </div>
+
+            <div class="field-row">
+              <label>Порядок слоёв</label>
+              <div class="btn-grid-4">
+                <button class="btn btn-xs" type="button" id="btn-layer-front" title="На самый передний план">⤒ Перед</button>
+                <button class="btn btn-xs" type="button" id="btn-layer-up" title="На один слой выше">↑ Выше</button>
+                <button class="btn btn-xs" type="button" id="btn-layer-down" title="На один слой ниже">↓ Ниже</button>
+                <button class="btn btn-xs" type="button" id="btn-layer-back" title="На самый задний план">⤓ Зад</button>
+              </div>
+            </div>
+
+            <div class="field-row color-row">
+              <label for="sel-color-input">Цвет предпросмотра (фетр)</label>
+              <div class="color-picker-wrap">
+                <input type="color" id="sel-color-input" value="#d9c6b0">
+                <div class="color-swatches" id="color-swatches" aria-label="Быстрые цвета фетра"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-card parts-list-card">
+          <div class="card-header">
+            <h3 class="card-title">Детали на холсте</h3>
+            <span class="count-badge" id="parts-count-badge">0</span>
+          </div>
+          <div class="parts-list-hint">Сверху — передний план. Глазик скрывает деталь и убирает её с листа A4.</div>
+          <div class="parts-list" id="parts-list"></div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ВКЛАДКА 2: РАСКЛАДКА A4 (1:1) И ЭКСПОРТ -->
+    <section class="tab-panel" id="tab-sheet" role="tabpanel">
+      <div class="sheet-stage">
+        <div class="stage-toolbar">
+          <div class="toolbar-group">
+            <button class="btn btn-sm" type="button" id="btn-sheet-fit">⌖ Весь лист A4</button>
+            <div class="zoom-stepper">
+              <button class="btn btn-sm btn-icon" type="button" id="btn-sheet-zoom-out">−</button>
+              <span class="zoom-readout" id="sheet-zoom-readout">100%</span>
+              <button class="btn btn-sm btn-icon" type="button" id="btn-sheet-zoom-in">+</button>
+            </div>
+          </div>
+
+          <div class="toolbar-divider"></div>
+
+          <div class="toolbar-group">
+            <button class="btn btn-sm" type="button" id="btn-auto-pack" title="Аккуратно уложить все видимые детали на 1 лист A4">
+              ▦ Авто-раскладка на A4
+            </button>
+            <span class="bounds-pill ok" id="sheet-bounds-pill">Границы A4: OK</span>
+          </div>
+
+          <div class="toolbar-divider"></div>
+
+          <div class="toolbar-group">
+            <span class="square-note">Контрольный квадрат: <strong>50 × 50 мм</strong> (фикс.)</span>
+          </div>
+        </div>
+
+        <div class="sheet-viewport" id="sheet-viewport">
+          <div class="a4-paper-frame" id="a4-paper-frame">
+            <svg id="sheet-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 297" aria-label="Лист A4 210 на 297 мм, масштаб 1 к 1">
+              <!-- Генерируется из app.js -->
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <aside class="sidebar" aria-label="Настройки листа A4 и экспорт">
+        <div class="sidebar-card">
+          <div class="card-header">
+            <h3 class="card-title">Шапка листа A4</h3>
+            <span class="size-pill">210 × 297 мм</span>
+          </div>
+          <div class="prop-form">
+            <div class="field-row">
+              <label for="title-ru-input">Название выкройки (RU)</label>
+              <input type="text" id="title-ru-input" class="text-input" value="Слонёнок из фетра — Выкройка">
+            </div>
+            <div class="field-row">
+              <label for="title-en-input">Название выкройки (EN)</label>
+              <input type="text" id="title-en-input" class="text-input" value="Felt Elephant — Printable Pattern">
+            </div>
+            <label class="checkbox-row">
+              <input type="checkbox" id="chk-sheet-labels" checked>
+              <span>Подписи деталей на листе (название и мм)</span>
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox" id="chk-sheet-grid" checked>
+              <span>Сетка выравнивания (только на экране)</span>
+            </label>
+            <div class="sheet-meta-note">
+              На лист автоматически попадают только <strong>уникальные видимые</strong> лекала с учётом масштаба из Вкладки 1 (дубли со сборки не переносятся).
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-card">
+          <div class="card-header">
+            <h3 class="card-title">Выбранное лекало на A4</h3>
+            <span class="size-pill" id="sheet-sel-size">—</span>
+          </div>
+          <div class="empty-selection" id="sheet-no-sel-msg">
+            Кликните по детали на листе A4, чтобы передвинуть её или повернуть для плотной раскладки.
+          </div>
+          <div class="prop-form" id="sheet-sel-controls" hidden>
+            <div class="field-subnote strong" id="sheet-sel-name">—</div>
+            <div class="field-row">
+              <div class="field-label-line">
+                <label for="sheet-rot-range">Поворот на листе (°)</label>
+                <div class="quick-btns">
+                  <button class="btn btn-xs" type="button" id="btn-sheet-rot-m90">-90°</button>
+                  <button class="btn btn-xs" type="button" id="btn-sheet-rot-0">0°</button>
+                  <button class="btn btn-xs" type="button" id="btn-sheet-rot-p90">+90°</button>
+                </div>
+              </div>
+              <div class="range-num-row">
+                <input type="range" id="sheet-rot-range" min="-180" max="180" step="1" value="0">
+                <input type="number" id="sheet-rot-num" class="num-input" min="-180" max="180" step="1" value="0">
+              </div>
+            </div>
+            <div class="btn-grid-2">
+              <button class="btn btn-sm" type="button" id="btn-sheet-flip">⇄ Отразить</button>
+              <button class="btn btn-sm" type="button" id="btn-sheet-rot-reset">Сброс угла</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-card export-card">
+          <div class="card-header">
+            <h3 class="card-title">Экспорт (масштаб 1:1)</h3>
+            <span class="size-pill" id="sheet-unique-count">0 дет.</span>
+          </div>
+          <div class="export-buttons">
+            <button class="btn btn-primary btn-block" type="button" id="btn-export-svg">
+              ⬇ Скачать SVG (A4 1:1)
+            </button>
+            <button class="btn btn-accent-outline btn-block" type="button" id="btn-export-print">
+              🖨 Печать / Сохранить PDF (A4 1:1)
+            </button>
+            <div class="print-hint">
+              В окне печати выберите: <strong>Масштаб 100% / Реальный размер</strong> и <strong>Поля: Нет</strong>.
+            </div>
+            <button class="btn btn-block" type="button" id="btn-export-png">
+              🖼 Скачать PNG (превью 300 DPI)
+            </button>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </div>
+
+  <!-- Скрытая песочница для точного измерения getBBox и CTM при парсинге SVG -->
+  <div id="svg-measure-sandbox" aria-hidden="true"></div>
+
+  <!-- Скрытый контейнер для точной печати A4 1:1 -->
+  <div id="print-sheet-mount" aria-hidden="true"></div>
+
+  <!-- Всплывающие уведомления -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
