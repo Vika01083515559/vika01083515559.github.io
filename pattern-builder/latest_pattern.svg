@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297">
-  <title>Слоник-валентинка — Выкройка A4 1:1 (CraftyNook Home)</title>
+  <title>Фетровый зайчик (12 см) — Выкройка A4 1:1 (CraftyNook Home)</title>
   <rect id="sheet-bg" x="0" y="0" width="210" height="297" fill="#ffffff"/>
   <g id="sheet-header">
     <line x1="15.0" y1="12" x2="195.0" y2="12" stroke="#c86d51" stroke-width="0.6"/>
-    <text x="15.0" y="20" font-family="Arial, DejaVu Sans, sans-serif" font-size="6.0" font-weight="700" fill="#2c2520">Слоник-валентинка</text>
+    <text x="15.0" y="20" font-family="Arial, DejaVu Sans, sans-serif" font-size="6.0" font-weight="700" fill="#2c2520">Фетровый зайчик (12 см)</text>
     <text x="15.0" y="25.2" font-family="Arial, DejaVu Sans, sans-serif" font-size="3.0" fill="#6b5e54">Без припусков на швы / No seam allowance • Фетр 1–1,2 мм • Масштаб 1:1</text>
     <rect x="161.0" y="14.5" width="34" height="12.5" rx="2.2" fill="#f7eae5" stroke="#c86d51" stroke-width="0.45"/>
     <text x="178.0" y="20" text-anchor="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="3.3" font-weight="700" fill="#8f422b">A4 • 1:1</text>
@@ -21,25 +21,37 @@
     <text x="170.00" y="91.00" text-anchor="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="2.5" font-weight="700" fill="#2c2520">Контрольный квадрат</text>
     <text x="170.00" y="94.20" text-anchor="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="2.0" fill="#7c6858">Печатать 100% / Actual Size</text>
   </g>
-  <g id="part-01" data-name="Деталь 1" data-width-mm="84.0" data-height-mm="130.0">
-    <path d="M 30.004 94.806 C 29.303 96.304 28.229 97.671 27.348 99.080 C 25.349 102.275 23.363 105.502 21.743 108.910 C 15.841 121.321 14.117 135.303 15.394 148.894 C 15.751 152.699 15.889 159.596 18.585 162.501 C 22.177 166.371 28.865 166.311 33.716 165.675 C 39.264 164.947 42.733 162.297 43.721 156.666 C 44.134 154.319 44.232 148.091 45.730 146.522 C 46.419 145.800 47.571 145.527 48.527 145.414 C 50.547 145.177 56.540 144.712 57.815 146.551 C 58.609 147.698 58.361 149.392 58.286 150.696 C 58.108 153.763 56.882 157.784 58.072 160.720 C 59.624 164.548 63.588 165.583 67.377 165.719 C 73.083 165.925 79.666 166.056 83.401 160.898 C 86.212 157.014 87.324 151.927 88.535 147.372 C 91.502 136.216 93.127 123.647 90.325 112.297 C 89.299 108.138 88.147 103.826 86.307 99.941 C 85.438 98.106 83.269 94.719 83.539 92.780 C 88.625 88.150 93.101 85.282 96.125 78.677 C 101.185 67.628 99.625 54.217 90.753 45.555 C 87.107 41.996 82.559 39.589 77.726 38.077 C 56.317 31.379 27.501 40.900 20.265 63.679 C 19.074 67.428 18.202 71.618 18.587 75.574 C 19.079 80.631 20.946 85.494 24.335 89.317 C 25.099 90.178 25.860 91.054 26.720 91.822 C 27.786 92.772 29.275 93.605 30.004 94.806 Z" fill="none" stroke="#3B2F2F" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/>
-    <text x="56.99" y="169.80" text-anchor="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="2.5" font-weight="700" fill="#2c2520">Деталь 1 (84.0 × 130.0 мм)</text>
+  <g id="part-01" data-name="Голова" data-width-mm="45.5" data-height-mm="40.9">
+    <path d="M 94.054 36.053 C 86.537 36.850 80.125 40.748 77.189 47.945 C 76.447 49.764 75.912 51.692 75.570 53.625 C 75.417 54.488 75.402 55.436 75.148 56.273 C 74.798 57.423 73.987 58.466 73.580 59.622 C 72.536 62.587 72.927 65.918 74.543 68.609 C 79.067 76.144 89.540 77.012 97.394 76.923 C 104.481 76.257 113.058 75.341 117.033 68.462 C 118.641 65.678 118.906 62.481 117.865 59.450 C 117.472 58.306 116.552 57.265 116.294 56.102 C 115.584 52.907 115.267 49.781 113.795 46.789 C 110.089 39.254 102.276 35.503 94.054 36.053 Z" fill="none" stroke="#3B2F2F" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="95.74" y="80.73" text-anchor="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="2.5" font-weight="700" fill="#2c2520">Голова (45.5 × 40.9 мм)</text>
   </g>
-  <g id="part-02" data-name="Деталь 2" data-width-mm="37.6" data-height-mm="44.8">
-    <path d="M 107.000 109.079 C 114.451 116.345 115.942 131.188 112.856 140.709 C 115.349 142.069 117.700 143.549 120.489 144.287 C 126.053 145.760 133.541 143.999 136.663 138.775 C 138.884 135.059 137.670 131.820 139.254 128.629 C 139.971 127.185 140.982 125.927 141.774 124.531 C 144.137 120.363 145.488 115.749 143.955 111.035 C 138.802 95.186 115.638 98.110 107.000 109.079 Z" fill="none" stroke="#3B2F2F" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/>
-    <text x="125.80" y="148.58" text-anchor="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="2.5" font-weight="700" fill="#2c2520">Деталь 2 (37.6 × 44.8 мм)</text>
+  <g id="part-02" data-name="Туловище" data-width-mm="38.3" data-height-mm="47.8">
+    <path d="M 23.071 36.098 C 19.440 45.654 15.383 56.675 17.704 67.008 C 18.462 70.380 19.967 72.206 21.425 75.117 C 20.579 75.634 19.639 75.552 18.690 75.821 C 16.761 76.368 14.856 78.027 15.004 80.215 C 15.292 84.452 21.639 83.758 24.572 83.758 C 28.326 83.758 32.075 83.759 35.822 83.643 C 41.610 83.466 46.512 82.984 50.205 77.859 C 54.693 71.630 53.936 63.050 50.335 56.593 C 48.312 52.965 45.347 49.947 43.407 46.283 C 41.720 43.094 40.939 39.539 40.358 36.013 C 37.989 35.886 35.468 36.694 33.050 36.719 C 31.189 36.738 29.319 36.744 27.465 36.566 C 26.015 36.426 24.519 36.087 23.071 36.098 Z" fill="none" stroke="#3B2F2F" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="34.15" y="87.60" text-anchor="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="2.5" font-weight="700" fill="#2c2520">Туловище (38.3 × 47.8 мм)</text>
   </g>
-  <g id="part-03" data-name="Деталь 3" data-width-mm="30.3" data-height-mm="43.8">
-    <path d="M 118.707 39.563 C 120.374 46.733 123.356 52.474 120.053 59.989 C 118.797 62.846 116.005 65.376 113.061 66.398 C 110.906 67.146 107.153 66.638 107.000 69.849 C 106.917 71.592 108.559 72.658 109.475 73.921 C 109.245 75.026 108.530 76.134 108.698 77.302 C 109.075 79.916 111.670 79.933 113.727 79.680 C 118.039 79.150 122.152 77.229 125.753 74.875 C 136.840 67.629 139.648 52.790 135.602 40.853 C 135.045 39.211 134.609 37.539 133.783 36.000 C 130.679 36.244 127.434 37.429 124.410 38.186 C 122.531 38.657 120.490 38.802 118.707 39.563 Z" fill="none" stroke="#3B2F2F" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/>
-    <text x="122.17" y="83.58" text-anchor="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="2.5" font-weight="700" fill="#2c2520">Деталь 3 (30.3 × 43.8 мм)</text>
+  <g id="part-03" data-name="Нижняя лапка" data-width-mm="33.9" data-height-mm="24.7">
+    <path d="M 83.836 119.438 C 82.099 119.710 79.867 118.753 77.757 119.002 C 74.449 119.393 70.717 124.093 74.768 126.015 C 76.708 126.936 79.259 126.610 81.337 126.610 C 83.990 126.610 86.628 126.492 89.279 126.492 C 91.065 126.492 92.811 126.664 94.597 126.515 C 96.457 126.360 98.766 126.899 100.492 125.995 C 101.837 125.290 101.324 123.845 101.170 122.683 C 103.066 121.172 104.822 119.965 105.944 117.720 C 108.509 112.589 105.847 106.780 101.099 104.062 C 94.211 100.118 84.603 101.599 82.367 110.145 C 81.761 112.461 82.019 114.898 82.889 117.109 C 83.203 117.909 83.711 118.617 83.836 119.438 Z" fill="none" stroke="#3B2F2F" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="89.97" y="130.47" text-anchor="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="2.5" font-weight="700" fill="#2c2520">Нижняя лапка (33.9 × 24.7 мм)</text>
   </g>
-  <g id="part-04" data-name="Деталь 4" data-width-mm="31.6" data-height-mm="25.0">
-    <path d="M 168.962 103.912 C 166.609 102.674 165.425 100.979 162.493 100.632 C 156.924 99.973 151.332 105.456 153.447 111.061 C 155.896 117.551 162.920 121.405 168.397 125.006 C 170.158 124.285 171.855 122.925 173.361 121.759 C 177.406 118.626 182.746 114.740 184.245 109.569 C 185.965 103.638 181.290 98.973 175.295 100.190 C 172.306 100.796 171.302 102.396 168.962 103.912 Z" fill="none" stroke="#3B2F2F" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/>
-    <text x="168.80" y="128.81" text-anchor="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="2.5" font-weight="700" fill="#2c2520">Деталь 4 (31.6 × 25.0 мм)</text>
+  <g id="part-04" data-name="Наружное ушко" data-width-mm="17.4" data-height-mm="39.3">
+    <path d="M 142.269 139.330 C 145.191 139.144 147.930 138.513 150.856 139.019 C 151.941 136.625 152.465 133.801 153.044 131.239 C 154.780 123.566 155.318 115.736 152.209 108.343 C 151.036 105.553 148.232 99.671 144.554 100.000 C 141.006 100.318 138.917 106.180 138.098 109.094 C 135.162 119.547 138.635 129.556 142.269 139.330 Z" fill="none" stroke="#3B2F2F" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="145.72" y="143.13" text-anchor="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="2.5" font-weight="700" fill="#2c2520">Наружное ушко (17.4 × 39.3 мм)</text>
+  </g>
+  <g id="part-05" data-name="Внутреннее ушко" data-width-mm="12.0" data-height-mm="30.7">
+    <path d="M 174.728 130.072 C 176.422 130.072 178.008 130.285 179.660 130.660 C 183.217 124.561 186.121 114.254 184.563 107.291 C 184.100 105.224 182.832 100.399 180.337 100.015 C 177.803 99.623 175.562 104.420 174.788 106.313 C 172.103 112.879 172.725 123.335 174.728 130.072 Z" fill="none" stroke="#3B2F2F" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="179.00" y="134.46" text-anchor="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="2.5" font-weight="700" fill="#2c2520">Внутреннее ушко (12.0 × 30.7 мм)</text>
+  </g>
+  <g id="part-06" data-name="Верхняя лапка" data-width-mm="18.2" data-height-mm="18.4">
+    <path d="M 28.596 108.000 C 24.650 108.972 23.725 113.546 21.002 116.099 C 19.183 117.805 16.539 118.874 15.436 121.235 C 13.801 124.736 17.069 126.810 20.183 126.397 C 25.328 125.364 30.482 121.245 32.486 116.343 C 33.929 112.817 33.562 107.741 28.596 108.000 Z" fill="none" stroke="#3B2F2F" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="24.11" y="130.25" text-anchor="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="2.5" font-weight="700" fill="#2c2520">Верхняя лапка (18.2 × 18.4 мм)</text>
+  </g>
+  <g id="part-07" data-name="Чубчик" data-width-mm="18.0" data-height-mm="14.0">
+    <path d="M 23.398 152.056 C 24.328 152.985 25.214 153.860 25.701 155.098 C 24.755 155.663 23.549 154.909 22.457 154.842 C 20.404 154.717 18.391 155.194 16.882 156.629 C 18.045 156.770 19.308 156.519 20.174 157.374 C 18.047 158.871 15.878 159.287 15.000 162.093 C 16.226 161.658 17.420 160.639 18.759 160.940 C 18.443 162.858 17.505 163.769 17.822 165.996 C 19.727 164.940 21.055 161.888 23.531 161.832 C 23.669 162.978 23.140 164.033 23.467 165.230 C 25.755 162.799 28.339 160.606 31.875 161.415 C 34.135 158.609 32.855 154.940 30.305 152.848 C 30.277 153.964 30.881 155.035 30.029 155.981 C 28.171 154.119 26.404 151.575 23.398 152.056 Z" fill="none" stroke="#3B2F2F" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="24.02" y="169.80" text-anchor="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="2.5" font-weight="700" fill="#2c2520">Чубчик (18.0 × 14.0 мм)</text>
   </g>
   <g id="sheet-footer">
     <line x1="15.0" y1="281" x2="195.0" y2="281" stroke="#dfd6ca" stroke-width="0.35"/>
     <text x="105.0" y="286.5" text-anchor="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="2.5" fill="#5e5248">CraftyNook Home • vika01083515559.github.io • Печать 100% (Реальный размер / Actual Size)</text>
-    <text x="105.0" y="290.2" text-anchor="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="2.0" fill="#8f8276">Только для личного творчества / For personal use only • v1.1.0</text>
+    <text x="105.0" y="290.2" text-anchor="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="2.0" fill="#8f8276">Только для личного творчества / For personal use only • v1.1.1</text>
   </g>
 </svg>

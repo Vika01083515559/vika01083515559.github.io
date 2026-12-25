@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const APP_VERSION = '1.1.0';
+  const APP_VERSION = '1.1.1';
   const A4_W = 210;
   const A4_H = 297;
   const SAFE_MARGIN = 12;

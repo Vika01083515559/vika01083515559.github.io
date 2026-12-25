@@ -30,7 +30,7 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas as rl_canvas
 
-PIPELINE_VERSION = "1.1.0"
+PIPELINE_VERSION = "1.1.1"
 A4_W_MM = 210.0
 A4_H_MM = 297.0
 TEST_SQ_SIZE_MM = 50.0
@@ -1125,6 +1125,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser.add_argument("--corner-angle", type=float, default=128.0, help="Угол (град) сохранения острых вершин")
     parser.add_argument("--gap-mm", type=float, default=8.0, help="Минимальный зазор между деталями на листе A4 (мм)")
     parser.add_argument("--margin-mm", type=float, default=15.0, help="Безопасные поля листа A4 (мм)")
+    parser.add_argument("--part-names", type=str, default=None, help="Названия деталей через запятую (в порядке от самой крупной к мелкой)")
     parser.add_argument("--out-dir", type=str, default=None, help="Явная выходная папка")
     args = parser.parse_args(argv)
 
@@ -1137,10 +1138,37 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     slug = slugify(args.name)
     out_dir = Path(args.out_dir).resolve() if args.out_dir else (project_root / "output" / slug)
     out_dir.mkdir(parents=True, exist_ok=True)
+    report_path = out_dir / "report.json"
 
     # 1. Загрузка и выравнивание листка выкройки
     orig_rgb = read_image_rgb(input_path)
     sheet_rgb, detected_quad, sheet_mode = detect_and_warp_paper_sheet(orig_rgb, mode=args.detect_sheet)
+
+    # Защита от обычных фотографий готовых игрушек без нарисованной выкройки
+    if args.detect_sheet == "auto" and sheet_mode == "no_sheet_detected":
+        msg = (
+            "На картинке не обнаружен ни плоский белый чертёж, ни белый листок выкройки на фото. "
+            "Чтобы не обводить тени и фон, трассировка остановлена. "
+            "Используйте плоский Ч/Б чертёж на белом фоне, фото с листком выкройки, "
+            "приложение «Калька выкроек 1:1» (pattern-tracer) или флаг --detect-sheet off."
+        )
+        fail_report = {
+            "pipeline_version": PIPELINE_VERSION,
+            "generated_at": datetime.now().isoformat(timespec="seconds"),
+            "status": "NEEDS_FIX",
+            "name": args.name,
+            "input_file": str(input_path),
+            "sheet_detection": sheet_mode,
+            "parts_count": 0,
+            "parts": [],
+            "warnings": [],
+            "errors": [msg],
+        }
+        report_path.write_text(json.dumps(fail_report, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"\n=== CraftyNook Home Auto Pattern v{PIPELINE_VERSION} | Статус: NEEDS_FIX ===")
+        print(f"[ERROR] {msg}")
+        print(f"Отчёт сохранён в: {report_path}")
+        return 3
 
     if args.crop_left is not None:
         frac = max(0.15, min(0.95, float(args.crop_left)))
@@ -1163,6 +1191,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     # 3. Пропорциональное масштабирование в мм
     mm_per_px, scale_used = compute_mm_per_px(raw_parts, height_mm=args.height_mm, scale_mode=args.scale_mode)
 
+    custom_names = [s.strip() for s in args.part_names.split(",") if s.strip()] if args.part_names else []
     parts: List[Dict[str, Any]] = []
     for i, rp in enumerate(raw_parts, start=1):
         bx0, by0, _, _ = rp["bbox_px"]
@@ -1171,9 +1200,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             segs_mm.append(tuple(((pt[0] - bx0) * mm_per_px, (pt[1] - by0) * mm_per_px) for pt in seg))  # type: ignore[arg-type]
         x0m, y0m, x1m, y1m = bezier_bbox(segs_mm)
         part_id = f"part-{i:02d}"
+        part_name = custom_names[i - 1] if i - 1 < len(custom_names) else f"Деталь {i}"
         parts.append({
             "id": part_id,
-            "name": f"Деталь {i}",
+            "name": part_name,
             "width_mm": round(x1m - x0m, 2),
             "height_mm": round(y1m - y0m, 2),
             "bezier_segments": len(segs_mm),
