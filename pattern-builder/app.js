@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const APP_VERSION = '1.0.0';
+  const APP_VERSION = '1.0.1';
   const A4_W = 210;
   const A4_H = 297;
   const SAFE_MARGIN = 12;
@@ -364,6 +364,24 @@
     }
     const relMatrix = elCtm && rootInv ? rootInv.multiply(elCtm) : null;
 
+    // Очищаем атрибуты заливки/обводки/прозрачности на clone и всех вложенных <g>
+    const groupsToClean = [];
+    if (clone.tagName.toLowerCase() === 'g') groupsToClean.push(clone);
+    clone.querySelectorAll('g').forEach((g) => groupsToClean.push(g));
+    const paintAttrs = ['fill', 'stroke', 'stroke-width', 'fill-opacity', 'stroke-opacity', 'opacity', 'stroke-dasharray'];
+    groupsToClean.forEach((g) => {
+      paintAttrs.forEach((a) => g.removeAttribute(a));
+      if (g.getAttribute('style')) {
+        const cleaned = g.getAttribute('style')
+          .split(';')
+          .map((p) => p.trim())
+          .filter((p) => p && !/^(fill|stroke|stroke-width|fill-opacity|stroke-opacity|opacity|stroke-dasharray)\s*:/i.test(p))
+          .join('; ');
+        if (cleaned) g.setAttribute('style', cleaned);
+        else g.removeAttribute('style');
+      }
+    });
+
     // Убеждаемся, что стили fill/stroke передаются единообразно с обёртки детали
     const shapes = SHAPE_TAGS.has(clone.tagName.toLowerCase())
       ? [clone]
@@ -371,28 +389,81 @@
 
     if (shapes.length === 0) return '';
 
-    shapes.forEach((sh) => {
-      // Удаляем inline-цвета только с основного контура, но сохраняем пунктирные разметки
-      const dash = sh.getAttribute('stroke-dasharray');
-      const sw = sh.getAttribute('stroke-width');
-      const origFill = (sh.getAttribute('fill') || '').toLowerCase();
-      if (dash || (origFill === 'none' && sh.tagName.toLowerCase() === 'line')) {
+    // Находим самую крупную фигуру внутри детали — она всегда считается основной заливаемой формой
+    const liveShapes = SHAPE_TAGS.has(el.tagName.toLowerCase())
+      ? [el]
+      : Array.from(el.querySelectorAll('path,polygon,polyline,ellipse,circle,rect,line')).filter((s) => {
+        if (isInsideSkipTag(s, el)) return false;
+        if (isElementHidden(s, el)) return false;
+        const idCls = `${s.getAttribute('id') || ''} ${s.getAttribute('class') || ''}`;
+        return !IGNORE_CHILD_RE.test(idCls);
+      });
+
+    let largestIdx = 0;
+    let maxArea = -1;
+    shapes.forEach((sh, i) => {
+      if (sh.tagName.toLowerCase() === 'line') return;
+      const liveSh = liveShapes[i];
+      if (!liveSh) return;
+      try {
+        const bb = liveSh.getBBox();
+        const area = bb ? bb.width * bb.height : 0;
+        if (area > maxArea) {
+          maxArea = area;
+          largestIdx = i;
+        }
+      } catch {
+        // пропускаем ошибки getBBox у невидимых примитивов
+      }
+    });
+
+    const isRealDash = (val) => {
+      if (!val) return false;
+      const norm = String(val).trim().toLowerCase();
+      if (!norm || norm === 'none') return false;
+      const nums = norm.split(/[\s,]+/).map(parseFloat).filter(Number.isFinite);
+      return nums.some((n) => n > 0.01);
+    };
+
+    const getStyleProp = (elNode, propName) => {
+      const styleStr = elNode.getAttribute('style') || '';
+      const re = new RegExp(`(?:^|;)\\s*${propName}\\s*:\\s*([^;]+)`, 'i');
+      const m = styleStr.match(re);
+      return m ? m[1].trim() : '';
+    };
+
+    shapes.forEach((sh, idx) => {
+      const attrDash = sh.getAttribute('stroke-dasharray');
+      const styleDash = getStyleProp(sh, 'stroke-dasharray');
+      const rawDash = attrDash || styleDash;
+      const hasRealDash = isRealDash(rawDash);
+      const sw = sh.getAttribute('stroke-width') || getStyleProp(sh, 'stroke-width');
+      const origFill = (sh.getAttribute('fill') || getStyleProp(sh, 'fill') || '').toLowerCase();
+      const isLineTag = sh.tagName.toLowerCase() === 'line';
+      const isPrimaryShape = shapes.length === 1 || idx === largestIdx;
+
+      if (!isPrimaryShape && (hasRealDash || (origFill === 'none' && isLineTag))) {
         sh.setAttribute('data-role', 'guide');
         sh.setAttribute('fill', 'none');
-        if (!dash) sh.setAttribute('stroke-dasharray', '1.8,1.2');
+        sh.setAttribute('stroke-dasharray', hasRealDash ? rawDash : '1.8,1.2');
         sh.removeAttribute('stroke');
         sh.setAttribute('stroke-width', sw || '0.35');
-      } else {
-        sh.removeAttribute('fill');
-        sh.removeAttribute('stroke');
-        sh.removeAttribute('stroke-width');
-        sh.removeAttribute('fill-opacity');
-        sh.removeAttribute('stroke-opacity');
         if (sh.getAttribute('style')) {
           const cleaned = sh.getAttribute('style')
             .split(';')
             .map((p) => p.trim())
-            .filter((p) => p && !/^(fill|stroke|stroke-width|fill-opacity|stroke-opacity)\s*:/i.test(p))
+            .filter((p) => p && !/^(fill|stroke|stroke-width|fill-opacity|stroke-opacity|opacity|stroke-dasharray)\s*:/i.test(p))
+            .join('; ');
+          if (cleaned) sh.setAttribute('style', cleaned);
+          else sh.removeAttribute('style');
+        }
+      } else {
+        paintAttrs.forEach((a) => sh.removeAttribute(a));
+        if (sh.getAttribute('style')) {
+          const cleaned = sh.getAttribute('style')
+            .split(';')
+            .map((p) => p.trim())
+            .filter((p) => p && !/^(fill|stroke|stroke-width|fill-opacity|stroke-opacity|opacity|stroke-dasharray)\s*:/i.test(p))
             .join('; ');
           if (cleaned) sh.setAttribute('style', cleaned);
           else sh.removeAttribute('style');
@@ -985,7 +1056,7 @@
         sh.setAttribute('stroke-width', isSelected ? '0.85' : '0.6');
       } else {
         sh.setAttribute('fill', partColor);
-        sh.setAttribute('fill-opacity', '0.94');
+        sh.setAttribute('fill-opacity', '1');
         sh.setAttribute('stroke', isSelected ? '#3b76a8' : '#3b2f2f');
         sh.setAttribute('stroke-width', isSelected ? '0.65' : '0.45');
       }
@@ -1094,6 +1165,7 @@
       $('no-selection-msg').hidden = false;
       $('selection-controls').hidden = true;
       $('sel-size-pill').textContent = '—';
+      if ($('sel-layer-badge')) $('sel-layer-badge').textContent = 'Слой —';
       return;
     }
 
@@ -1113,9 +1185,28 @@
     $('sel-rot-range').value = String(normAngle(inst.rotation_deg));
     $('sel-rot-num').value = String(normAngle(inst.rotation_deg));
 
+    // Отображение текущего слоя (1 — самый верхний/передний план)
+    const sortedTopDown = [...state.assembly].sort((a, b) => b.zIndex - a.zIndex);
+    const posTopDown = sortedTopDown.findIndex((a) => a.uid === inst.uid);
+    const total = sortedTopDown.length;
+    const isTop = posTopDown === 0;
+    const isBottom = posTopDown === total - 1;
+    if ($('sel-layer-badge')) {
+      let label = `Слой ${posTopDown + 1} из ${total}`;
+      if (total > 1 && isTop) label += ' (сверху)';
+      else if (total > 1 && isBottom) label += ' (внизу)';
+      $('sel-layer-badge').textContent = label;
+    }
+    $('btn-layer-front').disabled = total <= 1 || isTop;
+    $('btn-layer-up').disabled = total <= 1 || isTop;
+    $('btn-layer-down').disabled = total <= 1 || isBottom;
+    $('btn-layer-back').disabled = total <= 1 || isBottom;
+
     $('btn-sel-delete-copy').hidden = !inst.isDuplicate;
     $('sel-color-input').value = /^#[0-9a-f]{6}$/i.test(part.color) ? part.color : '#cbd2d9';
   }
+
+  let draggedLayerUid = null;
 
   function renderPartsList() {
     const list = $('parts-list');
@@ -1132,6 +1223,12 @@
       const row = document.createElement('div');
       row.className = `part-row${inst.uid === state.selectedUid ? ' selected' : ''}${!inst.visible ? ' hidden-part' : ''}`;
       row.dataset.uid = inst.uid;
+      row.draggable = true;
+
+      const handle = document.createElement('span');
+      handle.className = 'part-drag-handle';
+      handle.title = 'Перетащите выше или ниже, чтобы изменить слой';
+      handle.textContent = '⋮⋮';
 
       const dot = document.createElement('span');
       dot.className = 'part-color-dot';
@@ -1167,6 +1264,7 @@
       upBtn.textContent = '↑';
       upBtn.addEventListener('click', (e) => {
         e.stopPropagation();
+        state.selectedUid = inst.uid;
         moveLayer(inst.uid, 'up');
       });
 
@@ -1177,6 +1275,7 @@
       downBtn.textContent = '↓';
       downBtn.addEventListener('click', (e) => {
         e.stopPropagation();
+        state.selectedUid = inst.uid;
         moveLayer(inst.uid, 'down');
       });
 
@@ -1194,6 +1293,7 @@
       acts.appendChild(downBtn);
       acts.appendChild(eyeBtn);
 
+      row.appendChild(handle);
       row.appendChild(dot);
       row.appendChild(info);
       row.appendChild(acts);
@@ -1205,8 +1305,86 @@
         renderPartsList();
       });
 
+      row.addEventListener('dragstart', (e) => {
+        draggedLayerUid = inst.uid;
+        row.classList.add('dragging');
+        if (e.dataTransfer) {
+          e.dataTransfer.effectAllowed = 'move';
+          e.dataTransfer.setData('text/plain', inst.uid);
+        }
+      });
+
+      row.addEventListener('dragover', (e) => {
+        if (!draggedLayerUid || draggedLayerUid === inst.uid) return;
+        e.preventDefault();
+        const rect = row.getBoundingClientRect();
+        const placeAbove = e.clientY < rect.top + rect.height / 2;
+        row.classList.toggle('drag-over-top', placeAbove);
+        row.classList.toggle('drag-over-bottom', !placeAbove);
+      });
+
+      row.addEventListener('dragleave', () => {
+        row.classList.remove('drag-over-top', 'drag-over-bottom');
+      });
+
+      row.addEventListener('drop', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const srcUid = draggedLayerUid || (e.dataTransfer && e.dataTransfer.getData('text/plain'));
+        row.classList.remove('drag-over-top', 'drag-over-bottom');
+        if (!srcUid || srcUid === inst.uid) return;
+        const rect = row.getBoundingClientRect();
+        const placeAbove = e.clientY < rect.top + rect.height / 2;
+        placeLayerRelative(srcUid, inst.uid, placeAbove);
+      });
+
+      row.addEventListener('dragend', () => {
+        draggedLayerUid = null;
+        row.classList.remove('dragging');
+        list.querySelectorAll('.part-row').forEach((r) => {
+          r.classList.remove('drag-over-top', 'drag-over-bottom', 'dragging');
+        });
+      });
+
       list.appendChild(row);
     }
+  }
+
+  function itemsOverlapInAssembly(a, b) {
+    if (!a.visible || !b.visible) return false;
+    const pa = getPartById(a.partId);
+    const pb = getPartById(b.partId);
+    if (!pa || !pb) return false;
+    const da = getPartDimsMm(pa);
+    const db = getPartDimsMm(pb);
+    const ea = getRotatedHalfExtents(da.w, da.h, a.rotation_deg);
+    const eb = getRotatedHalfExtents(db.w, db.h, b.rotation_deg);
+    return !(
+      a.cx_mm + ea.hw <= b.cx_mm - eb.hw ||
+      a.cx_mm - ea.hw >= b.cx_mm + eb.hw ||
+      a.cy_mm + ea.hh <= b.cy_mm - eb.hh ||
+      a.cy_mm - ea.hh >= b.cy_mm + eb.hh
+    );
+  }
+
+  function placeLayerRelative(srcUid, targetUid, placeAboveInUi) {
+    normalizeZIndices();
+    // В UI сверху находится наибольший zIndex, поэтому используем порядок bottom->top
+    const sorted = [...state.assembly].sort((a, b) => a.zIndex - b.zIndex);
+    const srcIdx = sorted.findIndex((a) => a.uid === srcUid);
+    if (srcIdx === -1) return;
+    const [item] = sorted.splice(srcIdx, 1);
+    const targetIdx = sorted.findIndex((a) => a.uid === targetUid);
+    if (targetIdx === -1) return;
+    // В порядке bottom->top "выше" означает индекс targetIdx + 1, "ниже" — targetIdx
+    sorted.splice(placeAboveInUi ? targetIdx + 1 : targetIdx, 0, item);
+    sorted.forEach((it, i) => {
+      it.zIndex = i;
+    });
+    state.selectedUid = srcUid;
+    renderAssemblyParts();
+    renderSelectionPanel();
+    renderPartsList();
   }
 
   function moveLayer(uid, direction) {
@@ -1214,11 +1392,50 @@
     const sorted = [...state.assembly].sort((a, b) => a.zIndex - b.zIndex);
     const idx = sorted.findIndex((a) => a.uid === uid);
     if (idx === -1) return;
+    const cur = sorted[idx];
 
     if (direction === 'up' && idx < sorted.length - 1) {
-      [sorted[idx], sorted[idx + 1]] = [sorted[idx + 1], sorted[idx]];
+      // Сначала ищем ближайшую перекрывающуюся видимую деталь выше
+      let targetIdx = -1;
+      for (let i = idx + 1; i < sorted.length; i++) {
+        if (itemsOverlapInAssembly(cur, sorted[i])) {
+          targetIdx = i;
+          break;
+        }
+      }
+      // Если перекрывающихся выше нет — ближайшую видимую выше, иначе +1
+      if (targetIdx === -1) {
+        for (let i = idx + 1; i < sorted.length; i++) {
+          if (sorted[i].visible) {
+            targetIdx = i;
+            break;
+          }
+        }
+      }
+      if (targetIdx === -1) targetIdx = idx + 1;
+      const [item] = sorted.splice(idx, 1);
+      sorted.splice(targetIdx, 0, item);
     } else if (direction === 'down' && idx > 0) {
-      [sorted[idx], sorted[idx - 1]] = [sorted[idx - 1], sorted[idx]];
+      // Сначала ищем ближайшую перекрывающуюся видимую деталь ниже
+      let targetIdx = -1;
+      for (let i = idx - 1; i >= 0; i--) {
+        if (itemsOverlapInAssembly(cur, sorted[i])) {
+          targetIdx = i;
+          break;
+        }
+      }
+      // Если перекрывающихся ниже нет — ближайшую видимую ниже, иначе -1
+      if (targetIdx === -1) {
+        for (let i = idx - 1; i >= 0; i--) {
+          if (sorted[i].visible) {
+            targetIdx = i;
+            break;
+          }
+        }
+      }
+      if (targetIdx === -1) targetIdx = idx - 1;
+      const [item] = sorted.splice(idx, 1);
+      sorted.splice(targetIdx, 0, item);
     } else if (direction === 'front') {
       const [item] = sorted.splice(idx, 1);
       sorted.push(item);
@@ -1230,6 +1447,7 @@
       item.zIndex = i;
     });
     renderAssemblyParts();
+    renderSelectionPanel();
     renderPartsList();
   }
 

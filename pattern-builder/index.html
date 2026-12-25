@@ -16,7 +16,7 @@
         <div class="brand-text">
           <div class="brand-title">
             Конструктор выкроек
-            <span class="version-badge" id="app-version">v1.0.0</span>
+            <span class="version-badge" id="app-version">v1.0.1</span>
           </div>
           <div class="brand-sub">CraftyNook Home • Сборка и раскладка A4 1:1</div>
         </div>
@@ -192,7 +192,10 @@
             </div>
 
             <div class="field-row">
-              <label>Порядок слоёв</label>
+              <div class="field-label-line">
+                <label>Порядок слоёв</label>
+                <span class="field-subnote" id="sel-layer-badge">Слой —</span>
+              </div>
               <div class="btn-grid-4">
                 <button class="btn btn-xs" type="button" id="btn-layer-front" title="На самый передний план">⤒ Перед</button>
                 <button class="btn btn-xs" type="button" id="btn-layer-up" title="На один слой выше">↑ Выше</button>
@@ -216,7 +219,7 @@
             <h3 class="card-title">Детали на холсте</h3>
             <span class="count-badge" id="parts-count-badge">0</span>
           </div>
-          <div class="parts-list-hint">Сверху — передний план. Глазик скрывает деталь и убирает её с листа A4.</div>
+          <div class="parts-list-hint">Сверху — передний план. Перетаскивайте строки или жмите ↑↓ для смены слоя.</div>
           <div class="parts-list" id="parts-list"></div>
         </div>
       </aside>

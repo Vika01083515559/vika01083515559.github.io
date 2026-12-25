@@ -781,6 +781,32 @@ html, body {
   opacity: 0.5;
 }
 
+.part-row.dragging {
+  opacity: 0.4;
+}
+
+.part-row.drag-over-top {
+  box-shadow: inset 0 2.5px 0 var(--accent);
+}
+
+.part-row.drag-over-bottom {
+  box-shadow: inset 0 -2.5px 0 var(--accent);
+}
+
+.part-drag-handle {
+  color: #b0a395;
+  font-size: 12px;
+  line-height: 1;
+  cursor: grab;
+  user-select: none;
+  flex-shrink: 0;
+  padding: 0 1px;
+}
+
+.part-drag-handle:active {
+  cursor: grabbing;
+}
+
 .part-color-dot {
   width: 12px;
   height: 12px;
