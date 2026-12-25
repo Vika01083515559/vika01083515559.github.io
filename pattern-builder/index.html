@@ -16,7 +16,7 @@
         <div class="brand-text">
           <div class="brand-title">
             Конструктор выкроек
-            <span class="version-badge" id="app-version">v1.0.2</span>
+            <span class="version-badge" id="app-version">v1.0.3</span>
           </div>
           <div class="brand-sub">CraftyNook Home • Сборка и раскладка A4 1:1</div>
         </div>
@@ -86,60 +86,131 @@
             <button class="btn btn-sm btn-toggle" type="button" id="btn-assemble-toggle" aria-pressed="false" title="Плавно сдвинуть детали к центру или раздвинуть в стороны">
               ⤡ Разобрать
             </button>
+            <button class="btn btn-sm btn-toggle" type="button" id="btn-ref-panel" aria-pressed="false" title="Показать фото-оригинал рядом со сборкой">
+              🖼 Оригинал рядом
+            </button>
           </div>
         </div>
 
-        <!-- Полноэкранный интерактивный SVG-холст -->
-        <div class="canvas-viewport" id="assembly-viewport">
-          <svg id="assembly-svg" xmlns="http://www.w3.org/2000/svg" aria-label="Холст сборки выкройки">
-            <defs id="assembly-defs">
-              <pattern id="grid-10mm" width="10" height="10" patternUnits="userSpaceOnUse">
-                <path d="M 10 0 L 0 0 0 10" fill="none" stroke="#ded6c9" stroke-width="0.35" vector-effect="non-scaling-stroke"/>
-              </pattern>
-              <pattern id="grid-5mm" width="5" height="5" patternUnits="userSpaceOnUse">
-                <path d="M 5 0 L 0 0 0 5" fill="none" stroke="#ece6dc" stroke-width="0.25" vector-effect="non-scaling-stroke"/>
-              </pattern>
-            </defs>
-            <g id="assembly-grid-layer"></g>
-            <g id="assembly-parts-layer"></g>
-            <g id="assembly-selection-layer"></g>
-          </svg>
+        <div class="assembly-workspace">
+          <!-- Левая панель фото-оригинала -->
+          <aside class="ref-pane" id="ref-pane" aria-label="Фото-оригинал для сравнения" hidden>
+            <div class="ref-pane-header">
+              <span class="ref-pane-title" id="ref-pane-title">Фото-оригинал</span>
+              <button class="btn btn-xs btn-icon" type="button" id="btn-ref-close" title="Скрыть панель">✕</button>
+            </div>
 
-          <!-- Стартовый экран -->
-          <div class="empty-overlay" id="empty-overlay">
-            <div class="empty-card">
-              <div class="empty-icon" aria-hidden="true">🐘</div>
-              <h2>Загрузите SVG-выкройку для разбора</h2>
-              <p>
-                Конструктор автоматически извлечёт каждую деталь отдельно (группы <code>&lt;g id="part-..."&gt;</code>
-                или крупные контуры из стороннего SVG), определит реальные размеры в миллиметрах и уберёт фон,
-                подписи и контрольный квадрат.
-              </p>
-              <div class="empty-actions">
-                <button class="btn btn-primary" type="button" id="empty-btn-elephant">🐘 Загрузить слонёнка (felt-elephant-pattern-a4.svg)</button>
-                <button class="btn" type="button" id="empty-btn-upload">📂 Выбрать любой SVG</button>
-                <button class="btn btn-ghost" type="button" id="empty-btn-demo">✨ Загрузить тестовый набор (демо)</button>
+            <div class="ref-pane-tools">
+              <button class="btn btn-xs btn-primary" type="button" id="btn-ref-upload" title="Загрузить фото-оригинал (JPG, PNG, WebP)">📂 Фото</button>
+              <input type="file" id="input-ref-photo" accept="image/jpeg,image/png,image/webp,image/*" hidden>
+              <div class="zoom-stepper" role="group" aria-label="Масштаб фото">
+                <button class="btn btn-xs btn-icon" type="button" id="btn-ref-zoom-out" title="Уменьшить фото">−</button>
+                <span class="zoom-readout" id="ref-zoom-readout">100%</span>
+                <button class="btn btn-xs btn-icon" type="button" id="btn-ref-zoom-in" title="Увеличить фото">+</button>
               </div>
-              <div class="empty-hint">
-                Можно также просто перетащить любой файл <strong>.svg</strong> прямо на это окно.
+              <button class="btn btn-xs btn-icon" type="button" id="btn-ref-fit" title="Сбросить масштаб фото">⌖</button>
+              <button class="btn btn-xs btn-icon btn-danger-outline" type="button" id="btn-ref-clear" title="Убрать фото" hidden>🗑</button>
+            </div>
+
+            <div class="ref-viewer" id="ref-viewer">
+              <div class="ref-empty" id="ref-empty">
+                <div class="ref-empty-icon" aria-hidden="true">🖼</div>
+                <button class="btn btn-sm btn-primary" type="button" id="btn-ref-empty-upload">📂 Выбрать фото (JPG/PNG/WebP)</button>
+                <div class="ref-empty-hint">
+                  Или перетащите картинку сюда,<br>либо вставьте из буфера (<strong>Ctrl+V</strong>).
+                </div>
+              </div>
+              <img id="ref-img" alt="Фото-оригинал" hidden draggable="false">
+            </div>
+
+            <div class="ref-underlay-box" id="ref-underlay-box" hidden>
+              <label class="checkbox-row">
+                <input type="checkbox" id="chk-ref-underlay">
+                <span>Подложить полупрозрачно под сборку</span>
+              </label>
+              <div class="ref-underlay-controls" id="ref-underlay-controls" hidden>
+                <div class="field-row">
+                  <div class="field-label-line">
+                    <label for="ref-underlay-opacity">Прозрачность фото</label>
+                    <span class="field-subnote" id="ref-underlay-opacity-val">35%</span>
+                  </div>
+                  <input type="range" id="ref-underlay-opacity" min="10" max="80" step="1" value="35">
+                </div>
+                <div class="field-row">
+                  <div class="field-label-line">
+                    <label for="ref-underlay-scale">Масштаб фото</label>
+                    <span class="field-subnote" id="ref-underlay-scale-val">100%</span>
+                  </div>
+                  <input type="range" id="ref-underlay-scale" min="20" max="250" step="1" value="100">
+                </div>
+                <div class="ref-underlay-actions">
+                  <button class="btn btn-xs btn-toggle" type="button" id="btn-ref-move-underlay" aria-pressed="false" title="Перемещать фото-подложку мышкой на холсте сборки">
+                    ✋ Двигать фото на холсте
+                  </button>
+                  <button class="btn btn-xs" type="button" id="btn-ref-center-underlay" title="Отцентрировать фото по видимым деталям">
+                    ⌖ По сборке
+                  </button>
+                </div>
               </div>
             </div>
-          </div>
+          </aside>
 
-          <div class="canvas-layer-bar" id="canvas-layer-bar" hidden>
-            <span class="quick-layer-info" id="quick-layer-info">—</span>
-            <button class="btn btn-xs" type="button" id="quick-layer-front" title="Поставить поверх всех деталей">⤒ Наверх</button>
-            <button class="btn btn-xs" type="button" id="quick-layer-up" title="На слой выше">↑ Выше</button>
-            <button class="btn btn-xs" type="button" id="quick-layer-down" title="На слой ниже">↓ Ниже</button>
-            <button class="btn btn-xs" type="button" id="quick-layer-back" title="Убрать под все детали">⤓ Вниз</button>
-          </div>
+          <!-- Разделитель ширины панели -->
+          <div class="ref-resizer" id="ref-resizer" title="Потяните, чтобы изменить ширину панели" hidden></div>
 
-          <div class="canvas-hint" id="assembly-hint">
-            Колёсико — зум • Перетаскивание фона — сдвиг • Ручка сверху — поворот (Shift: шаг 15°) • Стрелки — сдвиг 1 мм
-          </div>
+          <!-- Полноэкранный интерактивный SVG-холст -->
+          <div class="canvas-viewport" id="assembly-viewport">
+            <svg id="assembly-svg" xmlns="http://www.w3.org/2000/svg" aria-label="Холст сборки выкройки">
+              <defs id="assembly-defs">
+                <pattern id="grid-10mm" width="10" height="10" patternUnits="userSpaceOnUse">
+                  <path d="M 10 0 L 0 0 0 10" fill="none" stroke="#ded6c9" stroke-width="0.35" vector-effect="non-scaling-stroke"/>
+                </pattern>
+                <pattern id="grid-5mm" width="5" height="5" patternUnits="userSpaceOnUse">
+                  <path d="M 5 0 L 0 0 0 5" fill="none" stroke="#ece6dc" stroke-width="0.25" vector-effect="non-scaling-stroke"/>
+                </pattern>
+              </defs>
+              <g id="assembly-grid-layer"></g>
+              <g id="assembly-ref-layer"></g>
+              <g id="assembly-parts-layer"></g>
+              <g id="assembly-selection-layer"></g>
+            </svg>
 
-          <div class="drop-banner" id="drop-banner" hidden>
-            Отпустите SVG-файл, чтобы разобрать его на детали
+            <!-- Стартовый экран -->
+            <div class="empty-overlay" id="empty-overlay">
+              <div class="empty-card">
+                <div class="empty-icon" aria-hidden="true">🐘</div>
+                <h2>Загрузите SVG-выкройку для разбора</h2>
+                <p>
+                  Конструктор автоматически извлечёт каждую деталь отдельно (группы <code>&lt;g id="part-..."&gt;</code>
+                  или крупные контуры из стороннего SVG), определит реальные размеры в миллиметрах и уберёт фон,
+                  подписи и контрольный квадрат.
+                </p>
+                <div class="empty-actions">
+                  <button class="btn btn-primary" type="button" id="empty-btn-elephant">🐘 Загрузить слонёнка (felt-elephant-pattern-a4.svg)</button>
+                  <button class="btn" type="button" id="empty-btn-upload">📂 Выбрать любой SVG</button>
+                  <button class="btn btn-ghost" type="button" id="empty-btn-demo">✨ Загрузить тестовый набор (демо)</button>
+                </div>
+                <div class="empty-hint">
+                  Можно также просто перетащить любой файл <strong>.svg</strong> прямо на это окно.
+                </div>
+              </div>
+            </div>
+
+            <div class="canvas-layer-bar" id="canvas-layer-bar" hidden>
+              <span class="quick-layer-info" id="quick-layer-info">—</span>
+              <button class="btn btn-xs" type="button" id="quick-layer-front" title="Поставить поверх всех деталей">⤒ Наверх</button>
+              <button class="btn btn-xs" type="button" id="quick-layer-up" title="На слой выше">↑ Выше</button>
+              <button class="btn btn-xs" type="button" id="quick-layer-down" title="На слой ниже">↓ Ниже</button>
+              <button class="btn btn-xs" type="button" id="quick-layer-back" title="Убрать под все детали">⤓ Вниз</button>
+            </div>
+
+            <div class="canvas-hint" id="assembly-hint">
+              Колёсико — зум • Перетаскивание фона — сдвиг • Ручка сверху — поворот (Shift: шаг 15°) • Стрелки — сдвиг 1 мм
+            </div>
+
+            <div class="drop-banner" id="drop-banner" hidden>
+              Отпустите SVG-выкройку или фото-оригинал (JPG/PNG/WebP)
+            </div>
           </div>
         </div>
       </div>

@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const APP_VERSION = '1.0.2';
+  const APP_VERSION = '1.0.3';
   const A4_W = 210;
   const A4_H = 297;
   const SAFE_MARGIN = 12;
@@ -71,6 +71,24 @@
       cx: 100,
       cy: 100,
       pxPerMm: 3.0
+    },
+    ref: {
+      open: false,
+      paneWidth: 320,
+      dataUrl: null,
+      fileName: '',
+      naturalW: 0,
+      naturalH: 0,
+      zoom: 1.0,
+      panX: 0,
+      panY: 0,
+      underlay: false,
+      underlayOpacity: 0.35,
+      underlayScale: 1.0,
+      underlayCx_mm: 105,
+      underlayCy_mm: 120,
+      underlayBaseW_mm: 120,
+      moveUnderlayMode: false
     },
     sheetZoom: 1.0,
     uidCounter: 1,
@@ -1701,6 +1719,17 @@
     vp.addEventListener('pointerdown', (e) => {
       if (e.button !== 0 && e.button !== 1) return;
       if (e.target.closest('.empty-overlay')) return;
+      if (state.ref.moveUnderlayMode && state.ref.dataUrl && state.ref.underlay && e.button === 0) {
+        dragState = {
+          type: 'ref-underlay-move',
+          startPt: screenToWorldMm(e.clientX, e.clientY),
+          origCx: state.ref.underlayCx_mm,
+          origCy: state.ref.underlayCy_mm,
+          pointerId: e.pointerId
+        };
+        vp.setPointerCapture(e.pointerId);
+        return;
+      }
       // Панорамирование фона
       dragState = {
         type: 'pan',
@@ -1716,7 +1745,12 @@
 
     vp.addEventListener('pointermove', (e) => {
       if (!dragState) return;
-      if (dragState.type === 'pan') {
+      if (dragState.type === 'ref-underlay-move') {
+        const pt = screenToWorldMm(e.clientX, e.clientY);
+        state.ref.underlayCx_mm = round(dragState.origCx + (pt.x - dragState.startPt.x), 2);
+        state.ref.underlayCy_mm = round(dragState.origCy + (pt.y - dragState.startPt.y), 2);
+        renderAssemblyRefUnderlay();
+      } else if (dragState.type === 'pan') {
         const dx = (e.clientX - dragState.startX) / state.view.pxPerMm;
         const dy = (e.clientY - dragState.startY) / state.view.pxPerMm;
         state.view.cx = dragState.origCx - dx;
@@ -2304,11 +2338,291 @@
     }
   }
 
+  // =========================================================
+  // ФОТО-ОРИГИНАЛ РЯДОМ И ПОЛУПРОЗРАЧНАЯ ПОДЛОЖКА
+  // =========================================================
+
+  function isImageFile(file) {
+    if (!file) return false;
+    if (file.type && /^image\/(jpeg|png|webp|gif|bmp)$/i.test(file.type)) return true;
+    return /\.(jpe?g|png|webp|gif|bmp)$/i.test(file.name || '');
+  }
+
+  function centerRefUnderlayOnAssembly() {
+    const b = getAssemblyBoundsMm();
+    if (b) {
+      state.ref.underlayCx_mm = round(b.cx, 2);
+      state.ref.underlayCy_mm = round(b.cy, 2);
+      const ratio = state.ref.naturalW > 0 ? state.ref.naturalH / state.ref.naturalW : 1;
+      // Подбираем комфортный базовый размер фото по высоте сборки
+      const targetH = Math.max(b.h * 1.05, 80);
+      state.ref.underlayBaseW_mm = round(targetH / Math.max(ratio, 0.2), 2);
+    } else {
+      state.ref.underlayCx_mm = 105;
+      state.ref.underlayCy_mm = 120;
+      state.ref.underlayBaseW_mm = 120;
+    }
+    renderAssemblyRefUnderlay();
+  }
+
+  function fitRefViewer() {
+    state.ref.zoom = 1.0;
+    state.ref.panX = 0;
+    state.ref.panY = 0;
+    renderRefPane();
+  }
+
+  function loadReferenceImage(file) {
+    if (!isImageFile(file)) {
+      showToast('Выберите картинку формата JPG, PNG или WebP.', 'error');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const dataUrl = String(reader.result);
+      const img = new Image();
+      img.onload = () => {
+        state.ref.dataUrl = dataUrl;
+        state.ref.fileName = file.name || 'Фото-оригинал';
+        state.ref.naturalW = img.naturalWidth || 1;
+        state.ref.naturalH = img.naturalHeight || 1;
+        state.ref.open = true;
+        state.ref.zoom = 1.0;
+        state.ref.panX = 0;
+        state.ref.panY = 0;
+        centerRefUnderlayOnAssembly();
+        renderRefPane();
+        renderAssemblyRefUnderlay();
+        requestAnimationFrame(() => {
+          renderAssemblyGrid();
+          renderAssemblySelection();
+        });
+        showToast(`Фото-оригинал загружен: ${state.ref.fileName}`, 'success');
+      };
+      img.onerror = () => {
+        showToast('Не удалось открыть изображение.', 'error');
+      };
+      img.src = dataUrl;
+    };
+    reader.onerror = () => {
+      showToast('Не удалось прочитать файл изображения.', 'error');
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function clearReferenceImage() {
+    state.ref.dataUrl = null;
+    state.ref.fileName = '';
+    state.ref.naturalW = 0;
+    state.ref.naturalH = 0;
+    state.ref.zoom = 1.0;
+    state.ref.panX = 0;
+    state.ref.panY = 0;
+    state.ref.underlay = false;
+    state.ref.moveUnderlayMode = false;
+    const chk = $('chk-ref-underlay');
+    if (chk) chk.checked = false;
+    renderRefPane();
+    renderAssemblyRefUnderlay();
+    showToast('Фото-оригинал убран.', 'info', 2200);
+  }
+
+  function renderRefPane() {
+    const pane = $('ref-pane');
+    const resizer = $('ref-resizer');
+    const btnPanel = $('btn-ref-panel');
+    if (!pane || !resizer) return;
+
+    pane.hidden = !state.ref.open;
+    resizer.hidden = !state.ref.open;
+    pane.style.width = `${clamp(Math.round(state.ref.paneWidth), 210, 620)}px`;
+    if (btnPanel) btnPanel.setAttribute('aria-pressed', state.ref.open ? 'true' : 'false');
+
+    const hasImg = Boolean(state.ref.dataUrl);
+    $('ref-pane-title').textContent = hasImg ? state.ref.fileName : 'Фото-оригинал';
+    $('ref-empty').hidden = hasImg;
+    $('btn-ref-clear').hidden = !hasImg;
+    $('ref-underlay-box').hidden = !hasImg;
+
+    const imgEl = $('ref-img');
+    imgEl.hidden = !hasImg;
+    if (hasImg) {
+      if (imgEl.getAttribute('src') !== state.ref.dataUrl) {
+        imgEl.setAttribute('src', state.ref.dataUrl);
+      }
+      imgEl.style.transform = `translate(${state.ref.panX.toFixed(1)}px, ${state.ref.panY.toFixed(1)}px) scale(${state.ref.zoom.toFixed(3)})`;
+    } else {
+      imgEl.removeAttribute('src');
+    }
+    $('ref-zoom-readout').textContent = `${Math.round(state.ref.zoom * 100)}%`;
+
+    $('chk-ref-underlay').checked = state.ref.underlay;
+    $('ref-underlay-controls').hidden = !state.ref.underlay;
+    $('ref-underlay-opacity').value = String(Math.round(state.ref.underlayOpacity * 100));
+    $('ref-underlay-opacity-val').textContent = `${Math.round(state.ref.underlayOpacity * 100)}%`;
+    $('ref-underlay-scale').value = String(Math.round(state.ref.underlayScale * 100));
+    $('ref-underlay-scale-val').textContent = `${Math.round(state.ref.underlayScale * 100)}%`;
+
+    const moveBtn = $('btn-ref-move-underlay');
+    moveBtn.setAttribute('aria-pressed', state.ref.moveUnderlayMode ? 'true' : 'false');
+    $('assembly-viewport').classList.toggle('moving-underlay', Boolean(state.ref.moveUnderlayMode && state.ref.underlay && hasImg));
+  }
+
+  function renderAssemblyRefUnderlay() {
+    const layer = $('assembly-ref-layer');
+    if (!layer) return;
+    layer.innerHTML = '';
+    if (!state.ref.dataUrl || !state.ref.underlay) return;
+
+    const ratio = state.ref.naturalW > 0 ? state.ref.naturalH / state.ref.naturalW : 1;
+    const w = state.ref.underlayBaseW_mm * state.ref.underlayScale;
+    const h = w * ratio;
+    const x = state.ref.underlayCx_mm - w / 2;
+    const y = state.ref.underlayCy_mm - h / 2;
+
+    const imgNode = svgEl('image', {
+      x: x.toFixed(2),
+      y: y.toFixed(2),
+      width: w.toFixed(2),
+      height: h.toFixed(2),
+      opacity: state.ref.underlayOpacity.toFixed(2),
+      preserveAspectRatio: 'xMidYMid meet',
+      'pointer-events': 'none'
+    }, layer);
+    imgNode.setAttribute('href', state.ref.dataUrl);
+    imgNode.setAttributeNS(XLINK_NS, 'xlink:href', state.ref.dataUrl);
+
+    if (state.ref.moveUnderlayMode) {
+      svgEl('rect', {
+        x: x.toFixed(2),
+        y: y.toFixed(2),
+        width: w.toFixed(2),
+        height: h.toFixed(2),
+        fill: 'none',
+        stroke: '#3b76a8',
+        'stroke-width': 1.2,
+        'stroke-dasharray': '5,3',
+        'vector-effect': 'non-scaling-stroke',
+        'pointer-events': 'none'
+      }, layer);
+    }
+  }
+
+  function setupRefPaneEvents() {
+    const viewer = $('ref-viewer');
+    let refPan = null;
+
+    viewer.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 || !state.ref.dataUrl) return;
+      if (e.target.closest('button')) return;
+      refPan = {
+        startX: e.clientX,
+        startY: e.clientY,
+        origX: state.ref.panX,
+        origY: state.ref.panY
+      };
+      viewer.classList.add('panning');
+      viewer.setPointerCapture(e.pointerId);
+    });
+    viewer.addEventListener('pointermove', (e) => {
+      if (!refPan) return;
+      state.ref.panX = refPan.origX + (e.clientX - refPan.startX);
+      state.ref.panY = refPan.origY + (e.clientY - refPan.startY);
+      renderRefPane();
+    });
+    const endPan = () => {
+      if (!refPan) return;
+      refPan = null;
+      viewer.classList.remove('panning');
+    };
+    viewer.addEventListener('pointerup', endPan);
+    viewer.addEventListener('pointercancel', endPan);
+
+    viewer.addEventListener('wheel', (e) => {
+      if (!state.ref.dataUrl) return;
+      e.preventDefault();
+      const factor = e.deltaY < 0 ? 1.15 : 1 / 1.15;
+      state.ref.zoom = clamp(state.ref.zoom * factor, 0.25, 6.0);
+      renderRefPane();
+    }, { passive: false });
+
+    // Drag & Drop картинки прямо в панель фото-оригинала
+    const isRefFileDrag = (e) => !draggedLayerUid && e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files');
+    viewer.addEventListener('dragenter', (e) => {
+      if (!isRefFileDrag(e)) return;
+      e.preventDefault();
+      viewer.classList.add('drag-over');
+    });
+    viewer.addEventListener('dragover', (e) => {
+      if (!isRefFileDrag(e)) return;
+      e.preventDefault();
+    });
+    viewer.addEventListener('dragleave', (e) => {
+      if (!e.currentTarget.contains(e.relatedTarget)) {
+        viewer.classList.remove('drag-over');
+      }
+    });
+    viewer.addEventListener('drop', (e) => {
+      viewer.classList.remove('drag-over');
+      if (!isRefFileDrag(e)) return;
+      const f = e.dataTransfer?.files?.[0];
+      if (f && isImageFile(f)) {
+        e.preventDefault();
+        e.stopPropagation();
+        $('drop-banner').hidden = true;
+        loadReferenceImage(f);
+      }
+    });
+
+    // Перетаскивание разделителя ширины панели #ref-resizer
+    const resizer = $('ref-resizer');
+    let resizing = null;
+    resizer.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      resizing = { startX: e.clientX, origW: state.ref.paneWidth };
+      resizer.classList.add('resizing');
+      resizer.setPointerCapture(e.pointerId);
+    });
+    resizer.addEventListener('pointermove', (e) => {
+      if (!resizing) return;
+      state.ref.paneWidth = clamp(resizing.origW + (e.clientX - resizing.startX), 210, 620);
+      $('ref-pane').style.width = `${Math.round(state.ref.paneWidth)}px`;
+      renderAssemblyGrid();
+      renderAssemblySelection();
+    });
+    const endResize = () => {
+      if (!resizing) return;
+      resizing = null;
+      resizer.classList.remove('resizing');
+    };
+    resizer.addEventListener('pointerup', endResize);
+    resizer.addEventListener('pointercancel', endResize);
+
+    // Вставка картинки из буфера обмена (Ctrl+V)
+    window.addEventListener('paste', (e) => {
+      const items = e.clipboardData?.items;
+      if (!items) return;
+      for (const item of items) {
+        if (item.type && item.type.startsWith('image/')) {
+          const blob = item.getAsFile();
+          if (blob) {
+            e.preventDefault();
+            loadReferenceImage(new File([blob], 'pasted-image.png', { type: blob.type }));
+            return;
+          }
+        }
+      }
+    });
+  }
+
   function renderAll() {
     renderAssemblyGrid();
+    renderAssemblyRefUnderlay();
     renderAssemblyParts();
     renderSelectionPanel();
     renderPartsList();
+    renderRefPane();
     renderSheet();
   }
 
@@ -2327,6 +2641,7 @@
     } else {
       requestAnimationFrame(() => {
         renderAssemblyGrid();
+        renderAssemblyRefUnderlay();
         renderAssemblyParts();
       });
     }
@@ -2386,7 +2701,59 @@
       e.target.value = '';
     });
 
-    // Drag & Drop SVG прямо на окно (только для файлов, не для перетаскивания слоёв)
+    // Панель «Оригинал рядом» (фото-образец)
+    const toggleRefPane = (forceVal = null) => {
+      state.ref.open = forceVal === null ? !state.ref.open : Boolean(forceVal);
+      if (!state.ref.open) state.ref.moveUnderlayMode = false;
+      renderRefPane();
+      requestAnimationFrame(() => {
+        renderAssemblyGrid();
+        renderAssemblySelection();
+      });
+    };
+    $('btn-ref-panel').addEventListener('click', () => toggleRefPane());
+    $('btn-ref-close').addEventListener('click', () => toggleRefPane(false));
+    $('btn-ref-upload').addEventListener('click', () => $('input-ref-photo').click());
+    $('btn-ref-empty-upload').addEventListener('click', () => $('input-ref-photo').click());
+    $('input-ref-photo').addEventListener('change', (e) => {
+      const f = e.target.files?.[0];
+      if (f) loadReferenceImage(f);
+      e.target.value = '';
+    });
+    $('btn-ref-zoom-in').addEventListener('click', () => {
+      state.ref.zoom = clamp(state.ref.zoom * 1.2, 0.25, 6.0);
+      renderRefPane();
+    });
+    $('btn-ref-zoom-out').addEventListener('click', () => {
+      state.ref.zoom = clamp(state.ref.zoom / 1.2, 0.25, 6.0);
+      renderRefPane();
+    });
+    $('btn-ref-fit').addEventListener('click', fitRefViewer);
+    $('btn-ref-clear').addEventListener('click', clearReferenceImage);
+    $('chk-ref-underlay').addEventListener('change', (e) => {
+      state.ref.underlay = e.target.checked;
+      if (!state.ref.underlay) state.ref.moveUnderlayMode = false;
+      renderRefPane();
+      renderAssemblyRefUnderlay();
+    });
+    $('ref-underlay-opacity').addEventListener('input', (e) => {
+      state.ref.underlayOpacity = clamp(Number(e.target.value) || 35, 10, 80) / 100;
+      renderRefPane();
+      renderAssemblyRefUnderlay();
+    });
+    $('ref-underlay-scale').addEventListener('input', (e) => {
+      state.ref.underlayScale = clamp(Number(e.target.value) || 100, 20, 250) / 100;
+      renderRefPane();
+      renderAssemblyRefUnderlay();
+    });
+    $('btn-ref-move-underlay').addEventListener('click', () => {
+      state.ref.moveUnderlayMode = !state.ref.moveUnderlayMode;
+      renderRefPane();
+      renderAssemblyRefUnderlay();
+    });
+    $('btn-ref-center-underlay').addEventListener('click', centerRefUnderlayOnAssembly);
+
+    // Drag & Drop SVG или фото прямо на окно (только для файлов, не для перетаскивания слоёв)
     const dropBanner = $('drop-banner');
     let dragCounter = 0;
     const isFileDrag = (e) => !draggedLayerUid && e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files');
@@ -2418,6 +2785,7 @@
       const f = e.dataTransfer?.files?.[0];
       if (f) {
         if (/\.json$/i.test(f.name)) loadProjectJson(f);
+        else if (isImageFile(f)) loadReferenceImage(f);
         else handleSvgFile(f);
       }
     });
@@ -2653,6 +3021,17 @@
       partCount: state.parts.length,
       assemblyCount: state.assembly.length,
       uniqueVisibleCount: getUniqueVisibleParts().length,
+      ref: {
+        open: state.ref.open,
+        paneWidth: state.ref.paneWidth,
+        hasImage: Boolean(state.ref.dataUrl),
+        fileName: state.ref.fileName,
+        zoom: state.ref.zoom,
+        underlay: state.ref.underlay,
+        underlayOpacity: state.ref.underlayOpacity,
+        underlayScale: state.ref.underlayScale,
+        moveUnderlayMode: state.ref.moveUnderlayMode
+      },
       parts: state.parts.map((p) => ({
         id: p.id,
         name: p.name,
@@ -2671,6 +3050,7 @@
   function init() {
     initSwatches();
     bindUiEvents();
+    setupRefPaneEvents();
     setupAssemblyPointerEvents();
     setupSheetPointerEvents();
     renderAll();

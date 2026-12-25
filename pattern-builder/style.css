@@ -1021,10 +1021,184 @@ html, body {
   background: #2d6f4d;
 }
 
+/* Панель фото-оригинала рядом со сборкой */
+.assembly-workspace {
+  flex: 1;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.ref-pane {
+  width: 320px;
+  min-width: 210px;
+  max-width: 620px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.ref-pane-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.ref-pane-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ref-pane-tools {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.ref-pane-tools .zoom-readout {
+  min-width: 36px;
+  font-size: 11px;
+}
+
+.ref-viewer {
+  flex: 1;
+  min-height: 120px;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(45deg, #f3efe8 25%, transparent 25%),
+    linear-gradient(-45deg, #f3efe8 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #f3efe8 75%),
+    linear-gradient(-45deg, transparent 75%, #f3efe8 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+  background-color: #faf7f2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  touch-action: none;
+  cursor: grab;
+}
+
+.ref-viewer.panning {
+  cursor: grabbing;
+}
+
+.ref-viewer.drag-over {
+  outline: 2.5px dashed var(--accent);
+  outline-offset: -6px;
+  background-color: var(--accent-soft);
+}
+
+#ref-img {
+  max-width: 96%;
+  max-height: 96%;
+  object-fit: contain;
+  transform-origin: center center;
+  pointer-events: none;
+  box-shadow: 0 4px 16px rgba(44, 37, 32, 0.14);
+  border-radius: 4px;
+  background: #fff;
+}
+
+.ref-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 18px;
+  text-align: center;
+  color: var(--text-muted);
+  cursor: default;
+}
+
+.ref-empty-icon {
+  font-size: 32px;
+  opacity: 0.8;
+}
+
+.ref-empty-hint {
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.ref-underlay-box {
+  border-top: 1px solid var(--border);
+  background: var(--surface-alt);
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.ref-underlay-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ref-underlay-actions {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.ref-underlay-actions .btn {
+  flex: 1;
+}
+
+.ref-resizer {
+  width: 6px;
+  flex-shrink: 0;
+  cursor: col-resize;
+  background: var(--border);
+  position: relative;
+  transition: background 0.12s;
+}
+
+.ref-resizer:hover,
+.ref-resizer.resizing {
+  background: var(--accent);
+}
+
+.canvas-viewport.moving-underlay {
+  cursor: move;
+}
+
+.canvas-viewport.moving-underlay #assembly-parts-layer,
+.canvas-viewport.moving-underlay #assembly-selection-layer {
+  pointer-events: none;
+}
+
 /* Адаптивность */
 @media (max-width: 980px) {
   .tab-panel.active {
     flex-direction: column;
+  }
+  .ref-pane {
+    max-width: 45vw;
   }
   .sidebar {
     width: 100%;
