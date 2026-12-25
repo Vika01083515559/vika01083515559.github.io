@@ -16,7 +16,7 @@
         <div class="brand-text">
           <div class="brand-title">
             Конструктор выкроек
-            <span class="version-badge" id="app-version">v1.0.1</span>
+            <span class="version-badge" id="app-version">v1.0.2</span>
           </div>
           <div class="brand-sub">CraftyNook Home • Сборка и раскладка A4 1:1</div>
         </div>
@@ -124,6 +124,14 @@
                 Можно также просто перетащить любой файл <strong>.svg</strong> прямо на это окно.
               </div>
             </div>
+          </div>
+
+          <div class="canvas-layer-bar" id="canvas-layer-bar" hidden>
+            <span class="quick-layer-info" id="quick-layer-info">—</span>
+            <button class="btn btn-xs" type="button" id="quick-layer-front" title="Поставить поверх всех деталей">⤒ Наверх</button>
+            <button class="btn btn-xs" type="button" id="quick-layer-up" title="На слой выше">↑ Выше</button>
+            <button class="btn btn-xs" type="button" id="quick-layer-down" title="На слой ниже">↓ Ниже</button>
+            <button class="btn btn-xs" type="button" id="quick-layer-back" title="Убрать под все детали">⤓ Вниз</button>
           </div>
 
           <div class="canvas-hint" id="assembly-hint">

@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const APP_VERSION = '1.0.1';
+  const APP_VERSION = '1.0.2';
   const A4_W = 210;
   const A4_H = 297;
   const SAFE_MARGIN = 12;
@@ -1166,6 +1166,7 @@
       $('selection-controls').hidden = true;
       $('sel-size-pill').textContent = '—';
       if ($('sel-layer-badge')) $('sel-layer-badge').textContent = 'Слой —';
+      if ($('canvas-layer-bar')) $('canvas-layer-bar').hidden = true;
       return;
     }
 
@@ -1202,6 +1203,17 @@
     $('btn-layer-down').disabled = total <= 1 || isBottom;
     $('btn-layer-back').disabled = total <= 1 || isBottom;
 
+    // Синхронизация плавающей панели слоёв на холсте
+    const quickBar = $('canvas-layer-bar');
+    if (quickBar) {
+      quickBar.hidden = false;
+      $('quick-layer-info').textContent = `${part.name} • ${posTopDown + 1}/${total}`;
+      $('quick-layer-front').disabled = total <= 1 || isTop;
+      $('quick-layer-up').disabled = total <= 1 || isTop;
+      $('quick-layer-down').disabled = total <= 1 || isBottom;
+      $('quick-layer-back').disabled = total <= 1 || isBottom;
+    }
+
     $('btn-sel-delete-copy').hidden = !inst.isDuplicate;
     $('sel-color-input').value = /^#[0-9a-f]{6}$/i.test(part.color) ? part.color : '#cbd2d9';
   }
@@ -1215,9 +1227,9 @@
 
     // Сверху — передний план (максимальный zIndex)
     const sorted = [...state.assembly].sort((a, b) => b.zIndex - a.zIndex);
-    for (const inst of sorted) {
+    sorted.forEach((inst, layerIdx) => {
       const part = getPartById(inst.partId);
-      if (!part) continue;
+      if (!part) return;
       const { w, h } = getPartDimsMm(part);
 
       const row = document.createElement('div');
@@ -1229,6 +1241,11 @@
       handle.className = 'part-drag-handle';
       handle.title = 'Перетащите выше или ниже, чтобы изменить слой';
       handle.textContent = '⋮⋮';
+
+      const layerNum = document.createElement('span');
+      layerNum.className = 'part-layer-num';
+      layerNum.title = `Слой ${layerIdx + 1} из ${sorted.length} (1 — самый верхний)`;
+      layerNum.textContent = String(layerIdx + 1);
 
       const dot = document.createElement('span');
       dot.className = 'part-color-dot';
@@ -1257,11 +1274,24 @@
       const acts = document.createElement('div');
       acts.className = 'part-row-actions';
 
+      const frontBtn = document.createElement('button');
+      frontBtn.type = 'button';
+      frontBtn.className = 'row-icon-btn';
+      frontBtn.title = 'Поставить на самый передний план';
+      frontBtn.textContent = '⤒';
+      frontBtn.disabled = layerIdx === 0;
+      frontBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        state.selectedUid = inst.uid;
+        moveLayer(inst.uid, 'front');
+      });
+
       const upBtn = document.createElement('button');
       upBtn.type = 'button';
       upBtn.className = 'row-icon-btn';
       upBtn.title = 'Переместить выше по слоям';
       upBtn.textContent = '↑';
+      upBtn.disabled = layerIdx === 0;
       upBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         state.selectedUid = inst.uid;
@@ -1273,6 +1303,7 @@
       downBtn.className = 'row-icon-btn';
       downBtn.title = 'Переместить ниже по слоям';
       downBtn.textContent = '↓';
+      downBtn.disabled = layerIdx === sorted.length - 1;
       downBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         state.selectedUid = inst.uid;
@@ -1289,11 +1320,13 @@
         toggleVisibility(inst.uid);
       });
 
+      acts.appendChild(frontBtn);
       acts.appendChild(upBtn);
       acts.appendChild(downBtn);
       acts.appendChild(eyeBtn);
 
       row.appendChild(handle);
+      row.appendChild(layerNum);
       row.appendChild(dot);
       row.appendChild(info);
       row.appendChild(acts);
@@ -1347,6 +1380,26 @@
       });
 
       list.appendChild(row);
+    });
+  }
+
+  function showLayerToast(uid) {
+    const inst = getAssemblyItem(uid);
+    const part = inst ? getPartById(inst.partId) : null;
+    if (!inst || !part) return;
+    const box = $('toast-container');
+    if (box) {
+      box.querySelectorAll('.toast[data-layer-toast="1"]').forEach((el) => el.remove());
+    }
+    const sortedTopDown = [...state.assembly].sort((a, b) => b.zIndex - a.zIndex);
+    const pos = sortedTopDown.findIndex((a) => a.uid === uid) + 1;
+    const total = sortedTopDown.length;
+    let suffix = '';
+    if (total > 1 && pos === 1) suffix = ' (сверху)';
+    else if (total > 1 && pos === total) suffix = ' (внизу)';
+    showToast(`«${part.name}» — слой ${pos} из ${total}${suffix}`, 'info', 1600);
+    if (box && box.lastElementChild) {
+      box.lastElementChild.setAttribute('data-layer-toast', '1');
     }
   }
 
@@ -1359,11 +1412,12 @@
     const db = getPartDimsMm(pb);
     const ea = getRotatedHalfExtents(da.w, da.h, a.rotation_deg);
     const eb = getRotatedHalfExtents(db.w, db.h, b.rotation_deg);
+    const pad = 4; // допуск в мм для деталей, соприкасающихся на стыке
     return !(
-      a.cx_mm + ea.hw <= b.cx_mm - eb.hw ||
-      a.cx_mm - ea.hw >= b.cx_mm + eb.hw ||
-      a.cy_mm + ea.hh <= b.cy_mm - eb.hh ||
-      a.cy_mm - ea.hh >= b.cy_mm + eb.hh
+      a.cx_mm + ea.hw + pad <= b.cx_mm - eb.hw ||
+      a.cx_mm - ea.hw - pad >= b.cx_mm + eb.hw ||
+      a.cy_mm + ea.hh + pad <= b.cy_mm - eb.hh ||
+      a.cy_mm - ea.hh - pad >= b.cy_mm + eb.hh
     );
   }
 
@@ -1385,6 +1439,7 @@
     renderAssemblyParts();
     renderSelectionPanel();
     renderPartsList();
+    showLayerToast(srcUid);
   }
 
   function moveLayer(uid, direction) {
@@ -1449,6 +1504,7 @@
     renderAssemblyParts();
     renderSelectionPanel();
     renderPartsList();
+    showLayerToast(uid);
   }
 
   function toggleVisibility(uid) {
@@ -2330,21 +2386,32 @@
       e.target.value = '';
     });
 
-    // Drag & Drop SVG прямо на окно
+    // Drag & Drop SVG прямо на окно (только для файлов, не для перетаскивания слоёв)
     const dropBanner = $('drop-banner');
     let dragCounter = 0;
+    const isFileDrag = (e) => !draggedLayerUid && e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files');
     window.addEventListener('dragenter', (e) => {
+      if (!isFileDrag(e)) return;
       e.preventDefault();
       dragCounter++;
       dropBanner.hidden = false;
     });
-    window.addEventListener('dragover', (e) => e.preventDefault());
+    window.addEventListener('dragover', (e) => {
+      if (!isFileDrag(e)) return;
+      e.preventDefault();
+    });
     window.addEventListener('dragleave', (e) => {
+      if (!isFileDrag(e)) return;
       e.preventDefault();
       dragCounter = Math.max(0, dragCounter - 1);
       if (dragCounter === 0) dropBanner.hidden = true;
     });
     window.addEventListener('drop', (e) => {
+      if (!isFileDrag(e)) {
+        dragCounter = 0;
+        dropBanner.hidden = true;
+        return;
+      }
       e.preventDefault();
       dragCounter = 0;
       dropBanner.hidden = true;
@@ -2446,6 +2513,28 @@
     $('btn-layer-up').addEventListener('click', () => state.selectedUid && moveLayer(state.selectedUid, 'up'));
     $('btn-layer-down').addEventListener('click', () => state.selectedUid && moveLayer(state.selectedUid, 'down'));
     $('btn-layer-back').addEventListener('click', () => state.selectedUid && moveLayer(state.selectedUid, 'back'));
+
+    const quickLayerBar = $('canvas-layer-bar');
+    if (quickLayerBar) {
+      quickLayerBar.addEventListener('pointerdown', (e) => e.stopPropagation());
+      quickLayerBar.addEventListener('click', (e) => e.stopPropagation());
+      $('quick-layer-front').addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (state.selectedUid) moveLayer(state.selectedUid, 'front');
+      });
+      $('quick-layer-up').addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (state.selectedUid) moveLayer(state.selectedUid, 'up');
+      });
+      $('quick-layer-down').addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (state.selectedUid) moveLayer(state.selectedUid, 'down');
+      });
+      $('quick-layer-back').addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (state.selectedUid) moveLayer(state.selectedUid, 'back');
+      });
+    }
 
     $('sel-color-input').addEventListener('input', (e) => {
       const inst = getAssemblyItem(state.selectedUid);
