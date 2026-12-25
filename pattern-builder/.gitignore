@@ -1,0 +1,8 @@
+# Не коммитим пользовательские исходники и временные прогоны
+input/*
+!input/.gitkeep
+output/*
+!output/.gitkeep
+__pycache__/
+*.pyc
+.env

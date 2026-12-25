@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const APP_VERSION = '1.0.3';
+  const APP_VERSION = '1.1.0';
   const A4_W = 210;
   const A4_H = 297;
   const SAFE_MARGIN = 12;
@@ -2315,27 +2315,29 @@
   async function tryLoadElephantSvg(silent = false) {
     if (window.location.protocol === 'file:') {
       if (!silent) {
-        showToast('Файл открыт напрямую (file://) — браузер блокирует авточтение соседнего SVG. Выберите felt-elephant-pattern-a4.svg вручную или запускайте через Открыть_конструктор.bat.', 'info', 5500);
+        showToast('Файл открыт напрямую (file://) — браузер блокирует авточтение соседнего SVG. Выберите latest_pattern.svg вручную или запускайте через Открыть_конструктор.bat.', 'info', 5500);
         $('input-svg').click();
       }
       return false;
     }
-    try {
-      const resp = await fetch('./felt-elephant-pattern-a4.svg', { cache: 'no-store' });
-      if (!resp.ok) {
-        throw new Error(`HTTP ${resp.status}`);
+    const candidates = ['latest_pattern.svg', 'felt-elephant-pattern-a4.svg'];
+    for (const fname of candidates) {
+      try {
+        const resp = await fetch(`./${fname}`, { cache: 'no-store' });
+        if (!resp.ok) continue;
+        const text = await resp.text();
+        const parsed = parseSvgPattern(text, fname);
+        loadParsedPattern(parsed, fname);
+        return true;
+      } catch {
+        // пробуем следующий кандидат
       }
-      const text = await resp.text();
-      const parsed = parseSvgPattern(text, 'felt-elephant-pattern-a4.svg');
-      loadParsedPattern(parsed, 'felt-elephant-pattern-a4.svg');
-      return true;
-    } catch {
-      if (!silent) {
-        showToast('Файл felt-elephant-pattern-a4.svg не найден рядом с приложением. Выберите его вручную.', 'info', 4500);
-        $('input-svg').click();
-      }
-      return false;
     }
+    if (!silent) {
+      showToast('Файлы latest_pattern.svg и felt-elephant-pattern-a4.svg не найдены рядом с приложением. Выберите SVG вручную.', 'info', 4500);
+      $('input-svg').click();
+    }
+    return false;
   }
 
   // =========================================================
