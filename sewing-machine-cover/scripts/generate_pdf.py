@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generate two clean 1-page A4 printable PDF cutting sheets (RU and EN)
-for the CraftyNook Home Sewing Machine Cover with pockets, double ruffle, and side bows.
+for the CraftyNook Home Sewing Machine Cover with pockets, hemmed front ruffle, and side bows.
 The full 5-step sewing instructions stay on the website with a clickable link on the sheet.
 """
 
@@ -15,7 +15,7 @@ REPO_DIR = Path(__file__).resolve().parents[2]
 OUT_DIR = REPO_DIR / "sewing-machine-cover" / "patterns"
 OUT_PDF_RU = OUT_DIR / "sewing-machine-cover-guide-ru.pdf"
 OUT_PDF_EN = OUT_DIR / "sewing-machine-cover-guide-en.pdf"
-VERSION = "v1.0.2"
+VERSION = "v1.0.3"
 
 PRESETS = [
     ("S", 36, 27, 16),
@@ -26,10 +26,10 @@ PRESETS = [
 
 def calc_pieces(w: int, h: int, d: int):
     w_cut = w + 4
-    l_cut = 2 * h + d + 4
+    l_cut = 2 * h + d - 7 + 4
     p_h = max(15, min(21, round(h * 0.5) + 2))
     r_len = round(w_cut * 1.6)
-    r_h = 16
+    r_h = 10
     t_len = round(d * 1.5 + 11)
     t_h = 9
     return {
@@ -53,18 +53,18 @@ def build_svg_diagram(lang: str) -> str:
         lbl_main = "1. Основа «мостик»"
         lbl_main_sub = "Лицевая · Подкладка · Синтепон 100 г/м²"
         lbl_main_dim = "Ш + 4 см"
-        lbl_main_len = "2×В + Г + 4 см"
-        lbl_fold_note = "сгибы на уровне верха машинки"
-        lbl_front = "перед"
+        lbl_main_len = "2×В + Г − 7 + 4 см"
+        lbl_fold_note = "перед короче на 7 см под рюшу"
+        lbl_front = "перед (−7 см)"
         lbl_top = "верх"
         lbl_back = "спинка"
         lbl_pocket = "2. Передний карман × 2 (+ дублерин × 1)"
         lbl_pocket_dim = "Ш + 4 см"
         lbl_pocket_h = "15–21 см"
-        lbl_pocket_note = "делится на 2–3 секции"
-        lbl_ruffle = "3. Двойная рюша на перед × 1"
-        lbl_ruffle_dim = "≈ 1,6 × (Ш + 4 см) × 16 см"
-        lbl_ruffle_fold = "линия сгиба вдоль (лицом наружу) · сзади — ×2"
+        lbl_pocket_note = "вровень с низом переда · 2–3 секции"
+        lbl_ruffle = "3. Рюша на перед с подгибкой низа × 1"
+        lbl_ruffle_dim = "≈ 1,6 × (Ш + 4 см) × 10 см"
+        lbl_ruffle_hem = "подгибка низа 1 + 1 см (готовая 7 см) · сзади — ×2"
         lbl_ties = "4. Завязки-банты × 4"
         lbl_ties_dim = "1,5×Г + 11 см × 9 см"
         lbl_ties_note = "один конец можно скосить"
@@ -73,18 +73,18 @@ def build_svg_diagram(lang: str) -> str:
         lbl_main = "1. Main Cover Panel"
         lbl_main_sub = "Outer · Lining · Batting 100 g/m²"
         lbl_main_dim = "W + 4 cm"
-        lbl_main_len = "2×H + D + 4 cm"
-        lbl_fold_note = "fold lines over machine top"
-        lbl_front = "front"
+        lbl_main_len = "2×H + D − 7 + 4 cm"
+        lbl_fold_note = "front is 7 cm shorter for ruffle"
+        lbl_front = "front (−7 cm)"
         lbl_top = "top"
         lbl_back = "back"
         lbl_pocket = "2. Front Pocket × 2 (+ interfacing × 1)"
         lbl_pocket_dim = "W + 4 cm"
         lbl_pocket_h = "15–21 cm"
-        lbl_pocket_note = "divide into 2–3 sections"
-        lbl_ruffle = "3. Double Ruffle for Front × 1"
-        lbl_ruffle_dim = "≈ 1.6 × (W + 4 cm) × 16 cm"
-        lbl_ruffle_fold = "fold lengthwise (wrong sides together) · ×2 for back"
+        lbl_pocket_note = "flush with front hem · 2–3 sections"
+        lbl_ruffle = "3. Front Ruffle with Hemmed Bottom × 1"
+        lbl_ruffle_dim = "≈ 1.6 × (W + 4 cm) × 10 cm"
+        lbl_ruffle_hem = "1 + 1 cm double hem (7 cm finished) · ×2 for back"
         lbl_ties = "4. Side Bow Ties × 4"
         lbl_ties_dim = "1.5×D + 11 cm × 9 cm"
         lbl_ties_note = "angle one tip for neat bows"
@@ -106,12 +106,12 @@ def build_svg_diagram(lang: str) -> str:
 
     <rect x="26" y="42" width="184" height="172" rx="4" fill="#F5ECE1" stroke="#8B623B" stroke-width="1.8"/>
     <!-- Zones: front / top / back -->
-    <line x1="26" y1="106" x2="210" y2="106" stroke="#8B623B" stroke-width="1.1" stroke-dasharray="5 4"/>
-    <line x1="26" y1="150" x2="210" y2="150" stroke="#8B623B" stroke-width="1.1" stroke-dasharray="5 4"/>
-    <text x="118" y="78" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-size="9.5" fill="#5C4D48">{lbl_front}</text>
-    <text x="118" y="132" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-size="9.5" font-weight="700" fill="#8B623B">{lbl_top}</text>
-    <text x="118" y="185" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-size="9.5" fill="#5C4D48">{lbl_back}</text>
-    <text x="118" y="227" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-size="8.2" fill="#7C6B63">{lbl_fold_note}</text>
+    <line x1="26" y1="98" x2="210" y2="98" stroke="#8B623B" stroke-width="1.1" stroke-dasharray="5 4"/>
+    <line x1="26" y1="142" x2="210" y2="142" stroke="#8B623B" stroke-width="1.1" stroke-dasharray="5 4"/>
+    <text x="118" y="74" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-size="9.2" fill="#5C4D48">{lbl_front}</text>
+    <text x="118" y="124" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-size="9.5" font-weight="700" fill="#8B623B">{lbl_top}</text>
+    <text x="118" y="182" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-size="9.5" fill="#5C4D48">{lbl_back}</text>
+    <text x="118" y="227" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-size="8.1" fill="#7C6B63">{lbl_fold_note}</text>
 
     <!-- Width dim -->
     <line x1="28" y1="33" x2="208" y2="33" stroke="#8B623B" stroke-width="1" marker-start="url(#arr)" marker-end="url(#arr)"/>
@@ -119,7 +119,7 @@ def build_svg_diagram(lang: str) -> str:
 
     <!-- Length dim -->
     <line x1="12" y1="44" x2="12" y2="212" stroke="#8B623B" stroke-width="1" marker-start="url(#arr)" marker-end="url(#arr)"/>
-    <text x="7" y="128" text-anchor="middle" transform="rotate(-90 7 128)" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-size="9" font-weight="700" fill="#8B623B">{lbl_main_len}</text>
+    <text x="7" y="128" text-anchor="middle" transform="rotate(-90 7 128)" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-size="8.6" font-weight="700" fill="#8B623B">{lbl_main_len}</text>
   </g>
 
   <!-- 2. Front pocket -->
@@ -129,18 +129,18 @@ def build_svg_diagram(lang: str) -> str:
     <!-- Pocket dividers -->
     <line x1="70" y1="24" x2="70" y2="82" stroke="#4B7558" stroke-width="1" stroke-dasharray="4 3"/>
     <line x1="142" y1="24" x2="142" y2="82" stroke="#4B7558" stroke-width="1" stroke-dasharray="4 3"/>
-    <rect x="44" y="37" width="124" height="32" rx="4" fill="#EEF3EE" opacity="0.96"/>
+    <rect x="30" y="37" width="152" height="32" rx="4" fill="#EEF3EE" opacity="0.96"/>
     <text x="106" y="50" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-size="9.5" font-weight="700" fill="#3D5F47">{lbl_pocket_dim} × {lbl_pocket_h}</text>
-    <text x="106" y="64" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-size="8.4" fill="#5C4D48">{lbl_pocket_note}</text>
+    <text x="106" y="64" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-size="7.9" fill="#5C4D48">{lbl_pocket_note}</text>
   </g>
 
-  <!-- 3. Double ruffle -->
+  <!-- 3. Single ruffle with hemmed bottom -->
   <g transform="translate(274,116)">
     <text x="0" y="0" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-size="11.5" font-weight="700" fill="#3B2F2F">{lbl_ruffle}</text>
     <rect x="0" y="14" width="388" height="44" rx="4" fill="#FBF4E8" stroke="#8B623B" stroke-width="1.5"/>
-    <line x1="0" y1="36" x2="388" y2="36" stroke="#8B623B" stroke-width="1.1" stroke-dasharray="6 4"/>
-    <text x="194" y="29" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-size="9" font-weight="700" fill="#8B623B">{lbl_ruffle_dim}</text>
-    <text x="194" y="50" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-size="8.2" fill="#5C4D48">{lbl_ruffle_fold}</text>
+    <line x1="0" y1="45" x2="388" y2="45" stroke="#8B623B" stroke-width="1" stroke-dasharray="4 3"/>
+    <text x="194" y="32" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-size="9" font-weight="700" fill="#8B623B">{lbl_ruffle_dim}</text>
+    <text x="194" y="54" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-size="7.7" fill="#5C4D48">{lbl_ruffle_hem}</text>
   </g>
 
   <!-- 4. Side bow ties -->
@@ -168,7 +168,7 @@ def build_table_rows(lang: str) -> str:
                 f"<td><strong>{names_ru[code]}</strong><br><span class='muted'>{w}×{h}×{d} см</span></td>"
                 f"<td>{p['w_cut']}×{p['l_cut']} см<br><span class='muted'>верх, подкладка, синтепон</span></td>"
                 f"<td>{p['w_cut']}×{p['p_h']} см<br><span class='muted'>2 дет. + 1 дублерин</span></td>"
-                f"<td>{p['r_len']}×{p['r_h']} см<br><span class='muted'>на перед (сзади — ×2)</span></td>"
+                f"<td>{p['r_len']}×{p['r_h']} см<br><span class='muted'>подгибка 1+1 см · сзади ×2</span></td>"
                 f"<td>{p['t_len']}×{p['t_h']} см<br><span class='muted'>4 детали</span></td>"
                 f"</tr>"
             )
@@ -178,7 +178,7 @@ def build_table_rows(lang: str) -> str:
                 f"<td><strong>{names_en[code]}</strong><br><span class='muted'>{w}×{h}×{d} cm</span></td>"
                 f"<td>{cm_in(p['w_cut'])} ×<br>{cm_in(p['l_cut'])}</td>"
                 f"<td>{cm_in(p['w_cut'])} ×<br>{cm_in(p['p_h'])}</td>"
-                f"<td>{cm_in(p['r_len'])} ×<br>{cm_in(p['r_h'])}<br><span class='muted'>front (×2 for back)</span></td>"
+                f"<td>{cm_in(p['r_len'])} ×<br>{cm_in(p['r_h'])}<br><span class='muted'>hem 1+1 cm · ×2 back</span></td>"
                 f"<td>{cm_in(p['t_len'])} ×<br>{cm_in(p['t_h'])}</td>"
                 f"</tr>"
             )
@@ -193,7 +193,7 @@ def build_html(lang: str) -> str:
         t = {
             "kicker": "CraftyNook Home · Бесплатная памятка раскроя (1 лист A4)",
             "title": "Чехол-органайзер на швейную машинку",
-            "subtitle": "Раскрой по вашим меркам (припуск 1 см учтён) · карманы, двойная рюша и боковые банты",
+            "subtitle": "Раскрой по вашим меркам (припуск 1 см учтён) · карманы, рюша с подгибкой низа и боковые банты",
             "scheme_title": "Схема раскроя деталей (прямоугольники)",
             "table_title": "Готовые размеры для 3 типовых машинок",
             "th_size": "Размер машинки (Ш×В×Г)",
@@ -201,19 +201,19 @@ def build_html(lang: str) -> str:
             "th_pocket": "Карман (×2)",
             "th_ruffle": "Рюша на перед (×1)",
             "th_ties": "Банты (×4)",
-            "note_measure": "<strong>Как снять мерки:</strong> измерьте корпус машинки в самых широких точках (ширина <strong>Ш</strong>, высота до ручки <strong>В</strong> и глубина с маховиком <strong>Г</strong>). Если нужно точно под нестандартный размер, подставьте свои цифры в онлайн-калькулятор на странице выкройки.",
+            "note_measure": "<strong>Как снять мерки:</strong> измерьте корпус машинки в самых широких точках (ширина <strong>Ш</strong>, высота до ручки <strong>В</strong> и глубина с маховиком <strong>Г</strong>). Перед основы уже укорочен на <strong>7 см</strong> под рюшу — для точного расчёта используйте онлайн-калькулятор на странице выкройки.",
             "mat_title": "Что понадобится для пошива",
             "mat_items": [
                 "<strong>Основная ткань:</strong> 50–60 см льна или плотного хлопка (ширина 140–150 см) для лицевой детали.",
                 "<strong>Подкладка:</strong> 50–60 см хлопка, бязи или поплина.",
                 "<strong>Тонкий синтепон (100 г/м²):</strong> отрез размером с основу — держит мягкую форму и защищает от пыли.",
-                "<strong>Ткань-компаньон:</strong> 45–55 см на передний карман, двойную рюшу и 4 боковых банта.",
+                "<strong>Ткань-компаньон:</strong> 40–50 см на передний карман, рюшу (10 см) и 4 боковых банта.",
                 "<strong>Дублерин или флизелин:</strong> тонкий, для укрепления одной детали переднего кармана.",
                 "<strong>Инструменты:</strong> нитки в тон, булавки/зажимы, мел или исчезающий маркер, утюг.",
             ],
             "quilting_tip": "<strong>Подсказка для ровной стёжки:</strong> перед стёжкой прочертите по линейке полосы (клетку или диагонали) тонким кусочком сухого мыла, портновским мелком или исчезающей/терморучкой по ткани (проверьте на обрезке) и стегайте от центра к краям — мыло счищается щёткой/паром, терморучка исчезает от утюга.",
             "tutorial_title": "Пошаговая инструкция пошива (5 шагов) и советы для новичков",
-            "tutorial_text": "Подробный мастер-класс (стёжка, карман с двойной закрепкой, двойная рюша, банты, контрастный кант косой бейкой, рюша сзади ×2, пошив из джинсов и вариант без рюши) всегда открыт на сайте:",
+            "tutorial_text": "Подробный мастер-класс (стёжка, карман с отделочной строчкой 5 мм и двойной закрепкой, рюша с подгибкой 1+1 см в чистый шов с подкладкой, банты, контрастный кант, рюша сзади ×2 и джинсы) всегда открыт на сайте:",
             "tutorial_url": "https://vika01083515559.github.io/sewing-machine-cover/?lang=ru#steps",
             "tutorial_hint": "Нажмите на ссылку в PDF или перейдите на страницу проекта — там же работает калькулятор Ш×В×Г.",
             "print_tip": "Печать: формат A4, масштаб 100% · Все детали кроятся по сантиметровой ленте.",
@@ -223,7 +223,7 @@ def build_html(lang: str) -> str:
         t = {
             "kicker": "CraftyNook Home · Free 1-Page A4 Cutting Sheet",
             "title": "Sewing Machine Cover Organizer",
-            "subtitle": "Cut-to-fit guide (1 cm / ⅜&quot; seam allowance included) · pockets, double ruffle &amp; side bows",
+            "subtitle": "Cut-to-fit guide (1 cm / ⅜&quot; seam allowance included) · pockets, hemmed ruffle &amp; side bows",
             "scheme_title": "Cutting Layout (All Straight Rectangles)",
             "table_title": "Ready-Made Measurements for 3 Machine Sizes",
             "th_size": "Machine Size (W×H×D)",
@@ -231,19 +231,19 @@ def build_html(lang: str) -> str:
             "th_pocket": "Pocket (×2)",
             "th_ruffle": "Front Ruffle (×1)",
             "th_ties": "Bow Ties (×4)",
-            "note_measure": "<strong>How to measure:</strong> measure your machine at the widest points — width <strong>W</strong>, height including handle <strong>H</strong>, and depth including handwheel <strong>D</strong>. Need a custom size? Use the live calculator on the pattern page.",
+            "note_measure": "<strong>How to measure:</strong> measure your machine at the widest points — width <strong>W</strong>, height including handle <strong>H</strong>, and depth including handwheel <strong>D</strong>. The front panel is already shortened by <strong>7 cm</strong> for the ruffle — use the live calculator on the pattern page for custom sizes.",
             "mat_title": "Materials Checklist",
             "mat_items": [
                 "<strong>Main fabric:</strong> 50–60 cm (⅔ yd) linen or medium cotton for the quilted outer panel.",
                 "<strong>Lining fabric:</strong> 50–60 cm (⅔ yd) lightweight cotton or poplin.",
                 "<strong>Thin batting (100 g/m² / low-loft):</strong> cut to match the main panel for gentle dust protection.",
-                "<strong>Contrast fabric:</strong> 45–55 cm (½–⅝ yd) for the front pocket, double ruffle, and 4 side bows.",
+                "<strong>Contrast fabric:</strong> 40–50 cm (½ yd) for the front pocket, ruffle (10 cm tall), and 4 side bows.",
                 "<strong>Fusible interfacing:</strong> lightweight, to reinforce one front pocket layer.",
                 "<strong>Notions:</strong> matching thread, pins or clips, chalk/disappearing marker, iron.",
             ],
             "quilting_tip": "<strong>Straight quilting tip:</strong> before quilting, draw lines with a ruler using a thin dry soap sliver, tailor's chalk, or a disappearing/heat-erasable pen (test on a scrap first) and quilt from the center outward — soap/chalk brushes or steams off, and heat-erasable marks vanish with an iron.",
             "tutorial_title": "Step-by-Step Sewing Tutorial (5 Steps) &amp; Beginner Tips",
-            "tutorial_text": "Follow the full guide (quilting, divided pocket, double ruffle, side bows, contrast bias-tape edging, optional back ruffle ×2, upcycled denim &amp; no-ruffle option) on our website:",
+            "tutorial_text": "Follow the full guide (quilting, pocket with 5 mm topstitching, hemmed 1+1 cm ruffle sewn cleanly into the lining seam, side bows, contrast bias tape, optional back ruffle ×2 &amp; denim tips) on our website:",
             "tutorial_url": "https://vika01083515559.github.io/sewing-machine-cover/?lang=en#steps",
             "tutorial_hint": "Click the link above or visit the project page — the live W×H×D calculator is there too.",
             "print_tip": "Print: A4 paper, 100% scale · Cut every rectangle directly with a ruler or tape measure.",
