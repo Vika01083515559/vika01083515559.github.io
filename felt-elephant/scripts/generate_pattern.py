@@ -17,13 +17,16 @@ from PIL import Image
 from playwright.sync_api import sync_playwright
 
 SOURCE_IMG = Path(
-    "/home/antigravity/upload/9c2a271c-eab9-431a-958d-1cbfd83213a7/Gemini_Generated_Image_99b34183684440ff.png"
+    "/home/antigravity/upload/44367528-cc24-43db-a1f9-f4824bc63987/Gemini_Generated_Image_99b34183684440ff.png"
 )
 REPO_DIR = Path(__file__).resolve().parents[2]
 OUT_DIR = REPO_DIR / "felt-elephant" / "patterns"
 OUT_SVG = OUT_DIR / "felt-elephant-a4-1to1.svg"
 OUT_PDF = OUT_DIR / "felt-elephant-a4-1to1.pdf"
-PREVIEW_PNG = Path("/tmp/felt_elephant_pdf_check.png")
+PREVIEW_PNG = Path(
+    "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/"
+    "82a3f62c-8905-4249-bf63-f6f767abf7ad/felt_elephant_pattern_preview.png"
+)
 
 # Exact scale from the 50 x 50 mm control square (339 x 338 px in source image).
 PX_PER_MM = 338.5 / 50.0
@@ -221,7 +224,7 @@ def extract_shape_mm(
     raw_min_x = min(p[0] for p in pts_raw_mm)
     raw_min_y = min(p[1] for p in pts_raw_mm)
 
-    step = max(1, len(pts_raw_mm) // 500)
+    step = max(1, len(pts_raw_mm) // 900)
     simp = rdp_closed(pts_raw_mm[::step], rdp_eps_mm)
     smooth = chaikin_smooth_closed_preserve_corners(simp, iterations=smooth_iters, corner_deg=corner_deg)
 
@@ -274,35 +277,29 @@ def build_svg() -> tuple[str, dict]:
 
     # Exact millimeter bounds measured from Gemini_Generated_Image_99b34183684440ff.png
     head_pts, head_w, head_h, head_origin = extract_shape_mm(
-        gray, (105, 224, 635, 840), (73.4, 86.7), rdp_eps_mm=0.38, smooth_iters=3, corner_deg=56
+        gray, (105, 224, 635, 840), (73.4, 86.7), rdp_eps_mm=0.16, smooth_iters=3, corner_deg=74
     )
     body_pts, body_w, body_h, _ = extract_shape_mm(
-        gray, (110, 886, 600, 1398), (67.7, 71.2), rdp_eps_mm=0.36, smooth_iters=2, corner_deg=48
+        gray, (110, 886, 600, 1398), (67.7, 71.2), rdp_eps_mm=0.18, smooth_iters=2, corner_deg=55
     )
     oear_pts, oear_w, oear_h, _ = extract_shape_mm(
-        gray, (696, 602, 1012, 1042), (42.1, 60.4), rdp_eps_mm=0.34, smooth_iters=2, corner_deg=50
+        gray, (696, 602, 1012, 1042), (42.1, 60.4), rdp_eps_mm=0.18, smooth_iters=2, corner_deg=55
     )
     iear_pts, iear_w, iear_h, _ = extract_shape_mm(
-        gray, (1060, 670, 1272, 990), (26.7, 42.7), rdp_eps_mm=0.32, smooth_iters=2, corner_deg=50
+        gray, (1060, 670, 1272, 990), (26.7, 42.7), rdp_eps_mm=0.18, smooth_iters=2, corner_deg=55
     )
     bheart_pts, bheart_w, bheart_h, _ = extract_shape_mm(
-        gray, (710, 1128, 934, 1324), (28.5, 24.5), rdp_eps_mm=0.26, smooth_iters=1, corner_deg=36
+        gray, (710, 1128, 934, 1324), (28.5, 24.5), rdp_eps_mm=0.16, smooth_iters=2, corner_deg=42
     )
     theart_pts, theart_w, theart_h, _ = extract_shape_mm(
-        gray, (1072, 1156, 1220, 1286), (17.3, 15.1), rdp_eps_mm=0.24, smooth_iters=1, corner_deg=36
-    )
-    hat_pts, hat_w, hat_h, _ = extract_shape_mm(
-        gray, (542, 1522, 870, 1698), (44.0, 21.7), rdp_eps_mm=0.26, smooth_iters=2, corner_deg=44
-    )
-    crown_pts, crown_w, crown_h, _ = extract_shape_mm(
-        gray, (1024, 1548, 1265, 1714), (31.0, 19.9), rdp_eps_mm=0.28, smooth_iters=0, corner_deg=25
+        gray, (1072, 1156, 1220, 1286), (17.3, 15.1), rdp_eps_mm=0.16, smooth_iters=2, corner_deg=42
     )
 
     # Crisp symmetrical geometric bow-tie matching Gemini_Generated_Image_99b34183684440ff.png (36.0 x 18.2 mm)
     bow_w, bow_h = 36.0, 18.2
     bow_x, bow_y = 21.7, 232.0
     bow_cx, bow_cy = bow_x + bow_w / 2.0, bow_y + bow_h / 2.0
-    bow_waist_w, bow_waist_h = 7.4, 7.6
+    bow_waist_w, bow_waist_h = 4.8, 6.2
     bow_path = (
         f"M {bow_x:.2f} {bow_y:.2f} "
         f"L {bow_cx - bow_waist_w/2:.2f} {bow_cy - bow_waist_h/2:.2f} "
@@ -312,6 +309,33 @@ def build_svg() -> tuple[str, dict]:
         f"L {bow_cx + bow_waist_w/2:.2f} {bow_cy + bow_waist_h/2:.2f} "
         f"L {bow_cx - bow_waist_w/2:.2f} {bow_cy + bow_waist_h/2:.2f} "
         f"L {bow_x:.2f} {bow_y + bow_h:.2f} Z"
+    )
+
+    # Perfectly symmetrical smooth Bezier hat matching exact PNG measurements (44.0 x 21.7 mm, cx=104.3)
+    hat_w, hat_h = 44.0, 21.7
+    hat_x, hat_y = 82.3, 227.0
+    hat_d = (
+        "M 90.30 241.40 "
+        "C 90.50 232.00 95.80 227.00 104.30 227.00 "
+        "C 112.80 227.00 118.10 232.00 118.30 241.40 "
+        "C 123.60 241.80 126.30 243.40 126.30 245.10 "
+        "C 126.30 247.30 117.50 248.70 104.30 248.70 "
+        "C 91.10 248.70 82.30 247.30 82.30 245.10 "
+        "C 82.30 243.40 85.00 241.80 90.30 241.40 Z"
+    )
+
+    # Crisp symmetrical 7-vertex crown polygon matching exact PNG measurements (31.0 x 19.9 mm)
+    crown_w, crown_h = 31.0, 19.9
+    crown_x, crown_y = 153.5, 231.0
+    crown_cx = crown_x + crown_w / 2.0
+    crown_d = (
+        f"M {crown_x + 2.6:.2f} {crown_y + crown_h:.2f} "
+        f"L {crown_x:.2f} {crown_y + 3.8:.2f} "
+        f"L {crown_x + 8.7:.2f} {crown_y + 10.6:.2f} "
+        f"L {crown_cx:.2f} {crown_y:.2f} "
+        f"L {crown_x + crown_w - 8.7:.2f} {crown_y + 10.6:.2f} "
+        f"L {crown_x + crown_w:.2f} {crown_y + 3.8:.2f} "
+        f"L {crown_x + crown_w - 2.6:.2f} {crown_y + crown_h:.2f} Z"
     )
 
     eyes_src = find_eyes_in_source(gray)
@@ -330,9 +354,7 @@ def build_svg() -> tuple[str, dict]:
     iear_x, iear_y = 158.8, 101.2
     bheart_x, bheart_y = 107.1, 168.8
     theart_x, theart_y = 160.7, 172.8
-    hat_x, hat_y = 82.3, 227.0
     band_x, band_y, band_w, band_h = 89.3, 251.4, 30.0, 4.5
-    crown_x, crown_y = 153.5, 231.0
 
     # Trunk crease marks relative to placed head
     if len(eyes_local) == 2:
@@ -342,14 +364,12 @@ def build_svg() -> tuple[str, dict]:
         mid_x = head_x + 31.2
         crease_y0 = head_y + 47.0
 
-    head_d = catmull_rom_svg_path(translate_pts(head_pts, head_x, head_y), corner_deg=56)
-    body_d = catmull_rom_svg_path(translate_pts(body_pts, body_x, body_y), corner_deg=48)
-    oear_d = catmull_rom_svg_path(translate_pts(oear_pts, oear_x, oear_y), corner_deg=50)
-    iear_d = catmull_rom_svg_path(translate_pts(iear_pts, iear_x, iear_y), corner_deg=50)
-    bheart_d = catmull_rom_svg_path(translate_pts(bheart_pts, bheart_x, bheart_y), corner_deg=36)
-    theart_d = catmull_rom_svg_path(translate_pts(theart_pts, theart_x, theart_y), corner_deg=36)
-    hat_d = catmull_rom_svg_path(translate_pts(hat_pts, hat_x, hat_y), corner_deg=44)
-    crown_d = catmull_rom_svg_path(translate_pts(crown_pts, crown_x, crown_y), corner_deg=25)
+    head_d = catmull_rom_svg_path(translate_pts(head_pts, head_x, head_y), corner_deg=74)
+    body_d = catmull_rom_svg_path(translate_pts(body_pts, body_x, body_y), corner_deg=55)
+    oear_d = catmull_rom_svg_path(translate_pts(oear_pts, oear_x, oear_y), corner_deg=55)
+    iear_d = catmull_rom_svg_path(translate_pts(iear_pts, iear_x, iear_y), corner_deg=55)
+    bheart_d = catmull_rom_svg_path(translate_pts(bheart_pts, bheart_x, bheart_y), corner_deg=42)
+    theart_d = catmull_rom_svg_path(translate_pts(theart_pts, theart_x, theart_y), corner_deg=42)
 
     eyes_svg = "\n    ".join(
         f'<circle cx="{head_x + ex:.2f}" cy="{head_y + ey:.2f}" r="{er:.2f}" fill="#1f1a17"/>'
