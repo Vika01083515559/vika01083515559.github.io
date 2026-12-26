@@ -1,12 +1,12 @@
 /* ==========================================================================
    Чехол-органайзер на швейную машинку — калькулятор раскроя + RU / EN + Метрика
-   Версия: v1.0.0
+   Версия: v1.0.1
    ========================================================================== */
 
 (function () {
   'use strict';
 
-  const APP_VERSION = 'v1.0.0';
+  const APP_VERSION = 'v1.0.1';
   const YM_COUNTER_ID = 114926101;
   const STORAGE_LANG_KEY = 'craftynook_home_lang_v1';
   const SUPPORTED_LANGS = ['ru', 'en'];
@@ -46,15 +46,15 @@
       matLining: '<strong>Подкладка:</strong> 50–60 см хлопка или бязи',
       matBatting: '<strong>Синтепон 100 г/м²:</strong> отрез размером с основу',
       matTrim: '<strong>Карман, рюша и банты:</strong> 45–55 см ткани-компаньона + тонкий дублерин',
-      pdfKicker: 'Бесплатная памятка на 2 листа A4',
-      pdfTitle: 'Скачать PDF-памятку раскроя и пошива',
+      pdfKicker: 'Бесплатная памятка на 1 лист A4',
+      pdfTitle: 'Скачать PDF-памятку раскроя (1 лист A4)',
       pdfPieces:
-        'Внутри: схема раскроя 4 прямоугольных деталей с формулами Ш×В×Г, таблица размеров (S / M / L), список материалов, 5 шагов пошива и советы для новичков.',
+        'На одном листе: схема раскроя 4 прямоугольников с формулами Ш×В×Г, таблица размеров (S / M / L) и список материалов. Пошаговый пошив и советы для новичков — ниже на этой странице.',
       pdfAltPrefix: 'Также доступна версия на другом языке:',
       pdfAltLink: 'English PDF (A4)',
-      pdfHref: 'patterns/sewing-machine-cover-guide-ru.pdf?v=1.0.0',
+      pdfHref: 'patterns/sewing-machine-cover-guide-ru.pdf?v=1.0.1',
       pdfFile: 'sewing-machine-cover-guide-ru.pdf',
-      pdfAltHref: 'patterns/sewing-machine-cover-guide-en.pdf?v=1.0.0',
+      pdfAltHref: 'patterns/sewing-machine-cover-guide-en.pdf?v=1.0.1',
       pdfAltFile: 'sewing-machine-cover-guide-en.pdf',
       downloadBtn: '↓ Скачать PDF-памятку (RU, A4)',
       stepsTitle: 'Как сшить: 5 понятных шагов',
@@ -132,15 +132,15 @@
       matLining: '<strong>Lining:</strong> 50–60 cm (⅔ yd) lightweight cotton or poplin',
       matBatting: '<strong>Thin batting (100 g/m²):</strong> cut to match main panel',
       matTrim: '<strong>Pocket, ruffle &amp; bows:</strong> 45–55 cm (½–⅝ yd) contrast fabric + light interfacing',
-      pdfKicker: 'Free 2-Page A4 Guide',
-      pdfTitle: 'Download the Printable Cutting & Sewing PDF',
+      pdfKicker: 'Free 1-Page A4 Cutting Sheet',
+      pdfTitle: 'Download Printable Cutting Sheet (1 A4 Page)',
       pdfPieces:
-        'Inside: cutting diagram for all 4 rectangles with W×H×D formulas, size chart (S / M / L), materials checklist, 5 easy steps, and beginner tips.',
+        'One handy sheet: cutting diagram for all 4 rectangles with W×H×D formulas, size chart (S / M / L), and materials checklist. Follow the 5-step tutorial & beginner tips right below on this page.',
       pdfAltPrefix: 'Also available in another language:',
       pdfAltLink: 'Русский PDF (A4)',
-      pdfHref: 'patterns/sewing-machine-cover-guide-en.pdf?v=1.0.0',
+      pdfHref: 'patterns/sewing-machine-cover-guide-en.pdf?v=1.0.1',
       pdfFile: 'sewing-machine-cover-guide-en.pdf',
-      pdfAltHref: 'patterns/sewing-machine-cover-guide-ru.pdf?v=1.0.0',
+      pdfAltHref: 'patterns/sewing-machine-cover-guide-ru.pdf?v=1.0.1',
       pdfAltFile: 'sewing-machine-cover-guide-ru.pdf',
       downloadBtn: '↓ Download PDF Guide (EN, A4)',
       stepsTitle: 'How to Sew: 5 Easy Steps',

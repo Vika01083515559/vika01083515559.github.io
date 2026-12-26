@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Generate two clean 2-page A4 printable PDF cutting & sewing guides (RU and EN)
+"""Generate two clean 1-page A4 printable PDF cutting sheets (RU and EN)
 for the CraftyNook Home Sewing Machine Cover with pockets, double ruffle, and side bows.
+The full 5-step sewing instructions stay on the website with a clickable link on the sheet.
 """
 
 from pathlib import Path
@@ -14,7 +15,7 @@ REPO_DIR = Path(__file__).resolve().parents[2]
 OUT_DIR = REPO_DIR / "sewing-machine-cover" / "patterns"
 OUT_PDF_RU = OUT_DIR / "sewing-machine-cover-guide-ru.pdf"
 OUT_PDF_EN = OUT_DIR / "sewing-machine-cover-guide-en.pdf"
-VERSION = "v1.0.0"
+VERSION = "v1.0.1"
 
 PRESETS = [
     ("S", 36, 27, 16),
@@ -190,7 +191,7 @@ def build_html(lang: str) -> str:
 
     if lang == "ru":
         t = {
-            "kicker": "CraftyNook Home · Бесплатная памятка A4",
+            "kicker": "CraftyNook Home · Бесплатная памятка раскроя (1 лист A4)",
             "title": "Чехол-органайзер на швейную машинку",
             "subtitle": "Раскрой по вашим меркам (припуск 1 см учтён) · карманы, двойная рюша и боковые банты",
             "scheme_title": "Схема раскроя деталей (прямоугольники)",
@@ -210,52 +211,16 @@ def build_html(lang: str) -> str:
                 "<strong>Дублерин или флизелин:</strong> тонкий, для укрепления одной детали переднего кармана.",
                 "<strong>Инструменты:</strong> нитки в тон, булавки/зажимы, мел или исчезающий маркер, утюг.",
             ],
-            "p2_kicker": "Страница 2 из 2 · Пошаговый мастер-класс",
-            "steps_title": "Как сшить: 5 простых шагов",
-            "steps_lead": "Весь чехол собирается из прямых прямоугольников — без сложной выкройки и косой бейки. Справится даже новичок за один вечер.",
-            "steps": [
-                (
-                    "Подготовьте основу и карман",
-                    "Наложите лицевую деталь основы на тонкий синтепон (100 г/м²) изнанкой к синтепону, сколите булавками и простегайте прямыми линиями (например, клеткой 6×6 см или диагональю), начиная от центра к краям. Выступающий синтепон аккуратно срежьте вровень с тканью. Одну из двух деталей переднего кармана продублируйте с изнанки тонким дублерином или флизелином — так карман не провиснет от ножниц и катушек.",
-                ),
-                (
-                    "Пришейте карман и разделите на секции",
-                    "Сложите обе детали кармана лицом к лицу и стачайте только по верхнему длинному краю (припуск 1 см). Выверните на лицо, хорошо приутюжьте сгиб и проложите отделочную строчку в 3–4 мм от верхнего края. Приложите карман к передней части стёганой основы, отступив снизу <strong>~7 см под рюшу</strong> (на место, где будет пришиваться рюша), наметьте 1–2 вертикальные линии для 2–3 секций и прострочите их. В самом верху у входа в карман обязательно сделайте <strong>двойную закрепку</strong> (несколько стежков вперёд-назад), чтобы секции не рвались при ежедневном использовании.",
-                ),
-                (
-                    "Соберите и втачайте двойную рюшу",
-                    "Полосу для рюши сложите вдоль пополам изнанкой внутрь и хорошо приутюжьте сгиб. Вдоль открытых срезов проложите две параллельные строчки самым длинным стежком (4–5 мм) без закрепок — в 5 и 9 мм от края. Потяните за нижние нити и равномерно присборьте ткань до ширины основы. Приколите рюшу <strong>прямо поверх нижнего среза кармана</strong> (срез к срезу, сгибом вверх на карман) и притачайте с припуском 1 см. Затем отогните рюшу вниз, расправьте шов, хорошо приутюжьте и проложите закрепляющую строчку в 2–3 мм по краю рюши — некрасивый срез кармана полностью спрячется внутри.",
-                ),
-                (
-                    "Заготовьте и приметайте 4 завязки-банта",
-                    "Каждую из 4 деталей завязки сложите вдоль пополам лицом к лицу. Прострочите длинный край и один короткий конец (его можно слегка скосить под 45° для аккуратного хвостика), отступив 1 см. Выверните завязки на лицо с помощью палочки или булавки, аккуратно выправьте уголки и отутюжьте. Разметьте симметрично по две точки на левом и правом боковых срезах основы (примерно на высоте 10–14 см от низа). Приколите и приметайте завязки в 5 мм от края <strong>длинными хвостиками внутрь детали</strong> — так они точно не попадут в лишний шов.",
-                ),
-                (
-                    "Соедините с подкладкой и отутюжьте",
-                    "Проверьте, что все завязки и рюша лежат плоско и направлены внутрь основы. Накройте основу подкладкой лицом к лицу, совместите срезы и сколите по всему периметру. Стачайте с припуском 1 см, оставив на нижнем крае спинки <strong>отверстие 12–15 см</strong> для выворачивания. Срежьте все четыре уголка наискосок (не доходя 2 мм до строчки), выверните чехол на лицо и выправьте углы. Подверните края отверстия внутрь на 1 см, зашейте потайным швом вручную или аккуратной строчкой в 2 мм, а затем хорошо отутюжьте готовый чехол с паром (кнопки и рюшу можно прикрыть проутюжильником).",
-                ),
-            ],
-            "tips_title": "Советы для новичков",
-            "tips": [
-                (
-                    "Если шьёте из старых джинсов:",
-                    "ставьте иглу для денима № 90–100 и удлините стежок до 3–3,5 мм. На толстых швах и уголках обязательно <strong>срезайте припуски «лесенкой»</strong> (один слой чуть короче другого) — так машинка не застопорится, а уголки вывернутся ровно.",
-                ),
-                (
-                    "Как обойтись без рюши:",
-                    "если хочется лаконичный чехол, просто выкроите карман на 2 см выше и приложите его нижний срез прямо к нижнему срезу основы. В остальном сборка полностью совпадает, а времени уйдёт ещё меньше.",
-                ),
-                (
-                    "Чем заменить банты по бокам:",
-                    "вместо тканевых завязок подойдут отрезки хлопковой или репсовой ленты (25–30 см на каждую сторону), короткие хлястики с мягкой липучкой-велкро либо две декоративные паты с пуговицами и воздушными петлями.",
-                ),
-            ],
-            "print_tip": "Печать: формат A4, масштаб 100% · Проверочный линейный размер не требуется — все детали кроятся по сантиметровой ленте.",
+            "tutorial_title": "Пошаговая инструкция пошива (5 шагов) и советы для новичков",
+            "tutorial_text": "Подробный мастер-класс (стёжка, карман с двойной закрепкой, двойная рюша, банты, пошив из джинсов и вариант без рюши) всегда открыт на сайте:",
+            "tutorial_url": "https://vika01083515559.github.io/sewing-machine-cover/?lang=ru#steps",
+            "tutorial_hint": "Нажмите на ссылку в PDF или перейдите на страницу проекта — там же работает калькулятор Ш×В×Г.",
+            "print_tip": "Печать: формат A4, масштаб 100% · Все детали кроятся по сантиметровой ленте.",
             "footer": f"CraftyNook Home · vika01083515559.github.io/sewing-machine-cover/ · {VERSION}",
         }
     else:
         t = {
-            "kicker": "CraftyNook Home · Free Printable A4 Guide",
+            "kicker": "CraftyNook Home · Free 1-Page A4 Cutting Sheet",
             "title": "Sewing Machine Cover Organizer",
             "subtitle": "Cut-to-fit guide (1 cm / ⅜&quot; seam allowance included) · pockets, double ruffle &amp; side bows",
             "scheme_title": "Cutting Layout (All Straight Rectangles)",
@@ -275,65 +240,15 @@ def build_html(lang: str) -> str:
                 "<strong>Fusible interfacing:</strong> lightweight, to reinforce one front pocket layer.",
                 "<strong>Notions:</strong> matching thread, pins or clips, chalk/disappearing marker, iron.",
             ],
-            "p2_kicker": "Page 2 of 2 · Step-by-Step Tutorial",
-            "steps_title": "How to Sew: 5 Easy Steps",
-            "steps_lead": "Every piece is a simple rectangle — no tricky curved templates or bias binding required. Easy enough for a single evening.",
-            "steps": [
-                (
-                    "Quilt the main panel &amp; interface the pocket",
-                    "Lay the outer main panel wrong side down over thin batting (100 g/m²), pin smoothly, and quilt simple straight lines (such as a 6×6 cm grid or diagonals) working from the center outward. Trim excess batting flush with the fabric edges. Fuse lightweight interfacing to the wrong side of one pocket piece so the pockets stay crisp when holding scissors and spools.",
-                ),
-                (
-                    "Attach &amp; divide the front pocket",
-                    "Place both pocket pieces right sides together and sew along the top long edge only (1 cm / ⅜&quot; seam). Turn right side out, press the top fold flat, and topstitch 3–4 mm from the top edge. Position the pocket on the front half of the quilted panel about <strong>7 cm (2¾&quot;) up from the bottom edge</strong> to leave room for the ruffle. Mark 1–2 vertical divider lines for 2–3 sections and stitch them down, making a <strong>double backstitch at the top opening</strong> so the dividers never pull loose.",
-                ),
-                (
-                    "Gather &amp; attach the double ruffle",
-                    "Fold the ruffle strip in half lengthwise with wrong sides together and press the fold neatly. Sew two parallel basting lines (4–5 mm stitch length, no backstitching) along the raw edges at 5 mm and 9 mm from the edge. Pull the bobbin threads gently to gather the strip evenly to the width of the main panel. Pin the ruffle <strong>right over the bottom raw edge of the pocket</strong> (raw edges aligned, folded edge pointing up onto the pocket) and stitch with a 1 cm seam. Flip the ruffle down, press flat, and edge-stitch 2–3 mm along the seam — this cleanly hides the pocket raw edge inside.",
-                ),
-                (
-                    "Sew &amp; baste the 4 side bow ties",
-                    "Fold each tie strip in half lengthwise right sides together. Stitch along the long edge and one short end (trim that end at a slight 45° angle for a pretty ribbon tail) with a 1 cm seam. Turn right side out using a chopstick or safety pin, push out the corners gently, and press flat. Mark two matching spots on the left and right edges of the main panel (about 10–14 cm from the bottom). Pin and baste the ties 5 mm from the raw edge with the <strong>long tails tucked inside the panel</strong> so they stay clear of the outer seam.",
-                ),
-                (
-                    "Join with the lining, turn &amp; press",
-                    "Double-check that all four ties and the ruffle are lying flat inside the panel edges. Place the lining right side down on top of the main panel, match all raw edges, and pin around the perimeter. Stitch with a 1 cm seam, leaving a <strong>12–15 cm (5–6&quot;) turning opening</strong> along the bottom edge of the back. Clip all four corners diagonally (stopping 2 mm from the stitches), turn right side out, and gently push out the corners. Fold the opening edges in by 1 cm, close with an invisible ladder stitch or narrow edge stitch, and give the finished cover a crisp final press with steam.",
-                ),
-            ],
-            "tips_title": "Beginner Tips",
-            "tips": [
-                (
-                    "Sewing from upcycled denim:",
-                    "switch to a denim needle (#90–100) and lengthen your stitch to 3–3.5 mm. On thick corners and layered seams, always <strong>grade (layer-trim) the seam allowances</strong> so one layer sits slightly shorter than the other — your machine will glide smoothly and corners will turn crisply.",
-                ),
-                (
-                    "How to skip the ruffle:",
-                    "for a clean, minimalist cover, simply cut the pocket 2 cm (¾&quot;) taller and align its bottom raw edge directly with the bottom edge of the main panel. All other steps stay the same and finish even faster.",
-                ),
-                (
-                    "Alternatives to side bows:",
-                    "swap the sewn ties for cotton webbing or grosgrain ribbon (25–30 cm per side), short fabric tabs with soft hook-and-loop tape, or buttoned side tabs with elastic loops.",
-                ),
-            ],
-            "print_tip": "Print: A4 paper, 100% scale · No taped tiles needed — cut every rectangle directly with a ruler or tape measure.",
+            "tutorial_title": "Step-by-Step Sewing Tutorial (5 Steps) &amp; Beginner Tips",
+            "tutorial_text": "Follow the full illustrated guide (quilting, divided pocket, double ruffle, side bows, upcycled denim &amp; no-ruffle option) on our website:",
+            "tutorial_url": "https://vika01083515559.github.io/sewing-machine-cover/?lang=en#steps",
+            "tutorial_hint": "Click the link above or visit the project page — the live W×H×D calculator is there too.",
+            "print_tip": "Print: A4 paper, 100% scale · Cut every rectangle directly with a ruler or tape measure.",
             "footer": f"CraftyNook Home · vika01083515559.github.io/sewing-machine-cover/ · {VERSION}",
         }
 
     mats_html = "\n".join(f"<li>{item}</li>" for item in t["mat_items"])
-    steps_html = "\n".join(
-        f"""
-        <li class="step">
-          <span class="step-num">{idx}</span>
-          <div class="step-body">
-            <h3>{title}</h3>
-            <p>{body}</p>
-          </div>
-        </li>"""
-        for idx, (title, body) in enumerate(t["steps"], start=1)
-    )
-    tips_html = "\n".join(
-        f"<li><strong>{head}</strong> {body}</li>" for head, body in t["tips"]
-    )
 
     return f"""<!DOCTYPE html>
 <html lang="{lang}">
@@ -347,6 +262,8 @@ def build_html(lang: str) -> str:
   * {{ box-sizing: border-box; margin: 0; padding: 0; }}
   html, body {{
     width: 210mm;
+    height: 297mm;
+    overflow: hidden;
     background: #ffffff;
     color: #3B2F2F;
     font-family: "Liberation Sans", "DejaVu Sans", sans-serif;
@@ -358,44 +275,42 @@ def build_html(lang: str) -> str:
   .page {{
     width: 210mm;
     height: 297mm;
-    padding: 11mm 13mm 10mm;
+    padding: 9.5mm 12.5mm 8.5mm;
     background: #FAF6F0;
     position: relative;
     overflow: hidden;
-    page-break-after: always;
     display: flex;
     flex-direction: column;
-    gap: 3.6mm;
+    gap: 3mm;
   }}
-  .page:last-child {{ page-break-after: auto; }}
 
   .header {{
     border-bottom: 1.5px solid #D9CBB9;
-    padding-bottom: 3mm;
+    padding-bottom: 2.5mm;
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
     gap: 8mm;
   }}
   .kicker {{
-    font-size: 7.8pt;
+    font-size: 7.7pt;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: #8B623B;
-    margin-bottom: 1.2mm;
+    margin-bottom: 1mm;
   }}
   h1 {{
     font-family: "Liberation Serif", "DejaVu Serif", serif;
-    font-size: 19.5pt;
-    line-height: 1.08;
+    font-size: 19pt;
+    line-height: 1.06;
     color: #3B2F2F;
     font-weight: 700;
   }}
   .subtitle {{
-    font-size: 8.6pt;
+    font-size: 8.4pt;
     color: #5C4D48;
-    margin-top: 1.2mm;
+    margin-top: 1mm;
   }}
   .badge {{
     flex-shrink: 0;
@@ -413,46 +328,47 @@ def build_html(lang: str) -> str:
     background: #FFFDFB;
     border: 1px solid #E5D9CA;
     border-radius: 10px;
-    padding: 3.6mm 4.4mm;
+    padding: 3.1mm 4.2mm;
   }}
   .section-title {{
     font-family: "Liberation Serif", "DejaVu Serif", serif;
-    font-size: 13pt;
+    font-size: 12.6pt;
     font-weight: 700;
     color: #3B2F2F;
-    margin-bottom: 2.2mm;
-    line-height: 1.15;
+    margin-bottom: 1.8mm;
+    line-height: 1.12;
   }}
 
   table {{
     width: 100%;
     border-collapse: collapse;
-    font-size: 8.5pt;
+    font-size: 8.3pt;
   }}
   th {{
     background: #F3ECE2;
     color: #3B2F2F;
     font-weight: 700;
     text-align: left;
-    padding: 2.2mm 2.4mm;
+    padding: 1.9mm 2.2mm;
     border-bottom: 1.2px solid #D9CBB9;
   }}
   td {{
-    padding: 2.3mm 2.4mm;
+    padding: 1.9mm 2.2mm;
     border-bottom: 1px solid #EDE3D5;
     vertical-align: top;
-    line-height: 1.3;
+    line-height: 1.28;
   }}
   tr:last-child td {{ border-bottom: none; }}
-  .muted {{ color: #7C6B63; font-size: 7.7pt; }}
+  .muted {{ color: #7C6B63; font-size: 7.5pt; }}
 
   .note {{
-    margin-top: 2.6mm;
-    padding: 2.4mm 3mm;
+    margin-top: 2mm;
+    padding: 2mm 2.8mm;
     border-radius: 7px;
     background: #FBF4E8;
     border-left: 3px solid #8B623B;
-    font-size: 8.4pt;
+    font-size: 8.1pt;
+    line-height: 1.32;
     color: #5C4D48;
   }}
 
@@ -460,12 +376,13 @@ def build_html(lang: str) -> str:
     list-style: none;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 2.2mm 5mm;
-    font-size: 8.6pt;
+    gap: 1.7mm 4.5mm;
+    font-size: 8.2pt;
+    line-height: 1.32;
     color: #5C4D48;
   }}
   .mat-list li {{
-    padding-left: 4.5mm;
+    padding-left: 4.2mm;
     position: relative;
   }}
   .mat-list li::before {{
@@ -478,99 +395,54 @@ def build_html(lang: str) -> str:
   }}
   .mat-list strong {{ color: #3B2F2F; }}
 
-  /* Page 2 */
-  .steps-lead {{
-    font-size: 8.6pt;
-    color: #5C4D48;
-    margin-bottom: 2.4mm;
-  }}
-  .steps-list {{
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 2.3mm;
-  }}
-  .step {{
-    display: grid;
-    grid-template-columns: 6.6mm 1fr;
-    gap: 2.8mm;
-    align-items: start;
-    background: #FAF6F0;
-    border: 1px solid #E5D9CA;
-    border-radius: 8px;
-    padding: 2.3mm 3.2mm;
-  }}
-  .step-num {{
-    width: 6.6mm;
-    height: 6.6mm;
-    border-radius: 50%;
-    background: #8B623B;
-    color: #FFFDFB;
-    font-weight: 700;
-    font-size: 8.9pt;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-top: 0.4mm;
-  }}
-  .step-body h3 {{
-    font-size: 9.3pt;
-    font-weight: 700;
-    color: #3B2F2F;
-    margin-bottom: 0.7mm;
-  }}
-  .step-body p {{
-    font-size: 8.15pt;
-    line-height: 1.36;
-    color: #4A3D38;
-  }}
-
-  .tips-box {{
+  .tutorial-box {{
     background: #EEF3EE;
     border: 1.2px solid #C6D5C7;
     border-left: 4px solid #4B7558;
-    border-radius: 9px;
-    padding: 3.1mm 4.2mm;
+    border-radius: 10px;
+    padding: 3mm 4.2mm;
   }}
-  .tips-box h2 {{
+  .tutorial-box h2 {{
     font-family: "Liberation Serif", "DejaVu Serif", serif;
-    font-size: 12.2pt;
+    font-size: 12pt;
     color: #2E4A36;
-    margin-bottom: 1.7mm;
+    margin-bottom: 1.2mm;
+    line-height: 1.15;
   }}
-  .tips-list {{
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 1.6mm;
-    font-size: 8.1pt;
+  .tutorial-box p {{
+    font-size: 8.2pt;
     line-height: 1.34;
-    color: #3C4B3F;
+    color: #36473A;
   }}
-  .tips-list li {{
-    padding-left: 3.6mm;
-    position: relative;
-  }}
-  .tips-list li::before {{
-    content: "•";
-    position: absolute;
-    left: 0;
-    top: 0;
+  .tutorial-link {{
+    display: inline-block;
+    margin-top: 1.5mm;
+    padding: 1.3mm 2.8mm;
+    border-radius: 6px;
+    background: #FFFDFB;
+    border: 1px solid #B7C9B8;
+    color: #2E4A36;
+    font-size: 8.1pt;
     font-weight: 700;
-    color: #4B7558;
+    text-decoration: underline;
+    word-break: break-all;
   }}
-  .tips-list strong {{ color: #24392A; }}
+  .tutorial-hint {{
+    margin-top: 1.3mm;
+    font-size: 7.7pt !important;
+    color: #506354 !important;
+  }}
 
   .footer {{
     margin-top: auto;
     border-top: 1px solid #D9CBB9;
-    padding-top: 2.2mm;
+    padding-top: 1.8mm;
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 10mm;
-    font-size: 7.5pt;
-    line-height: 1.3;
+    gap: 8mm;
+    font-size: 7.4pt;
+    line-height: 1.28;
     color: #7C6B63;
   }}
   .footer span:last-child {{
@@ -581,7 +453,6 @@ def build_html(lang: str) -> str:
 </style>
 </head>
 <body>
-  <!-- PAGE 1 -->
   <section class="page">
     <div class="header">
       <div>
@@ -623,34 +494,11 @@ def build_html(lang: str) -> str:
       </ul>
     </div>
 
-    <div class="footer">
-      <span>{t['print_tip']}</span>
-      <span>{t['footer']}</span>
-    </div>
-  </section>
-
-  <!-- PAGE 2 -->
-  <section class="page">
-    <div class="header">
-      <div>
-        <div class="kicker">{t['p2_kicker']}</div>
-        <h1>{t['steps_title']}</h1>
-      </div>
-      <div class="badge">PDF A4 · {VERSION}</div>
-    </div>
-
-    <div class="card">
-      <p class="steps-lead">{t['steps_lead']}</p>
-      <ol class="steps-list">
-        {steps_html}
-      </ol>
-    </div>
-
-    <div class="tips-box">
-      <h2>{t['tips_title']}</h2>
-      <ul class="tips-list">
-        {tips_html}
-      </ul>
+    <div class="tutorial-box">
+      <h2>{t['tutorial_title']}</h2>
+      <p>{t['tutorial_text']}</p>
+      <a class="tutorial-link" href="{t['tutorial_url']}">{t['tutorial_url']}</a>
+      <p class="tutorial-hint">{t['tutorial_hint']}</p>
     </div>
 
     <div class="footer">
@@ -702,11 +550,7 @@ def render_guide(lang: str, out_pdf: Path):
                 print_background=True,
                 prefer_css_page_size=True,
             )
-            # Capture preview screenshots of page 1 and page 2
-            pages_loc = page.locator(".page")
-            count = pages_loc.count()
-            for i in range(count):
-                pages_loc.nth(i).screenshot(path=f"/tmp/smc_pdf_{lang}_p{i+1}.png")
+            page.locator(".page").first.screenshot(path=f"/tmp/smc_pdf_{lang}_p1.png")
             browser.close()
     finally:
         if os.path.exists(tmp_path):
@@ -720,8 +564,8 @@ def main():
     for label, path in (("RU", OUT_PDF_RU), ("EN", OUT_PDF_EN)):
         info = verify_pdf(path)
         print(f"{label}: {path} -> {info}")
-        if info["pages"] != 2:
-            raise SystemExit(f"Expected 2 pages for {label}, got {info['pages']}")
+        if info["pages"] != 1:
+            raise SystemExit(f"Expected 1 page for {label}, got {info['pages']}")
 
 
 if __name__ == "__main__":
