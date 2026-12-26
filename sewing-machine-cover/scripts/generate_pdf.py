@@ -15,7 +15,7 @@ REPO_DIR = Path(__file__).resolve().parents[2]
 OUT_DIR = REPO_DIR / "sewing-machine-cover" / "patterns"
 OUT_PDF_RU = OUT_DIR / "sewing-machine-cover-guide-ru.pdf"
 OUT_PDF_EN = OUT_DIR / "sewing-machine-cover-guide-en.pdf"
-VERSION = "v1.0.1"
+VERSION = "v1.0.2"
 
 PRESETS = [
     ("S", 36, 27, 16),
@@ -62,9 +62,9 @@ def build_svg_diagram(lang: str) -> str:
         lbl_pocket_dim = "Ш + 4 см"
         lbl_pocket_h = "15–21 см"
         lbl_pocket_note = "делится на 2–3 секции"
-        lbl_ruffle = "3. Двойная рюша × 1"
+        lbl_ruffle = "3. Двойная рюша на перед × 1"
         lbl_ruffle_dim = "≈ 1,6 × (Ш + 4 см) × 16 см"
-        lbl_ruffle_fold = "линия сгиба вдоль (лицом наружу)"
+        lbl_ruffle_fold = "линия сгиба вдоль (лицом наружу) · сзади — ×2"
         lbl_ties = "4. Завязки-банты × 4"
         lbl_ties_dim = "1,5×Г + 11 см × 9 см"
         lbl_ties_note = "один конец можно скосить"
@@ -82,9 +82,9 @@ def build_svg_diagram(lang: str) -> str:
         lbl_pocket_dim = "W + 4 cm"
         lbl_pocket_h = "15–21 cm"
         lbl_pocket_note = "divide into 2–3 sections"
-        lbl_ruffle = "3. Double Ruffle × 1"
+        lbl_ruffle = "3. Double Ruffle for Front × 1"
         lbl_ruffle_dim = "≈ 1.6 × (W + 4 cm) × 16 cm"
-        lbl_ruffle_fold = "fold lengthwise (wrong sides together)"
+        lbl_ruffle_fold = "fold lengthwise (wrong sides together) · ×2 for back"
         lbl_ties = "4. Side Bow Ties × 4"
         lbl_ties_dim = "1.5×D + 11 cm × 9 cm"
         lbl_ties_note = "angle one tip for neat bows"
@@ -168,7 +168,7 @@ def build_table_rows(lang: str) -> str:
                 f"<td><strong>{names_ru[code]}</strong><br><span class='muted'>{w}×{h}×{d} см</span></td>"
                 f"<td>{p['w_cut']}×{p['l_cut']} см<br><span class='muted'>верх, подкладка, синтепон</span></td>"
                 f"<td>{p['w_cut']}×{p['p_h']} см<br><span class='muted'>2 дет. + 1 дублерин</span></td>"
-                f"<td>{p['r_len']}×{p['r_h']} см<br><span class='muted'>1 полоса со сгибом</span></td>"
+                f"<td>{p['r_len']}×{p['r_h']} см<br><span class='muted'>на перед (сзади — ×2)</span></td>"
                 f"<td>{p['t_len']}×{p['t_h']} см<br><span class='muted'>4 детали</span></td>"
                 f"</tr>"
             )
@@ -178,7 +178,7 @@ def build_table_rows(lang: str) -> str:
                 f"<td><strong>{names_en[code]}</strong><br><span class='muted'>{w}×{h}×{d} cm</span></td>"
                 f"<td>{cm_in(p['w_cut'])} ×<br>{cm_in(p['l_cut'])}</td>"
                 f"<td>{cm_in(p['w_cut'])} ×<br>{cm_in(p['p_h'])}</td>"
-                f"<td>{cm_in(p['r_len'])} ×<br>{cm_in(p['r_h'])}</td>"
+                f"<td>{cm_in(p['r_len'])} ×<br>{cm_in(p['r_h'])}<br><span class='muted'>front (×2 for back)</span></td>"
                 f"<td>{cm_in(p['t_len'])} ×<br>{cm_in(p['t_h'])}</td>"
                 f"</tr>"
             )
@@ -199,7 +199,7 @@ def build_html(lang: str) -> str:
             "th_size": "Размер машинки (Ш×В×Г)",
             "th_main": "Основа «мостик» (×1)",
             "th_pocket": "Карман (×2)",
-            "th_ruffle": "Двойная рюша (×1)",
+            "th_ruffle": "Рюша на перед (×1)",
             "th_ties": "Банты (×4)",
             "note_measure": "<strong>Как снять мерки:</strong> измерьте корпус машинки в самых широких точках (ширина <strong>Ш</strong>, высота до ручки <strong>В</strong> и глубина с маховиком <strong>Г</strong>). Если нужно точно под нестандартный размер, подставьте свои цифры в онлайн-калькулятор на странице выкройки.",
             "mat_title": "Что понадобится для пошива",
@@ -211,8 +211,9 @@ def build_html(lang: str) -> str:
                 "<strong>Дублерин или флизелин:</strong> тонкий, для укрепления одной детали переднего кармана.",
                 "<strong>Инструменты:</strong> нитки в тон, булавки/зажимы, мел или исчезающий маркер, утюг.",
             ],
+            "quilting_tip": "<strong>Подсказка для ровной стёжки:</strong> перед стёжкой прочертите по линейке полосы (клетку или диагонали) тонким кусочком сухого мыла, портновским мелком или исчезающей/терморучкой по ткани (проверьте на обрезке) и стегайте от центра к краям — мыло счищается щёткой/паром, терморучка исчезает от утюга.",
             "tutorial_title": "Пошаговая инструкция пошива (5 шагов) и советы для новичков",
-            "tutorial_text": "Подробный мастер-класс (стёжка, карман с двойной закрепкой, двойная рюша, банты, пошив из джинсов и вариант без рюши) всегда открыт на сайте:",
+            "tutorial_text": "Подробный мастер-класс (стёжка, карман с двойной закрепкой, двойная рюша, банты, контрастный кант косой бейкой, рюша сзади ×2, пошив из джинсов и вариант без рюши) всегда открыт на сайте:",
             "tutorial_url": "https://vika01083515559.github.io/sewing-machine-cover/?lang=ru#steps",
             "tutorial_hint": "Нажмите на ссылку в PDF или перейдите на страницу проекта — там же работает калькулятор Ш×В×Г.",
             "print_tip": "Печать: формат A4, масштаб 100% · Все детали кроятся по сантиметровой ленте.",
@@ -228,7 +229,7 @@ def build_html(lang: str) -> str:
             "th_size": "Machine Size (W×H×D)",
             "th_main": "Main Panel (×1)",
             "th_pocket": "Pocket (×2)",
-            "th_ruffle": "Double Ruffle (×1)",
+            "th_ruffle": "Front Ruffle (×1)",
             "th_ties": "Bow Ties (×4)",
             "note_measure": "<strong>How to measure:</strong> measure your machine at the widest points — width <strong>W</strong>, height including handle <strong>H</strong>, and depth including handwheel <strong>D</strong>. Need a custom size? Use the live calculator on the pattern page.",
             "mat_title": "Materials Checklist",
@@ -240,8 +241,9 @@ def build_html(lang: str) -> str:
                 "<strong>Fusible interfacing:</strong> lightweight, to reinforce one front pocket layer.",
                 "<strong>Notions:</strong> matching thread, pins or clips, chalk/disappearing marker, iron.",
             ],
+            "quilting_tip": "<strong>Straight quilting tip:</strong> before quilting, draw lines with a ruler using a thin dry soap sliver, tailor's chalk, or a disappearing/heat-erasable pen (test on a scrap first) and quilt from the center outward — soap/chalk brushes or steams off, and heat-erasable marks vanish with an iron.",
             "tutorial_title": "Step-by-Step Sewing Tutorial (5 Steps) &amp; Beginner Tips",
-            "tutorial_text": "Follow the full illustrated guide (quilting, divided pocket, double ruffle, side bows, upcycled denim &amp; no-ruffle option) on our website:",
+            "tutorial_text": "Follow the full guide (quilting, divided pocket, double ruffle, side bows, contrast bias-tape edging, optional back ruffle ×2, upcycled denim &amp; no-ruffle option) on our website:",
             "tutorial_url": "https://vika01083515559.github.io/sewing-machine-cover/?lang=en#steps",
             "tutorial_hint": "Click the link above or visit the project page — the live W×H×D calculator is there too.",
             "print_tip": "Print: A4 paper, 100% scale · Cut every rectangle directly with a ruler or tape measure.",
@@ -275,18 +277,18 @@ def build_html(lang: str) -> str:
   .page {{
     width: 210mm;
     height: 297mm;
-    padding: 9.5mm 12.5mm 8.5mm;
+    padding: 8.5mm 12mm 7.5mm;
     background: #FAF6F0;
     position: relative;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    gap: 3mm;
+    gap: 2.5mm;
   }}
 
   .header {{
     border-bottom: 1.5px solid #D9CBB9;
-    padding-bottom: 2.5mm;
+    padding-bottom: 2.2mm;
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
@@ -302,15 +304,15 @@ def build_html(lang: str) -> str:
   }}
   h1 {{
     font-family: "Liberation Serif", "DejaVu Serif", serif;
-    font-size: 19pt;
+    font-size: 18.8pt;
     line-height: 1.06;
     color: #3B2F2F;
     font-weight: 700;
   }}
   .subtitle {{
-    font-size: 8.4pt;
+    font-size: 8.3pt;
     color: #5C4D48;
-    margin-top: 1mm;
+    margin-top: 0.9mm;
   }}
   .badge {{
     flex-shrink: 0;
@@ -328,47 +330,47 @@ def build_html(lang: str) -> str:
     background: #FFFDFB;
     border: 1px solid #E5D9CA;
     border-radius: 10px;
-    padding: 3.1mm 4.2mm;
+    padding: 2.7mm 4mm;
   }}
   .section-title {{
     font-family: "Liberation Serif", "DejaVu Serif", serif;
-    font-size: 12.6pt;
+    font-size: 12.2pt;
     font-weight: 700;
     color: #3B2F2F;
-    margin-bottom: 1.8mm;
+    margin-bottom: 1.5mm;
     line-height: 1.12;
   }}
 
   table {{
     width: 100%;
     border-collapse: collapse;
-    font-size: 8.3pt;
+    font-size: 8.15pt;
   }}
   th {{
     background: #F3ECE2;
     color: #3B2F2F;
     font-weight: 700;
     text-align: left;
-    padding: 1.9mm 2.2mm;
+    padding: 1.6mm 2mm;
     border-bottom: 1.2px solid #D9CBB9;
   }}
   td {{
-    padding: 1.9mm 2.2mm;
+    padding: 1.55mm 2mm;
     border-bottom: 1px solid #EDE3D5;
     vertical-align: top;
-    line-height: 1.28;
+    line-height: 1.24;
   }}
   tr:last-child td {{ border-bottom: none; }}
-  .muted {{ color: #7C6B63; font-size: 7.5pt; }}
+  .muted {{ color: #7C6B63; font-size: 7.3pt; }}
 
   .note {{
-    margin-top: 2mm;
-    padding: 2mm 2.8mm;
+    margin-top: 1.8mm;
+    padding: 1.7mm 2.6mm;
     border-radius: 7px;
     background: #FBF4E8;
     border-left: 3px solid #8B623B;
-    font-size: 8.1pt;
-    line-height: 1.32;
+    font-size: 7.9pt;
+    line-height: 1.3;
     color: #5C4D48;
   }}
 
@@ -376,9 +378,9 @@ def build_html(lang: str) -> str:
     list-style: none;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 1.7mm 4.5mm;
-    font-size: 8.2pt;
-    line-height: 1.32;
+    gap: 1.4mm 4.5mm;
+    font-size: 8.1pt;
+    line-height: 1.3;
     color: #5C4D48;
   }}
   .mat-list li {{
@@ -400,7 +402,7 @@ def build_html(lang: str) -> str:
     border: 1.2px solid #C6D5C7;
     border-left: 4px solid #4B7558;
     border-radius: 10px;
-    padding: 3mm 4.2mm;
+    padding: 2.6mm 4mm;
   }}
   .tutorial-box h2 {{
     font-family: "Liberation Serif", "DejaVu Serif", serif;
@@ -492,6 +494,7 @@ def build_html(lang: str) -> str:
       <ul class="mat-list">
         {mats_html}
       </ul>
+      <p class="note">{t['quilting_tip']}</p>
     </div>
 
     <div class="tutorial-box">

@@ -1,6 +1,6 @@
 /* ==========================================================================
    Чехол-органайзер на швейную машинку — единый тёплый стиль CraftyNook Home
-   Версия: v1.0.1
+   Версия: v1.0.2
    ========================================================================== */
 
 :root {
@@ -520,6 +520,82 @@ a:hover {
   transform: translateY(-1px);
 }
 
+/* --- Приглашение в Дзен (СТРОГО ТОЛЬКО ДЛЯ RU) --- */
+.dzen-cta {
+  margin-top: 14px;
+  padding: 18px 20px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, #f6efe5 0%, #efe4d4 100%);
+  border: 1.5px solid rgba(139, 98, 59, 0.3);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 20px;
+}
+
+.dzen-cta-content {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.dzen-cta-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 253, 251, 0.92);
+  border: 1px solid rgba(139, 98, 59, 0.28);
+  color: var(--accent-hover);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.dzen-cta-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.6vw, 27px);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink-primary);
+}
+
+.dzen-cta-text {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+
+.dzen-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: #fffdfb;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 10px 22px -12px rgba(112, 76, 43, 0.55);
+  transition: background-color 0.16s ease, transform 0.14s ease;
+}
+
+.dzen-cta-btn:hover {
+  background: var(--accent-hover);
+  color: #fffdfb;
+  transform: translateY(-1px);
+}
+
 /* --- 3. Раздел «Как сшить» + рамочка «Советы для новичков» --- */
 .steps-card {
   margin-top: 14px;
@@ -763,10 +839,11 @@ a:hover {
 }
 
 .more-pattern-card {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 12px 14px;
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  align-items: start;
+  gap: 11px;
+  padding: 11px 12px;
   border-radius: var(--radius-md);
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
@@ -782,8 +859,25 @@ a:hover {
   color: var(--ink-primary);
 }
 
+.more-pattern-thumb {
+  width: 72px;
+  height: 72px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-tint);
+  flex-shrink: 0;
+}
+
+.more-pattern-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
 .more-pattern-tag {
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -791,14 +885,14 @@ a:hover {
 }
 
 .more-pattern-name {
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 800;
-  line-height: 1.25;
+  line-height: 1.22;
 }
 
 .more-pattern-desc {
-  font-size: 13.5px;
-  line-height: 1.35;
+  font-size: 12.8px;
+  line-height: 1.32;
   color: var(--ink-secondary);
 }
 
@@ -889,6 +983,17 @@ a:hover {
   }
 
   .pdf-btn {
+    width: 100%;
+  }
+
+  .dzen-cta {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .dzen-cta-btn {
     width: 100%;
   }
 
