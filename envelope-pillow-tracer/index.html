@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Трассировщик подушки-конверта 1:1 — CraftyNook Home</title>
+  <meta name="description" content="Локальный SVG-редактор для точной обводки подушки-конверта с сердцем поверх фото, авторасчёта размеров и экспорта векторной PDF-выкройки формата A4 (1:1).">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Верхняя панель -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">✉</div>
+        <div>
+          <div class="brand-title">
+            Трассировщик подушки-конверта
+            <span class="version-badge" id="app-version">v1.0.0</span>
+          </div>
+          <div class="brand-sub">Точная обводка поверх фото • Технический чертёж • PDF A4 (1:1)</div>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist" aria-label="Режимы работы">
+        <button class="tab-btn active" id="tab-btn-trace" data-tab="trace" role="tab" aria-selected="true">1. Обводка по фото</button>
+        <button class="tab-btn" id="tab-btn-blueprint" data-tab="blueprint" role="tab" aria-selected="false">2. Технический чертёж</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="btn btn-sm" id="btn-save-json" title="Сохранить координаты в JSON">💾 JSON</button>
+        <button class="btn btn-sm" id="btn-load-json" title="Загрузить координаты из JSON">📂 Открыть</button>
+        <input type="file" id="input-load-json" accept=".json,application/json" hidden>
+        <button class="btn btn-sm" id="btn-print" title="Печать через браузер (@page A4, 12 мм)">🖨 Печать</button>
+        <button class="btn btn-primary" id="btn-export-pdf">📄 Скачать PDF-выкройку (A4)</button>
+      </div>
+    </header>
+
+    <!-- ВКЛАДКА 1: ОБВОДКА ПО ФОТО -->
+    <section class="tab-panel active" id="tab-trace" role="tabpanel">
+      <aside class="sidebar">
+        <div class="section-card">
+          <h2 class="section-title">Фото-подложка</h2>
+          <div class="slider-row">
+            <label for="photo-opacity">Прозрачность</label>
+            <input type="range" id="photo-opacity" min="0" max="100" value="85">
+            <span class="slider-val" id="photo-opacity-val">85%</span>
+          </div>
+          <div class="btn-pair">
+            <button class="btn btn-sm" id="btn-upload-photo">🖼 Заменить фото</button>
+            <button class="btn btn-sm" id="btn-reset-nodes">↺ Сброс узлов</button>
+          </div>
+          <input type="file" id="input-photo" accept="image/png,image/jpeg,image/webp,image/*" hidden>
+        </div>
+
+        <div class="section-card">
+          <h2 class="section-title">Калибровка (готовый размер)</h2>
+          <div class="field-row">
+            <div class="field">
+              <label for="input-width-cm">Ширина, см</label>
+              <input type="number" id="input-width-cm" min="15" max="90" step="0.5" value="40">
+            </div>
+            <div class="field">
+              <label for="input-height-cm">Высота, см</label>
+              <input type="number" id="input-height-cm" min="15" max="90" step="0.5" value="30">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="input-seam-linen">Припуск лён, см</label>
+              <input type="number" id="input-seam-linen" min="0" max="3" step="0.1" value="1.0">
+            </div>
+            <div class="field">
+              <label for="input-stitch-mm">Отстрочка, мм</label>
+              <input type="number" id="input-stitch-mm" min="2" max="12" step="0.5" value="6.5">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="input-overlap-cm">Запах спинки, см</label>
+              <input type="number" id="input-overlap-cm" min="10" max="20" step="0.5" value="14">
+            </div>
+            <div class="field">
+              <label for="input-heart-qty">Сердце на PDF</label>
+              <select id="input-heart-qty">
+                <option value="both" selected>×1 или ×2</option>
+                <option value="1">×1 (плоское)</option>
+                <option value="2">×2 (объёмное)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <h2 class="section-title">Слои и симметрия</h2>
+          <div class="toggle-list">
+            <label class="toggle-item">
+              <input type="checkbox" id="chk-symmetry" checked>
+              <strong>Симметрия по вертикальной оси</strong>
+            </label>
+            <label class="toggle-item">
+              <input type="checkbox" id="layer-outer" checked>
+              <span class="swatch" style="background:#0284c7"></span>
+              1. Внешний контур (рамка)
+            </label>
+            <label class="toggle-item">
+              <input type="checkbox" id="layer-top-flap" checked>
+              <span class="swatch" style="background:#d9480f"></span>
+              2. Верхний клапан
+            </label>
+            <label class="toggle-item">
+              <input type="checkbox" id="layer-bottom-flap" checked>
+              <span class="swatch" style="background:#2b8a3e"></span>
+              3. Нижний клапан
+            </label>
+            <label class="toggle-item">
+              <input type="checkbox" id="layer-sides" checked>
+              <span class="swatch" style="background:#868e96"></span>
+              4. Боковые секции
+            </label>
+            <label class="toggle-item">
+              <input type="checkbox" id="layer-heart" checked>
+              <span class="swatch" style="background:#e67700"></span>
+              5. Сердце (кривые Безье)
+            </label>
+            <label class="toggle-item">
+              <input type="checkbox" id="layer-stitch" checked>
+              <span class="swatch" style="background:#6e6459"></span>
+              Декоративная строчка
+            </label>
+            <label class="toggle-item">
+              <input type="checkbox" id="layer-handles" checked>
+              Контрольные узлы и рычаги
+            </label>
+          </div>
+          <div class="field">
+            <label>Редактируемая половина сердца</label>
+            <div class="segmented" role="group" aria-label="Сторона редактирования сердца">
+              <button type="button" id="btn-heart-right" class="active">Правая ½</button>
+              <button type="button" id="btn-heart-left">Левая ½</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="hint-box">
+          Перетаскивайте цветные кружки прямо по швам на фото. При включённой симметрии парные углы двигаются зеркально относительно центральной оси. Колесо мыши масштабирует холст, перетаскивание фона сдвигает вид.
+        </div>
+      </aside>
+
+      <main class="canvas-area">
+        <div class="canvas-hud">
+          <div class="hud-pill">
+            <strong id="hud-file">Gemini_Generated_Image.png</strong>
+            <span id="hud-img-size" style="color:#6e6459">1333×2000 px</span>
+          </div>
+          <div class="hud-pill">
+            <button class="btn btn-sm" id="btn-fit-pillow" title="Крупно на подушку">⌖ Подушка</button>
+            <button class="btn btn-sm" id="btn-fit-all" title="Показать всё фото">⤢ Всё фото</button>
+            <button class="btn btn-sm btn-icon" id="btn-zoom-out" title="Уменьшить">−</button>
+            <strong id="hud-zoom">100%</strong>
+            <button class="btn btn-sm btn-icon" id="btn-zoom-in" title="Приблизить">+</button>
+          </div>
+        </div>
+
+        <svg id="trace-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Интерактивная обводка подушки-конверта поверх фото">
+          <g id="trace-viewport">
+            <image id="trace-photo" href="Gemini_Generated_Image.png" x="0" y="0" width="1333" height="2000" opacity="0.85" preserveAspectRatio="none" />
+            <g id="trace-overlay-sides"></g>
+            <g id="trace-overlay-outer"></g>
+            <g id="trace-overlay-bottom"></g>
+            <g id="trace-overlay-top"></g>
+            <g id="trace-overlay-stitch"></g>
+            <g id="trace-overlay-axis"></g>
+            <g id="trace-overlay-heart"></g>
+            <g id="trace-overlay-handles"></g>
+          </g>
+        </svg>
+      </main>
+
+      <aside class="sidebar sidebar-right">
+        <div class="section-card">
+          <h2 class="section-title">Авторасчёт размеров (см)</h2>
+          <div class="metrics-list" id="live-metrics"></div>
+        </div>
+
+        <div class="section-card">
+          <h2 class="section-title">Фетровое сердце (1:1)</h2>
+          <div class="metrics-list" id="live-heart-metrics"></div>
+          <p class="hint-box" style="margin:0;">
+            Второй лист PDF содержит контрольный квадрат <strong>5 × 5 см</strong> (50 × 50 мм) и векторный шаблон сердца без припусков (0 мм) с пунктиром шва 3 мм.
+          </p>
+        </div>
+
+        <button class="btn btn-green btn-full" id="btn-open-blueprint">Открыть технический чертёж →</button>
+      </aside>
+    </section>
+
+    <!-- ВКЛАДКА 2: ТЕХНИЧЕСКИЙ ЧЕРТЁЖ -->
+    <section class="tab-panel" id="tab-blueprint" role="tabpanel">
+      <div class="blueprint-page">
+        <article class="blueprint-card">
+          <div class="blueprint-header">
+            <div>
+              <h1>Технический чертёж подушки-конверта</h1>
+              <div class="blueprint-subtitle" id="blueprint-meta">Ортогональная схема • Размер 40,0 × 30,0 см • Сетка 1 см / 5 см</div>
+            </div>
+            <div class="topbar-actions no-print">
+              <button class="btn btn-sm" id="btn-back-trace">← Вернуться к обводке</button>
+              <button class="btn btn-primary btn-sm" id="btn-export-pdf-2">📄 Скачать PDF-выкройку (A4)</button>
+            </div>
+          </div>
+          <svg id="blueprint-svg" viewBox="0 0 980 680" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ортогональный технический чертёж подушки-конверта с размерными линиями"></svg>
+        </article>
+
+        <article class="blueprint-card">
+          <div class="blueprint-header">
+            <div>
+              <h2>Лист 2: Шаблон сердца 1:1 (Actual Size)</h2>
+              <div class="blueprint-subtitle">Жёсткий фетр 1–1,2 мм • Без припусков (0 мм) • Декоративный ручной шов 3 мм</div>
+            </div>
+          </div>
+          <div class="heart-preview-grid">
+            <svg id="heart-preview-svg" viewBox="0 0 280 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Превью шаблона сердца с контрольным квадратом 5 на 5 см"></svg>
+            <div id="heart-sheet-info"></div>
+          </div>
+        </article>
+
+        <article class="blueprint-card">
+          <div class="blueprint-header">
+            <div>
+              <h2>Таблица раскроя деталей (см)</h2>
+              <div class="blueprint-subtitle">Лён: припуск по умолчанию 1,0 см по всем срезам • Фетр 1–1,2 мм: 0 мм • Спинка в двух вариантах</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="cut-table">
+              <thead>
+                <tr>
+                  <th>Деталь</th>
+                  <th>Материал</th>
+                  <th>Кол-во</th>
+                  <th>В готовом виде</th>
+                  <th>Припуски</th>
+                  <th>С припусками</th>
+                </tr>
+              </thead>
+              <tbody id="cut-table-body"></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <div class="status-toast" id="status-toast" role="status" aria-live="polite"></div>
+
+  <script src="lib/jspdf.umd.min.js"></script>
+  <script src="lib/font-cyrillic.js"></script>
+  <script src="geometry.js"></script>
+  <script src="pdf-export.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
