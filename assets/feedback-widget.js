@@ -1,13 +1,13 @@
 /* ==========================================================================
    CraftyNook Home — Общий виджет обратной связи (2 кнопки + форма с чипсами)
-   Поддержка RU / EN, реальная отправка в Web3Forms + Яндекс.Метрика
-   Версия: v1.1.0
+   Поддержка RU / EN / FR / DE / ES, реальная отправка в Web3Forms + Яндекс.Метрика
+   Версия: v1.1.1
    ========================================================================== */
 
 (() => {
   'use strict';
 
-  const WIDGET_VERSION = '1.1.0';
+  const WIDGET_VERSION = '1.1.1';
   const YM_COUNTER_ID = 114926101;
   const WEB3FORMS_ACCESS_KEY = 'f6a4b49f-2e80-4435-8d64-a833e1471eb7';
   const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
@@ -62,11 +62,83 @@
       errNetwork: 'Could not send your message. Please check your connection and try again — your text was preserved.',
       successMsg: 'Thank you! Your message has been sent',
     },
+    fr: {
+      kicker: 'Votre avis',
+      titlePattern: 'Tout est clair dans ce patron ?',
+      titleHome: 'Une question ou une idée de patron ?',
+      subtitle: 'Répondez en un clic ou écrivez-nous — nous lisons chaque message.',
+      btnYes: '👍 Oui, tout est clair',
+      btnAsk: '💬 J’ai une question ou une idée',
+      yesNote: 'Merci pour votre retour ! Si une question ou une idée vous vient, cliquez sur le bouton à côté.',
+      topicsLabel: 'Sujet',
+      topics: [
+        { value: 'pattern-question', label: 'Question sur le patron' },
+        { value: 'new-idea', label: 'Idée de nouveau patron' },
+        { value: 'page-issue', label: 'Erreur sur la page / le PDF' },
+      ],
+      messageLabel: 'Votre message',
+      messagePlaceholder: 'Écrivez votre question, remarque ou idée de patron...',
+      emailLabel: 'E-mail pour la réponse (facultatif)',
+      emailPlaceholder: 'name@example.com',
+      submitBtn: 'Envoyer',
+      sendingBtn: 'Envoi...',
+      errEmpty: 'Veuillez écrire un court message avant d’envoyer.',
+      errNetwork: 'Impossible d’envoyer le message. Vérifiez votre connexion et réessayez — votre texte est conservé.',
+      successMsg: 'Merci ! Votre message a bien été envoyé',
+    },
+    de: {
+      kicker: 'Feedback',
+      titlePattern: 'Ist in dieser Anleitung alles klar?',
+      titleHome: 'Eine Frage oder eine neue Idee?',
+      subtitle: 'Antworte mit einem Klick oder schreib uns — wir lesen jede Nachricht.',
+      btnYes: '👍 Ja, alles ist klar',
+      btnAsk: '💬 Ich habe eine Frage oder Idee',
+      yesNote: 'Danke für deine Rückmeldung! Falls noch Fragen auftauchen, klicke einfach auf den Button daneben.',
+      topicsLabel: 'Thema',
+      topics: [
+        { value: 'pattern-question', label: 'Frage zur Anleitung' },
+        { value: 'new-idea', label: 'Neue Schnittmuster-Idee' },
+        { value: 'page-issue', label: 'Fehler auf der Seite / im PDF' },
+      ],
+      messageLabel: 'Deine Nachricht',
+      messagePlaceholder: 'Teile deine Frage, Anregung oder neue Idee...',
+      emailLabel: 'E-Mail für die Antwort (optional)',
+      emailPlaceholder: 'name@example.com',
+      submitBtn: 'Absenden',
+      sendingBtn: 'Wird gesendet...',
+      errEmpty: 'Bitte gib vor dem Absenden eine kurze Nachricht ein.',
+      errNetwork: 'Nachricht konnte nicht gesendet werden. Bitte prüfe deine Verbindung und versuche es erneut.',
+      successMsg: 'Vielen Dank! Deine Nachricht wurde gesendet',
+    },
+    es: {
+      kicker: 'Opinión',
+      titlePattern: '¿Está todo claro en este patrón?',
+      titleHome: '¿Tienes una duda o idea de patrón?',
+      subtitle: 'Responde en un clic o escríbenos — leemos cada mensaje.',
+      btnYes: '👍 Sí, todo está claro',
+      btnAsk: '💬 Tengo una duda o idea',
+      yesNote: '¡Gracias por avisarnos! Si surge cualquier pregunta o idea, pulsa el botón de al lado.',
+      topicsLabel: 'Tema',
+      topics: [
+        { value: 'pattern-question', label: 'Pregunta sobre el patrón' },
+        { value: 'new-idea', label: 'Idea de nuevo patrón' },
+        { value: 'page-issue', label: 'Error en la página / PDF' },
+      ],
+      messageLabel: 'Tu mensaje',
+      messagePlaceholder: 'Cuéntanos tu pregunta, sugerencia o idea de nuevo patrón...',
+      emailLabel: 'Correo para responder (opcional)',
+      emailPlaceholder: 'name@example.com',
+      submitBtn: 'Enviar',
+      sendingBtn: 'Enviando...',
+      errEmpty: 'Por favor, escribe un breve mensaje antes de enviar.',
+      errNetwork: 'No se pudo enviar el mensaje. Revisa tu conexión e inténtalo de nuevo — tu texto se ha conservado.',
+      successMsg: '¡Gracias! Tu mensaje ha sido enviado',
+    },
   };
 
   function getLang() {
     const docLang = (document.documentElement.lang || 'ru').toLowerCase().slice(0, 2);
-    return docLang === 'ru' ? 'ru' : 'en';
+    return I18N[docLang] ? docLang : 'en';
   }
 
   function escapeHtml(value) {

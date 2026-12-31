@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Чехол-органайзер на швейную машинку — бесплатная памятка PDF A4 и мастер-класс | CraftyNook Home</title>
-  <meta name="description" content="Как сшить стёганый чехол-органайзер на швейную машинку с карманами, рюшей с подгибкой низа и бантами по бокам. Онлайн-калькулятор раскроя под ваши мерки, 2 PDF-памятки A4 (RU и EN) и понятная инструкция для новичков." />
+  <meta name="description" content="Как сшить стёганый чехол-органайзер на швейную машинку с карманами, двойной рюшей, бантами и окантовкой края. Онлайн-калькулятор раскроя под ваши мерки, PDF-памятки A4 (RU и EN) и понятная инструкция на 5 языках (RU, EN, FR, DE, ES)." />
   <meta name="pinterest-rich-pin" content="true" />
 
   <link rel="canonical" href="https://vika01083515559.github.io/sewing-machine-cover/" />
@@ -15,13 +15,16 @@
   <meta property="og:site_name" content="CraftyNook Home" />
   <meta property="og:locale" content="ru_RU" />
   <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="fr_FR" />
+  <meta property="og:locale:alternate" content="de_DE" />
+  <meta property="og:locale:alternate" content="es_ES" />
   <meta property="og:url" content="https://vika01083515559.github.io/sewing-machine-cover/" />
   <meta property="og:title" content="Чехол-органайзер на швейную машинку — раскрой по меркам и PDF-памятка A4" />
-  <meta property="og:description" content="Простой мастер-класс на один вечер: стёганый чехол с карманами, рюшей с подгибкой низа и бантами по бокам + калькулятор Ш×В×Г и бесплатный PDF A4." />
+  <meta property="og:description" content="Простой мастер-класс на один вечер: стёганый чехол с карманами, двойной рюшей, бантами и окантовкой края + калькулятор Ш×В×Г и бесплатный PDF A4." />
   <meta property="og:image" content="https://vika01083515559.github.io/sewing-machine-cover/images/hero.webp" />
   <meta property="og:image:width" content="848" />
   <meta property="og:image:height" content="1264" />
-  <meta property="og:image:alt" content="Стёганый льняной чехол-органайзер на швейную машинку с шалфейными карманами, рюшей и бантами по бокам" />
+  <meta property="og:image:alt" content="Стёганый льняной чехол-органайзер на швейную машинку с шалфейными карманами, двойной рюшей и бантами по бокам" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Чехол-органайзер на швейную машинку — PDF-памятка A4" />
   <meta name="twitter:description" content="Калькулятор раскроя Ш×В×Г, бесплатные PDF-памятки RU и EN и 5 понятных шагов пошива для новичков." />
@@ -53,7 +56,7 @@
         {
           "@type": "Article",
           "headline": "Чехол-органайзер на швейную машинку — бесплатная памятка PDF A4 и мастер-класс",
-          "description": "Пошаговая инструкция для новичков, калькулятор раскроя Ш×В×Г и бесплатные PDF-памятки A4 (RU и EN) для пошива чехла-органайзера с карманами, рюшей с подгибкой низа и бантами.",
+          "description": "Пошаговая инструкция для новичков, калькулятор раскроя Ш×В×Г и бесплатные PDF-памятки A4 (RU и EN) для пошива чехла-органайзера с карманами, двойной рюшей, бантами и окантовкой края.",
           "image": "https://vika01083515559.github.io/sewing-machine-cover/images/hero.webp",
           "mainEntityOfPage": {
             "@type": "WebPage",
@@ -62,8 +65,8 @@
           "author": { "@type": "Organization", "name": "CraftyNook Home" },
           "publisher": { "@type": "Organization", "name": "CraftyNook Home", "url": "https://vika01083515559.github.io/" },
           "datePublished": "2026-12-26",
-          "dateModified": "2026-12-26",
-          "inLanguage": "ru"
+          "dateModified": "2026-12-31",
+          "inLanguage": ["ru", "en", "fr", "de", "es"]
         },
         {
           "@type": "FAQPage",
@@ -99,7 +102,7 @@
   </script>
 </head>
 <body>
-  <!-- Шапка: бренд + кнопка Дзен (только RU) + RU | EN -->
+  <!-- Шапка: бренд + кнопка Дзен (только RU) + выпадающий выбор языка -->
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a class="brand" data-base-href="../" href="../?lang=ru" aria-label="CraftyNook Home">
@@ -127,9 +130,16 @@
           aria-label="Открыть канал CraftyNook Home в Дзене"
         >Дзен ↗</a>
 
-        <div class="lang-toggle" role="group" aria-label="Language / Язык">
-          <button type="button" class="lang-btn is-active" data-lang="ru" aria-pressed="true">RU</button>
-          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        <div class="lang-switcher lang-select-wrap">
+          <span class="lang-select-globe" aria-hidden="true">🌐</span>
+          <select class="lang-select" id="lang-select" aria-label="Language / Язык">
+            <option value="ru">RU</option>
+            <option value="en">EN</option>
+            <option value="fr">FR</option>
+            <option value="de">DE</option>
+            <option value="es">ES</option>
+          </select>
+          <span class="lang-select-arrow" aria-hidden="true">▾</span>
         </div>
       </div>
     </div>
@@ -152,7 +162,7 @@
         <div class="hero-content">
           <h1 class="hero-title" id="page-title" data-i18n="heroTitle">Чехол-органайзер на швейную машинку с карманами, рюшей и бантами</h1>
 
-          <ul class="hero-tags" aria-label="Параметры проекта">
+          <ul class="hero-tags" data-i18n-aria="heroTagsAria" aria-label="Параметры проекта">
             <li class="hero-tag" data-i18n="tag1">За 1 вечер</li>
             <li class="hero-tag" data-i18n="tag2">Прямой раскрой</li>
             <li class="hero-tag" data-i18n="tag3">PDF-памятка A4</li>
@@ -237,14 +247,14 @@
           <p class="pdf-pieces" data-i18n="pdfPieces">На одном листе: схема раскроя 5 деталей (включая окантовку и двойную рюшу) с формулами Ш×В×Г, таблица размеров (S / M / L) и список материалов. Пошаговый пошив и советы для новичков — ниже на этой странице.</p>
           <p class="pdf-note">
             <span data-i18n-html="pdfAltPrefix">Также доступна версия на другом языке:</span>
-            <a id="alt-pdf-link" href="patterns/sewing-machine-cover-guide-en.pdf?v=1.0.5" download="sewing-machine-cover-guide-en.pdf" data-i18n="pdfAltLink">English PDF (A4)</a>
+            <a id="alt-pdf-link" href="patterns/sewing-machine-cover-guide-en.pdf?v=1.0.6" download="sewing-machine-cover-guide-en.pdf" data-i18n="pdfAltLink">English PDF (A4)</a>
           </p>
         </div>
 
         <a
           class="pdf-btn"
           id="download-pdf-btn"
-          href="patterns/sewing-machine-cover-guide-ru.pdf?v=1.0.5"
+          href="patterns/sewing-machine-cover-guide-ru.pdf?v=1.0.6"
           download="sewing-machine-cover-guide-ru.pdf"
           data-i18n="downloadBtn"
         >↓ Скачать PDF-памятку (RU, A4)</a>
@@ -290,6 +300,7 @@
             <span class="step-num" aria-hidden="true">5</span>
             <div class="step-body">
               <h3 class="step-heading" data-i18n="step5Title">Окантовка периметра (3 способа на выбор)</h3>
+              <p class="step-text" data-i18n-html="step5Scope">Окантуйте оба боковых среза и нижний край спинки (спереди, где уже пришита рюша, окантовывать край поверх неё не нужно — внутренний шов притачивания рюши с изнанки просто закройте оставшимся отрезком бейки или обметайте зигзагом/оверлоком).</p>
               <ol class="binding-methods">
                 <li data-i18n-html="step5Method1"><strong>Классический (в два приёма — самый аккуратный):</strong> притачайте развёрнутую бейку с изнанки (припуск 0,7–1 см), обогните срез на лицевую сторону, перекрыв первую строчку на 1–2 мм, зафиксируйте клипсами и проложите отделочную строчку в край (1–2 мм от сгиба).</li>
                 <li data-i18n-html="step5Method2"><strong>Быстрый (в один приём — удобно новичкам):</strong> заутюжьте бейку пополам так, чтобы нижняя сторона была на 1–2 мм шире верхней (тогда она точно захватится строчкой), вложите срез чехла внутрь, сколите клипсами и прострочите за один проход с лицевой стороны (можно использовать лапку для окантовки).</li>
@@ -420,14 +431,14 @@
           >Дзен ↗</a>
           <a class="footer-privacy" data-base-href="../privacy.html" href="../privacy.html?lang=ru" data-i18n="footerPrivacy">Политика конфиденциальности</a>
           <a class="footer-top" href="#top" data-i18n="backToTop">Наверх ↑</a>
-          <span class="footer-version" id="app-version" title="Версия страницы">v1.0.5</span>
+          <span class="footer-version" id="app-version" title="Версия страницы">v1.0.6</span>
         </div>
       </div>
     </div>
   </footer>
 
-  <script src="app.js"></script>
-  <script src="../assets/feedback-widget.js" defer></script>
+  <script src="app.js?v=1.0.6"></script>
+  <script src="../assets/feedback-widget.js?v=1.1.1" defer></script>
   <script src="../cookie-banner.js" data-privacy-href="../privacy.html"></script>
 </body>
 </html>

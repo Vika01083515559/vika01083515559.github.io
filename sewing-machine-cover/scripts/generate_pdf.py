@@ -15,7 +15,7 @@ REPO_DIR = Path(__file__).resolve().parents[2]
 OUT_DIR = REPO_DIR / "sewing-machine-cover" / "patterns"
 OUT_PDF_RU = OUT_DIR / "sewing-machine-cover-guide-ru.pdf"
 OUT_PDF_EN = OUT_DIR / "sewing-machine-cover-guide-en.pdf"
-VERSION = "v1.0.5"
+VERSION = "v1.0.6"
 
 PRESETS = [
     ("S", 36, 27, 16),
@@ -228,6 +228,7 @@ def build_html(lang: str) -> str:
             ],
             "quilting_tip": "<strong>Подсказка для ровной стёжки:</strong> сложите подкладку (лицом вниз), синтепон и основу (лицом вверх) — «сэндвич», прочертите полосы по линейке (мыло, мелок или терморучка с тестом на обрезке) и стегайте все 3 слоя от центра к краям.",
             "tutorial_title": "Пошаговая инструкция пошива (5 шагов) и советы для новичков",
+            "step5_note": "<strong>Шаг 5 — окантовка вокруг рюши:</strong> окантуйте оба боковых среза и нижний край спинки (спереди, где уже пришита рюша, окантовывать край поверх неё не нужно — внутренний шов притачивания рюши с изнанки просто закройте оставшимся отрезком бейки или обметайте зигзагом/оверлоком).",
             "tutorial_text": "Подробный мастер-класс (стёжка 3 слоёв, карман на 3 секции, двойная рюша, 4 завязки, 3 способа окантовки с уголками 45° и вариант без бейки) всегда открыт на сайте:",
             "tutorial_url": "https://vika01083515559.github.io/sewing-machine-cover/?lang=ru#steps",
             "tutorial_hint": "Нажмите на ссылку в PDF или перейдите на страницу проекта — там же работает калькулятор Ш×В×Г.",
@@ -259,6 +260,7 @@ def build_html(lang: str) -> str:
             ],
             "quilting_tip": "<strong>Straight quilting tip:</strong> stack lining (right side down), batting, and outer fabric (right side up), draw lines with a ruler (soap, chalk, or heat-erasable pen — test on a scrap first), and quilt all 3 layers from the center outward.",
             "tutorial_title": "Step-by-Step Sewing Tutorial (5 Steps) &amp; Beginner Tips",
+            "step5_note": "<strong>Step 5 — binding around the ruffle:</strong> bind both side edges and the back bottom edge (no need to bind over the front ruffle — simply enclose the front ruffle seam allowance on the wrong side with a remaining strip of binding, or finish it with a zigzag/serger stitch).",
             "tutorial_text": "Follow the full guide (3-layer quilting, 3-section pocket, double ruffle, 4 bow ties, 3 edge-binding methods with 45° mitered corners &amp; no-binding option) on our website:",
             "tutorial_url": "https://vika01083515559.github.io/sewing-machine-cover/?lang=en#steps",
             "tutorial_hint": "Click the link above or visit the project page — the live W×H×D calculator is there too.",
@@ -445,9 +447,19 @@ def build_html(lang: str) -> str:
     text-decoration: underline;
     word-break: break-all;
   }}
+  .step5-note {{
+    margin-top: 1.4mm;
+    padding: 1.4mm 2.3mm;
+    border-radius: 6px;
+    background: #FFFDFB;
+    border-left: 3px solid #8B623B;
+    font-size: 7.8pt !important;
+    line-height: 1.28 !important;
+    color: #4A3E39 !important;
+  }}
   .tutorial-hint {{
-    margin-top: 1.3mm;
-    font-size: 7.7pt !important;
+    margin-top: 1.2mm;
+    font-size: 7.6pt !important;
     color: #506354 !important;
   }}
 
@@ -517,6 +529,7 @@ def build_html(lang: str) -> str:
     <div class="tutorial-box">
       <h2>{t['tutorial_title']}</h2>
       <p>{t['tutorial_text']}</p>
+      <p class="step5-note">{t['step5_note']}</p>
       <a class="tutorial-link" href="{t['tutorial_url']}">{t['tutorial_url']}</a>
       <p class="tutorial-hint">{t['tutorial_hint']}</p>
     </div>
