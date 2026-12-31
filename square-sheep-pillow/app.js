@@ -1,13 +1,13 @@
 /* ==========================================================================
    Квадратная подушка-овечка из букле и вельвета — логика страницы
    Мультиязычность (RU / EN / FR / ES / DE), 3 размера (30/40/45 см) и аналитика
-   Версия: v1.0.6
+   Версия: v1.0.9
    ========================================================================== */
 
 (() => {
   'use strict';
 
-  const APP_VERSION = '1.0.8';
+  const APP_VERSION = '1.0.9';
   const YM_COUNTER_ID = 114926101;
   const STORAGE_KEY = 'square_sheep_pillow_state_v1';
   const GLOBAL_LANG_KEY = 'craftynook_home_lang_v1';
@@ -595,6 +595,13 @@
       setText(`card-pdf-${id}`, c.downloadBtn);
     });
 
+    if (t.noPrinter) {
+      setText('no-printer-summary', t.noPrinter.summary);
+      t.noPrinter.items.forEach((html, idx) => {
+        setHtml(`no-printer-item-${idx + 1}`, html);
+      });
+    }
+
     // Другие выкройки, советы + подвал
     setText('more-patterns-title', t.moreSection.title);
     setText('more-ovechka-tag', t.moreSection.ovechkaTag);
@@ -758,6 +765,15 @@
         }
       });
     });
+
+    const noPrinterBox = document.getElementById('no-printer-box');
+    if (noPrinterBox) {
+      noPrinterBox.addEventListener('toggle', () => {
+        if (noPrinterBox.open && typeof ym === 'function') {
+          ym(YM_COUNTER_ID, 'reachGoal', 'open_no_printer', { page: 'square-sheep-pillow' });
+        }
+      });
+    }
 
     setText('app-version', `v${APP_VERSION}`);
   }

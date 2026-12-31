@@ -355,23 +355,29 @@ a:hover {
   margin: 0 0 18px;
   padding: 14px 16px;
   border-radius: var(--radius-md);
-  background: var(--bg-surface);
+  background: var(--bg-warm-soft, #fbf5ea);
   border: 1.5px solid var(--accent-rose-line);
   box-shadow: var(--shadow-soft);
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px 16px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
 }
 
 .hero-builder-callout-text {
   margin: 0;
-  flex: 1 1 250px;
   font-size: 14.5px;
   font-weight: 600;
-  line-height: 1.45;
-  color: var(--ink-primary);
+  line-height: 1.48;
+  color: #3b2f2f;
+}
+
+.hero-builder-callout-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
 }
 
 .hero-builder-callout-btn {
@@ -1827,6 +1833,86 @@ a:hover {
 }
 
 /* ==========================================================================
+   Раскрывающийся блок «Нет принтера?»
+   ========================================================================== */
+
+.no-printer-box {
+  margin-top: 18px;
+  border-radius: var(--radius-md);
+  background: var(--bg-warm-soft, #fbf5ea);
+  border: 1px solid var(--border-strong);
+  overflow: hidden;
+}
+
+.no-printer-summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 13px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.38;
+  color: #3b2f2f;
+  user-select: none;
+  transition: background-color 0.16s ease;
+}
+
+.no-printer-summary:hover {
+  background: rgba(201, 104, 127, 0.06);
+}
+
+.no-printer-summary:focus-visible {
+  outline: 2px solid var(--accent-rose);
+  outline-offset: -2px;
+}
+
+.no-printer-summary::-webkit-details-marker {
+  display: none;
+}
+
+.no-printer-summary::after {
+  content: '+';
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--accent-rose-hover);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.no-printer-box[open] .no-printer-summary::after {
+  content: '−';
+  background: var(--bg-rose-soft);
+  border-color: var(--accent-rose-line);
+}
+
+.no-printer-list {
+  margin: 0;
+  padding: 12px 18px 16px 36px;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  display: grid;
+  gap: 9px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #3b2f2f;
+}
+
+.no-printer-list strong {
+  color: #3b2f2f;
+}
+
+/* ==========================================================================
    Блок-приглашение на канал в Дзене (RU only)
    ========================================================================== */
 
@@ -2149,8 +2235,26 @@ a:hover {
     padding: 12px 13px;
   }
 
+  .hero-builder-callout-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
   .hero-builder-callout-btn {
     width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .no-printer-summary {
+    padding: 12px 13px;
+    font-size: 14px;
+  }
+
+  .no-printer-list {
+    padding: 11px 14px 14px 30px;
+    font-size: 13.5px;
   }
 }
 

@@ -1,12 +1,12 @@
 /* ==========================================================================
    Слонёнок из фетра: 3 образа — RU / EN + интерактив образов + цели Метрики
-   Версия: v1.0.0
+   Версия: v1.0.2
    ========================================================================== */
 
 (function () {
   'use strict';
 
-  const APP_VERSION = 'v1.0.1';
+  const APP_VERSION = 'v1.0.2';
   const YM_COUNTER_ID = 114926101;
   const STORAGE_LANG_KEY = 'craftynook_home_lang_v1';
   const SUPPORTED_LANGS = ['ru', 'en'];
@@ -73,6 +73,10 @@
       pdfNote:
         '<strong>Памятка:</strong> Печать 100% (Реальный размер) · сверить контрольный квадрат <strong>5×5 см</strong>.',
       downloadBtn: '↓ Скачать бесплатный PDF (A4, 1:1)',
+      noPrinterSummary: 'Нет принтера дома? 3 простых способа перевести выкройку',
+      noPrinterItem1: '<strong>Обвести с экрана ноутбука или планшета:</strong> откройте PDF, приложите линейку к экрану и настройте масштаб так, чтобы контрольный квадрат 5×5 см стал ровно 5 см. Включите максимальную яркость, приложите кальку или тонкий лист бумаги и мягко обведите контуры карандашом без нажима.',
+      noPrinterItem2: '<strong>Начертить по размерам:</strong> простые прямоугольные и мелкие детали легко перенести по линейке на лист в клеточку (2 клетки = 1 см).',
+      noPrinterItem3: '<strong>Распечатать в копицентре:</strong> сохраните PDF на телефон — большинство выкроек игрушек занимают всего 1–2 листа A4.',
       stepsTitle: 'Пошив в 5 коротких шагов',
       step1: '<strong>Раскрой без припусков.</strong> Перенесите контуры на фетр исчезающим маркером и вырежьте детали строго по линии.',
       step2: '<strong>Мордочка и ушки.</strong> Пришейте глазки 5–6 мм, вышейте 3 короткие складки на хоботе, затем пришейте внутренние ушки и маленькое сердечко.',
@@ -129,6 +133,10 @@
       pdfNote:
         '<strong>Print tip:</strong> Print at 100% (Actual Size) · check the <strong>5×5 cm (2"×2")</strong> test square.',
       downloadBtn: '↓ Download Free PDF (A4, 1:1)',
+      noPrinterSummary: 'No printer at home? 3 easy ways to trace this pattern',
+      noPrinterItem1: '<strong>Trace from a laptop or tablet screen:</strong> open the PDF, hold a ruler to the screen, and zoom until the 5×5 cm / 2×2" test square measures exact size. Turn brightness to max, lay tracing paper or thin printer paper over the screen, and lightly trace the lines with a pencil without pressing hard.',
+      noPrinterItem2: '<strong>Draft by measurements:</strong> simple rectangular and small pieces are easy to draw with a ruler on graph paper (2 squares = 1 cm or 1/4" grid paper).',
+      noPrinterItem3: '<strong>Print at a copy shop:</strong> save the PDF to your phone — most toy patterns take just 1–2 sheets of A4/Letter paper.',
       stepsTitle: '5 Quick Sewing Steps',
       step1: '<strong>Cut with no seam allowance.</strong> Trace the pieces with a disappearing pen and cut right along the lines.',
       step2: '<strong>Face & ears.</strong> Sew on the 5–6 mm bead eyes, stitch 3 tiny trunk creases, then attach inner ears and the small ear heart.',
@@ -301,6 +309,9 @@
       btn.addEventListener('click', () => {
         currentLook = btn.dataset.look;
         renderLook();
+        if (typeof ym === 'function') {
+          ym(YM_COUNTER_ID, 'reachGoal', 'builder_interact', { page: 'felt-elephant' });
+        }
       });
     });
 
@@ -324,6 +335,15 @@
         }
       });
     });
+
+    const noPrinterBox = document.getElementById('no-printer-box');
+    if (noPrinterBox) {
+      noPrinterBox.addEventListener('toggle', () => {
+        if (noPrinterBox.open && typeof ym === 'function') {
+          ym(YM_COUNTER_ID, 'reachGoal', 'open_no_printer', { page: 'felt-elephant' });
+        }
+      });
+    }
 
     applyLanguage(detectInitialLang(), false);
   }

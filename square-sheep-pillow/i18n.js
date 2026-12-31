@@ -54,6 +54,14 @@ window.SQUARE_SHEEP_I18N = {
         'Нитки мулине / ирис',
       ],
     },
+    noPrinter: {
+      summary: 'Нет принтера дома? 3 простых способа перевести выкройку',
+      items: [
+        '<strong>Обвести с экрана ноутбука или планшета:</strong> откройте PDF, приложите линейку к экрану и настройте масштаб так, чтобы контрольный квадрат 5×5 см стал ровно 5 см. Включите максимальную яркость, приложите кальку или тонкий лист бумаги и мягко обведите контуры карандашом без нажима.',
+        '<strong>Начертить по размерам:</strong> простые прямоугольные и мелкие детали легко перенести по линейке на лист в клеточку (2 клетки = 1 см).',
+        '<strong>Распечатать в копицентре:</strong> сохраните PDF на телефон — большинство выкроек игрушек занимают всего 1–2 листа A4.',
+      ],
+    },
     sizesSection: {
       kicker: 'Шаг 2 · Выберите размер и скачайте PDF',
       title: 'Три размера подушки-овечки (PDF A4, масштаб 1:1)',
@@ -330,6 +338,14 @@ window.SQUARE_SHEEP_I18N = {
         'White craft felt',
         'Black craft felt',
         'Black embroidery floss',
+      ],
+    },
+    noPrinter: {
+      summary: 'No printer at home? 3 easy ways to trace this pattern',
+      items: [
+        '<strong>Trace from a laptop or tablet screen:</strong> open the PDF, hold a ruler to the screen, and zoom until the 5×5 cm / 2×2" test square measures exact size. Turn brightness to max, lay tracing paper or thin printer paper over the screen, and lightly trace the lines with a pencil without pressing hard.',
+        '<strong>Draft by measurements:</strong> simple rectangular and small pieces are easy to draw with a ruler on graph paper (2 squares = 1 cm or 1/4" grid paper).',
+        '<strong>Print at a copy shop:</strong> save the PDF to your phone — most toy patterns take just 1–2 sheets of A4/Letter paper.',
       ],
     },
     sizesSection: {
@@ -610,6 +626,14 @@ window.SQUARE_SHEEP_I18N = {
         'Fil mouliné noir',
       ],
     },
+    noPrinter: {
+      summary: 'Pas d’imprimante à la maison ? 3 façons simples de décalquer le patron',
+      items: [
+        '<strong>Décalquer sur l’écran d’un ordinateur ou d’une tablette :</strong> ouvrez le PDF, placez une règle sur l’écran et réglez le zoom jusqu’à ce que le carré témoin 5×5 cm mesure exactement 5 cm. Mettez la luminosité au maximum, posez du papier calque ou une feuille fine et tracez légèrement au crayon sans appuyer.',
+        '<strong>Tracer aux dimensions :</strong> les pièces simples ou petites se reportent facilement à la règle sur du papier quadrillé (2 carreaux = 1 cm).',
+        '<strong>Imprimer en boutique de reprographie :</strong> enregistrez le PDF sur votre téléphone — la plupart des patrons de peluches tiennent sur 1 à 2 feuilles A4.',
+      ],
+    },
     sizesSection: {
       kicker: 'Étape 2 · Choisir la taille et le PDF',
       title: 'Trois tailles de coussin mouton (PDF A4, échelle 1:1)',
@@ -888,6 +912,14 @@ window.SQUARE_SHEEP_I18N = {
         'Schwarzes Stickgarn',
       ],
     },
+    noPrinter: {
+      summary: 'Kein Drucker zu Hause? 3 einfache Wege, das Schnittmuster zu übertragen',
+      items: [
+        '<strong>Vom Laptop- oder Tablet-Bildschirm abpausen:</strong> PDF öffnen, Lineal an den Bildschirm halten und so zoomen, dass das Kontrollquadrat 5×5 cm exakt 5 cm misst. Helligkeit auf Maximum stellen, Transparentpapier oder dünnes Papier auflegen und die Linien sanft mit Bleistift ohne Druck nachzeichnen.',
+        '<strong>Nach Maßen aufzeichnen:</strong> einfache rechteckige und kleine Teile lassen sich leicht mit Lineal auf Karopapier übertragen (2 Kästchen = 1 cm).',
+        '<strong>Im Copyshop ausdrucken:</strong> PDF auf dem Handy speichern — die meisten Schnittmuster für Stofftiere brauchen nur 1–2 A4-Blätter.',
+      ],
+    },
     sizesSection: {
       kicker: 'Schritt 2 · Größe wählen & PDF laden',
       title: 'Drei Kissengrößen (PDF A4, Maßstab 1:1)',
@@ -1164,6 +1196,14 @@ window.SQUARE_SHEEP_I18N = {
         'Fieltro blanco',
         'Fieltro negro',
         'Hilo de bordar negro',
+      ],
+    },
+    noPrinter: {
+      summary: '¿No tienes impresora en casa? 3 formas fáciles de calcar el patrón',
+      items: [
+        '<strong>Calcar desde la pantalla del portátil o tablet:</strong> abre el PDF, apoya una regla en la pantalla y ajusta el zoom hasta que el cuadrado de prueba de 5×5 cm mida exactamente 5 cm. Sube el brillo al máximo, coloca papel vegetal o una hoja fina y traza suavemente con lápiz sin apretar.',
+        '<strong>Dibujar con medidas:</strong> las piezas rectangulares y pequeñas son fáciles de trazar con regla en papel cuadriculado (2 cuadros = 1 cm).',
+        '<strong>Imprimir en una copistería:</strong> guarda el PDF en tu móvil — la mayoría de patrones de muñecos ocupan solo 1–2 hojas A4.',
       ],
     },
     sizesSection: {

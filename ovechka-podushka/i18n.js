@@ -31,7 +31,8 @@ window.SHEEP_I18N = {
         { label: 'Формат выкроек', value: 'PDF A4 (1:1) с квадратом 5×5 см' },
         { label: 'Сложность и время', value: 'Для новичков · от 35 мин' },
       ],
-      builderCallout: 'Интерактивный конструктор: выберите ткань, мордочку и размер — раскрой, советы и PDF обновятся сами. Бесплатно, без регистрации.',
+      builderCallout: 'Интерактивный конструктор: выберите ткань, цвет мордочки и размер — превью, раскрой и файл PDF 1:1 подстроятся автоматически. Бесплатно, без регистрации.',
+      ctaPdf: 'Скачать PDF ↓',
       ctaPrimary: 'Настроить вариант ↓',
       ctaSecondary: 'К шагам шитья',
       caption: 'Готовая овечка (на фото — классический размер M, 34 см)',
@@ -149,6 +150,14 @@ window.SHEEP_I18N = {
           { id: 'mat-extra', name: 'Нитки молочные, белая плотная нить («ирис») для ушек, тёмно-серая для носика', amount: 'Игла № 90–100 + портновские булавки' },
         ],
       },
+    },
+    noPrinter: {
+      summary: 'Нет принтера дома? 3 простых способа перевести выкройку',
+      items: [
+        '<strong>Обвести с экрана ноутбука или планшета:</strong> откройте PDF, приложите линейку к экрану и настройте масштаб так, чтобы контрольный квадрат 5×5 см стал ровно 5 см. Включите максимальную яркость, приложите кальку или тонкий лист бумаги и мягко обведите контуры карандашом без нажима.',
+        '<strong>Начертить по размерам:</strong> простые прямоугольные и мелкие детали легко перенести по линейке на лист в клеточку (2 клетки = 1 см).',
+        '<strong>Распечатать в копицентре:</strong> сохраните PDF на телефон — большинство выкроек игрушек занимают всего 1–2 листа A4.',
+      ],
     },
     patternsSection: {
       kicker: 'Шаг 2 · Точные выкройки A4 (масштаб 1:1)',
@@ -402,7 +411,8 @@ window.SHEEP_I18N = {
         { label: 'Pattern Format', value: 'A4 PDF (100%) + 5×5 cm (1.97") test square' },
         { label: 'Skill & Time', value: 'Beginner-friendly · 35 min – 2 hrs' },
       ],
-      builderCallout: 'Interactive builder: pick fabric, face color & size — cut chart, tips and PDF update automatically. Free, no sign-up.',
+      builderCallout: 'Interactive builder: choose fabric, face color, and size — preview, cut chart, and 1:1 PDF update automatically. Free, no sign-up.',
+      ctaPdf: 'Download PDF ↓',
       ctaPrimary: 'Customize ↓',
       ctaSecondary: 'Jump to Sewing Steps',
       caption: 'Finished sheep pillow (shown in classic Size M, 34 cm / 13.4")',
@@ -520,6 +530,14 @@ window.SHEEP_I18N = {
           { id: 'mat-extra', name: 'Cream thread, white pearl cotton for ear stitch, dark grey floss for nose', amount: 'Needle size 90–100 + quilting pins' },
         ],
       },
+    },
+    noPrinter: {
+      summary: 'No printer at home? 3 easy ways to trace this pattern',
+      items: [
+        '<strong>Trace from a laptop or tablet screen:</strong> open the PDF, hold a ruler to the screen, and zoom until the 5×5 cm / 2×2" test square measures exact size. Turn brightness to max, lay tracing paper or thin printer paper over the screen, and lightly trace the lines with a pencil without pressing hard.',
+        '<strong>Draft by measurements:</strong> simple rectangular and small pieces are easy to draw with a ruler on graph paper (2 squares = 1 cm or 1/4" grid paper).',
+        '<strong>Print at a copy shop:</strong> save the PDF to your phone — most toy patterns take just 1–2 sheets of A4/Letter paper.',
+      ],
     },
     patternsSection: {
       kicker: 'Step 2 · Printable 1:1 PDF Patterns',
@@ -773,7 +791,8 @@ window.SHEEP_I18N = {
         { label: 'Format patron', value: 'PDF A4 (1:1) avec carré test 5×5 cm' },
         { label: 'Niveau & temps', value: 'Débutant · 35 min – 2 h' },
       ],
-      builderCallout: 'Configurateur interactif : choisissez le tissu, le museau et la taille — coupe, conseils et PDF se mettent à jour automatiquement. Gratuit, sans inscription.',
+      builderCallout: 'Configurateur interactif : choisissez le tissu, la couleur du museau et la taille — aperçu, coupe et PDF 1:1 se mettent à jour automatiquement. Gratuit, sans inscription.',
+      ctaPdf: 'Télécharger le PDF ↓',
       ctaPrimary: 'Personnaliser ↓',
       ctaSecondary: 'Voir les étapes couture',
       caption: 'Mouton terminé (sur la photo — taille M classique, 34 cm)',
@@ -891,6 +910,14 @@ window.SHEEP_I18N = {
           { id: 'mat-extra', name: 'Fil crème, coton perlé blanc pour oreilles, gris foncé pour le nez', amount: 'Aiguille n° 90–100 + épingles longues' },
         ],
       },
+    },
+    noPrinter: {
+      summary: 'Pas d’imprimante à la maison ? 3 façons simples de décalquer le patron',
+      items: [
+        '<strong>Décalquer sur l’écran d’un ordinateur ou d’une tablette :</strong> ouvrez le PDF, placez une règle sur l’écran et réglez le zoom jusqu’à ce que le carré témoin 5×5 cm mesure exactement 5 cm. Mettez la luminosité au maximum, posez du papier calque ou une feuille fine et tracez légèrement au crayon sans appuyer.',
+        '<strong>Tracer aux dimensions :</strong> les pièces simples ou petites se reportent facilement à la règle sur du papier quadrillé (2 carreaux = 1 cm).',
+        '<strong>Imprimer en boutique de reprographie :</strong> enregistrez le PDF sur votre téléphone — la plupart des patrons de peluches tiennent sur 1 à 2 feuilles A4.',
+      ],
     },
     patternsSection: {
       kicker: 'Étape 2 · Patrons PDF 1:1 à imprimer',
@@ -1101,7 +1128,8 @@ window.SHEEP_I18N = {
         { label: 'Schnittformat', value: 'A4-PDF (1:1) mit 5×5-cm-Kontrollquadrat' },
         { label: 'Schwierigkeit & Zeit', value: 'Für Anfänger · ab 35 Min.' },
       ],
-      builderCallout: 'Interaktiver Konfigurator: Stoff, Gesichtsfarbe & Größe wählen — Zuschnitt, Tipps und PDF aktualisieren sich automatisch. Kostenlos, ohne Anmeldung.',
+      builderCallout: 'Interaktiver Konfigurator: Stoff, Gesichtsfarbe & Größe wählen — Vorschau, Zuschnitt und 1:1-PDF aktualisieren sich automatisch. Kostenlos, ohne Anmeldung.',
+      ctaPdf: 'PDF herunterladen ↓',
       ctaPrimary: 'Anpassen ↓',
       ctaSecondary: 'Zur Nähanleitung',
       caption: 'Fertiges Schäfchen (auf dem Foto: klassische Größe M, 34 cm)',
@@ -1219,6 +1247,14 @@ window.SHEEP_I18N = {
           { id: 'mat-extra', name: 'Nähgarn in Creme, weißes Perlgarn für Ohren, dunkelgraues Garn für Nase', amount: 'Nadel Stärke 90–100 + Stecknadeln' },
         ],
       },
+    },
+    noPrinter: {
+      summary: 'Kein Drucker zu Hause? 3 einfache Wege, das Schnittmuster zu übertragen',
+      items: [
+        '<strong>Vom Laptop- oder Tablet-Bildschirm abpausen:</strong> PDF öffnen, Lineal an den Bildschirm halten und so zoomen, dass das Kontrollquadrat 5×5 cm exakt 5 cm misst. Helligkeit auf Maximum stellen, Transparentpapier oder dünnes Papier auflegen und die Linien sanft mit Bleistift ohne Druck nachzeichnen.',
+        '<strong>Nach Maßen aufzeichnen:</strong> einfache rechteckige und kleine Teile lassen sich leicht mit Lineal auf Karopapier übertragen (2 Kästchen = 1 cm).',
+        '<strong>Im Copyshop ausdrucken:</strong> PDF auf dem Handy speichern — die meisten Schnittmuster für Stofftiere brauchen nur 1–2 A4-Blätter.',
+      ],
     },
     patternsSection: {
       kicker: 'Schritt 2 · Maßgenaue A4-Schnitte (1:1)',
@@ -1472,7 +1508,8 @@ window.SHEEP_I18N = {
         { label: 'Formato de patrones', value: 'PDF A4 (1:1) con cuadrado de 5×5 cm' },
         { label: 'Nivel y tiempo', value: 'Principiantes · desde 35 min' },
       ],
-      builderCallout: 'Configurador interactivo: elige tela, color de carita y tamaño — corte, consejos y PDF se actualizan solos. Gratis, sin registro.',
+      builderCallout: 'Configurador interactivo: elige tela, color de la carita y tamaño — vista previa, corte y PDF 1:1 se actualizan solos. Gratis, sin registro.',
+      ctaPdf: 'Descargar PDF ↓',
       ctaPrimary: 'Personalizar ↓',
       ctaSecondary: 'Ver pasos de costura',
       caption: 'Ovejita terminada (en la foto: tamaño clásico M, 34 cm)',
@@ -1590,6 +1627,14 @@ window.SHEEP_I18N = {
           { id: 'mat-extra', name: 'Hilo crema, hilo blanco perlé para orejas, gris oscuro para nariz', amount: 'Aguja n.º 90–100 + alfileres largos' },
         ],
       },
+    },
+    noPrinter: {
+      summary: '¿No tienes impresora en casa? 3 formas fáciles de calcar el patrón',
+      items: [
+        '<strong>Calcar desde la pantalla del portátil o tablet:</strong> abre el PDF, apoya una regla en la pantalla y ajusta el zoom hasta que el cuadrado de prueba de 5×5 cm mida exactamente 5 cm. Sube el brillo al máximo, coloca papel vegetal o una hoja fina y traza suavemente con lápiz sin apretar.',
+        '<strong>Dibujar con medidas:</strong> las piezas rectangulares y pequeñas son fáciles de trazar con regla en papel cuadriculado (2 cuadros = 1 cm).',
+        '<strong>Imprimir en una copistería:</strong> guarda el PDF en tu móvil — la mayoría de patrones de muñecos ocupan solo 1–2 hojas A4.',
+      ],
     },
     patternsSection: {
       kicker: 'Paso 2 · Patrones A4 exactos (escala 1:1)',

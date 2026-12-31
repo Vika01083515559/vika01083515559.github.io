@@ -1,13 +1,13 @@
 /* ==========================================================================
    Овечка из букле и фетра — интерактивная логика страницы мастер-класса
    Мультиязычность (RU / EN / FR / ES / DE), калькулятор 4 размеров и сохранение прогресса
-   Версия: v1.1.15
+   Версия: v1.1.16
    ========================================================================== */
 
 (() => {
   'use strict';
 
-  const APP_VERSION = '1.1.15';
+  const APP_VERSION = '1.1.16';
   const YM_COUNTER_ID = 114926101;
   const STORAGE_KEY = 'ovechka_podushka_state_v1';
   const GLOBAL_LANG_KEY = 'craftynook_home_lang_v1';
@@ -315,6 +315,7 @@
         muzzle: state.muzzle,
         lang: currentLang,
       });
+      ym(YM_COUNTER_ID, 'reachGoal', 'builder_interact', { page: 'ovechka-podushka' });
     }
   }
 
@@ -334,6 +335,7 @@
         muzzle: state.muzzle,
         lang: currentLang,
       });
+      ym(YM_COUNTER_ID, 'reachGoal', 'builder_interact', { page: 'ovechka-podushka' });
     }
   }
 
@@ -782,6 +784,7 @@
       setText(`hero-spec-label-${i}`, sp.label);
       setText(`hero-spec-val-${i}`, sp.value);
     });
+    setText('hero-cta-pdf', t.hero.ctaPdf || 'Download PDF ↓');
     setText('hero-cta-primary', t.hero.ctaPrimary);
     setText('hero-cta-secondary', t.hero.ctaSecondary);
     setText('hero-caption', t.hero.caption);
@@ -816,6 +819,13 @@
     setText('patterns-title', t.patternsSection.title);
     setHtml('patterns-desc', t.patternsSection.descHtml);
     setText('pattern-pdf-btn', t.patternsSection.downloadSelectedBtn);
+
+    if (t.noPrinter) {
+      setText('no-printer-summary', t.noPrinter.summary);
+      t.noPrinter.items.forEach((html, idx) => {
+        setHtml(`no-printer-item-${idx + 1}`, html);
+      });
+    }
 
     // Секция материалов
     setText('materials-kicker', t.materialsSection.kicker);
@@ -901,6 +911,7 @@
         muzzle: state.muzzle,
         lang: currentLang,
       });
+      ym(YM_COUNTER_ID, 'reachGoal', 'builder_interact', { page: 'ovechka-podushka' });
     }
 
     document.querySelectorAll('.size-card[data-size], .builder-size-pill[data-size]').forEach((btn) => {
@@ -1078,6 +1089,15 @@
         }
       });
     });
+
+    const noPrinterBox = document.getElementById('no-printer-box');
+    if (noPrinterBox) {
+      noPrinterBox.addEventListener('toggle', () => {
+        if (noPrinterBox.open && typeof ym === 'function') {
+          ym(YM_COUNTER_ID, 'reachGoal', 'open_no_printer', { page: 'ovechka-podushka' });
+        }
+      });
+    }
 
     setText('app-version', `v${APP_VERSION}`);
   }

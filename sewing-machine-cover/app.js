@@ -1,12 +1,12 @@
 /* ==========================================================================
    Чехол-органайзер на швейную машинку — калькулятор раскроя + RU / EN + Метрика
-   Версия: v1.0.3
+   Версия: v1.0.5
    ========================================================================== */
 
 (function () {
   'use strict';
 
-  const APP_VERSION = 'v1.0.3';
+  const APP_VERSION = 'v1.0.5';
   const YM_COUNTER_ID = 114926101;
   const STORAGE_LANG_KEY = 'craftynook_home_lang_v1';
   const SUPPORTED_LANGS = ['ru', 'en'];
@@ -22,7 +22,7 @@
       htmlLang: 'ru',
       pageTitle: 'Чехол-органайзер на швейную машинку — бесплатная памятка PDF A4 и мастер-класс | CraftyNook Home',
       pageDescription:
-        'Как сшить стёганый чехол-органайзер на швейную машинку с карманами, рюшей с подгибкой низа и бантами по бокам. Онлайн-калькулятор раскроя под ваши мерки, 2 PDF-памятки A4 (RU и EN) и понятная инструкция для новичков.',
+        'Как сшить стёганый чехол-органайзер на швейную машинку с карманами, двойной рюшей, бантами и окантовкой края. Онлайн-калькулятор раскроя под ваши мерки, 2 PDF-памятки A4 (RU и EN) и понятная инструкция для новичков.',
       brandSub: '← Все выкройки PDF',
       heroImgAlt: 'Стёганый льняной чехол-органайзер на швейную машинку с шалфейными карманами, рюшей и бантами по бокам',
       heroTitle: 'Чехол-органайзер на швейную машинку с карманами, рюшей и бантами',
@@ -38,50 +38,58 @@
       labelD: 'Глубина Г (см)',
       cutMainName: 'Основа + подкладка + синтепон (×1)',
       cutPocketName: 'Передний карман (×2 + дублерин ×1)',
-      cutRuffleName: 'Рюша на перед с подгибкой низа (×1)',
+      cutRuffleName: 'Двойная рюша на перед (×1, со сгибом)',
       cutTiesName: 'Боковые завязки-банты (×4)',
+      cutBindingName: 'Окантовка / Бейка (×1)',
       calcNote: 'Припуски 1 см учтены; перед основы укорочен на 7 см под рюшу.',
       materialsTitle: 'Материалы',
       matOuter: '<strong>Основная ткань:</strong> 50–60 см льна или плотного хлопка',
       matLining: '<strong>Подкладка:</strong> 50–60 см хлопка или бязи',
       matBatting: '<strong>Синтепон 100 г/м²:</strong> отрез размером с основу',
-      matTrim: '<strong>Карман, рюша и банты:</strong> 40–50 см ткани-компаньона + тонкий дублерин',
+      matTrim: '<strong>Карман, двойная рюша и банты:</strong> 40–50 см ткани-компаньона + тонкий дублерин',
+      matBinding: '<strong>Окантовка края:</strong> готовая хлопковая косая бейка 18–20 мм в тон кармана ИЛИ полоса 3,5–4 см из ткани карманов (около 2,5–3 м в зависимости от размера машинки)',
       pdfKicker: 'Бесплатная памятка на 1 лист A4',
       pdfTitle: 'Скачать PDF-памятку раскроя (1 лист A4)',
       pdfPieces:
-        'На одном листе: схема раскроя 4 прямоугольников с формулами Ш×В×Г, таблица размеров (S / M / L) и список материалов. Пошаговый пошив и советы для новичков — ниже на этой странице.',
+        'На одном листе: схема раскроя 5 деталей (включая окантовку и двойную рюшу) с формулами Ш×В×Г, таблица размеров (S / M / L) и список материалов. Пошаговый пошив и советы для новичков — ниже на этой странице.',
       pdfAltPrefix: 'Также доступна версия на другом языке:',
       pdfAltLink: 'English PDF (A4)',
-      pdfHref: 'patterns/sewing-machine-cover-guide-ru.pdf?v=1.0.3',
+      pdfHref: 'patterns/sewing-machine-cover-guide-ru.pdf?v=1.0.5',
       pdfFile: 'sewing-machine-cover-guide-ru.pdf',
-      pdfAltHref: 'patterns/sewing-machine-cover-guide-en.pdf?v=1.0.3',
+      pdfAltHref: 'patterns/sewing-machine-cover-guide-en.pdf?v=1.0.5',
       pdfAltFile: 'sewing-machine-cover-guide-en.pdf',
       downloadBtn: '↓ Скачать PDF-памятку (RU, A4)',
       stepsTitle: 'Как сшить: 5 понятных шагов',
       stepsLead:
         'Все детали — обычные прямоугольники без сложных лекал. Даже если это ваш первый интерьерный проект, вы спокойно сошьёте его за один вечер.',
-      step1Title: 'Подготовка основы и дублирование кармана',
+      step1Title: 'Сборка и стёжка 3 слоёв (сэндвич)',
       step1Text:
-        'Наложите лицевую деталь основы изнанкой на тонкий синтепон <strong>100 г/м²</strong> и сколите булавками. Перед стёжкой <strong>прочертите по линейке ровные полосы</strong> (клетку 6×6 см или диагонали) тонким кусочком сухого мыла, портновским мелком или исчезающей/терморучкой по ткани — сначала проверьте их на обрезке. Простегайте <strong>от центра к краям</strong>, а выступающий синтепон обрежьте вровень с тканью. Одну из двух деталей переднего кармана продублируйте с изнанки тонким дублерином или флизелином — так карман не провиснет от ножниц и катушек.',
-      step2Title: 'Пришивание и деление переднего кармана на 2–3 секции',
+        'Сложите вместе подкладку (лицом вниз), тонкий синтепон <strong>100 г/м²</strong> и основную ткань (лицом вверх), сколите булавками или клипсами. Разметьте линии стёжки по линейке (сухое мыло, мелок или терморучка — обязательно с тестом на обрезке) и простегайте <strong>все 3 слоя вместе от центра к краям</strong>. Выступающий синтепон подрежьте строго вровень с тканью. Верхний край детали кармана продублируйте тонким дублерином или флизелином.',
+      step2Title: 'Пришивание и деление переднего кармана',
       step2Text:
-        'Сложите верх и подкладку кармана лицом к лицу и стачайте только по верхнему длинному краю (припуск 1 см). Выверните, аккуратно выправите и приутюжьте сгиб, затем проложите отделочную строчку <strong>5 мм от края</strong>. Приложите карман <strong>вровень с нижним и боковыми срезами передней части основы</strong> и приметайте по периметру. Разметьте 1–2 вертикальные линии (для 2–3 секций) и прострочите разделители — в самом верху у входа в карман обязательно сделайте <strong>двойную закрепку</strong> (несколько стежков вперёд-назад), чтобы секции крепко держали инструменты.',
-      step3Title: 'Сборка рюши с подгибкой низа и примётывание к переду',
+        'Обработайте верхний край кармана, приутюжьте и отстрочите на <strong>5 мм</strong>. Приколите карман <strong>вровень с боковыми и нижним срезами передней части основы</strong>, притачайте по бокам и низу (в пределах припуска <strong>5 мм</strong>) и разделите на <strong>3 секции</strong> вертикальными строчками с <strong>двойной закрепкой</strong> вверху каждого деления.',
+      step3Title: 'Сборка и притачивание двойной рюши',
       step3Text:
-        'Обработайте нижний длинный срез полосы рюши (высотой 10 см) швом вподгибку с закрытым срезом (<strong>1 + 1 см</strong>) и хорошо отутюжьте. По верхнему срезу проложите две параллельные строчки крупным стежком (4–5 мм) без закрепок — в 5 и 9 мм от края. Потяните за нижние нити и равномерно присборьте полосу до ширины основы. Приколите и приметайте рюшу к нижнему срезу переда <strong>лицом к карману, подшитым краем вверх на карман, срез к срезу</strong>.',
-      step4Title: 'Заготовка и примётывание 4 боковых завязок-бантов',
+        'Подготовьте <strong>двойную рюшу</strong>: сложите полосу (высотой 16 см) вдоль пополам изнанкой внутрь, приутюжьте и стяните по открытому срезу в 2 параллельные строчки до ширины переда. Приложите рюшу к нижнему срезу переда поверх кармана (<strong>сгибом вверх на карман, открытым срезом к нижнему краю</strong>) и притачайте с припуском <strong>1 см</strong>. Отверните рюшу вниз, приутюжьте и проложите отделочную строчку по лицу на <strong>2–3 мм выше шва</strong> (внутренний срез притачивания можно обметать зигзагом/оверлоком или закрыть полоской бейки с изнанки).',
+      step4Title: 'Заготовка 4 завязок-бантов',
       step4Text:
-        'Каждую из 4 полос сложите вдоль лицом к лицу, стачайте длинный срез и один короткий конец (его удобно слегка скосить под 45° для красивого хвостика) с припуском 1 см. Выверните завязки на лицо, выправьте уголки палочкой и отутюжьте. Наметьте по две симметричные метки на правом и левом боковых срезах основы (примерно в 10–14 см от низа). Приколите и приметайте завязки в 5 мм от среза <strong>хвостиками внутрь детали</strong>, чтобы они не попали в лишний шов.',
-      step5Title: 'Соединение с подкладкой и отделочная строчка 5 мм',
-      step5Text:
-        'Проверьте, что подшитый край рюши заправлен вверх на карман и не попадает в боковые швы, а все 4 завязки лежат хвостиками внутрь основы. Накройте основу подкладкой <strong>лицом к лицу</strong> и сколите по периметру — все нижние срезы переда (<strong>основа + карман + рюша</strong>) стачиваются в один чистый шов (припуск 1 см). На нижнем крае спинки оставьте <strong>отверстие 12–15 см</strong> для выворачивания. Срежьте уголки наискосок (не доходя 2 мм до строчки), выверните чехол, зашейте отверстие потайным швом и хорошо отутюжьте. Отогните рюшу вниз и проложите по лицевой стороне <strong>отделочную строчку 5 мм</strong> вдоль шва (поверх нижнего края кармана).',
+        'Стачайте и выверните 4 завязки (срезы концов под <strong>45°</strong>), приутюжьте. Наметьте по две точки крепления на левом и правом боковых срезах (примерно в <strong>20–24 см от низа</strong>). Завязки крепятся на этапе окантовки (подгибая срез под бейку) или настрачиваются поверх готовой окантовки с изнанки аккуратным <strong>прямоугольником с крестиком</strong> — так они не окажутся зашитыми внутрь и будут свободно выходить в стороны.',
+      step5Title: 'Окантовка периметра (3 способа на выбор)',
+      step5Method1:
+        '<strong>Классический (в два приёма — самый аккуратный):</strong> притачайте развёрнутую бейку с изнанки (припуск 0,7–1 см), обогните срез на лицевую сторону, перекрыв первую строчку на 1–2 мм, зафиксируйте клипсами и проложите отделочную строчку в край (1–2 мм от сгиба).',
+      step5Method2:
+        '<strong>Быстрый (в один приём — удобно новичкам):</strong> заутюжьте бейку пополам так, чтобы нижняя сторона была на 1–2 мм шире верхней (тогда она точно захватится строчкой), вложите срез чехла внутрь, сколите клипсами и прострочите за один проход с лицевой стороны (можно использовать лапку для окантовки).',
+      step5Method3:
+        '<strong>Прямая бейка из ткани карманов (как на фото):</strong> поскольку все стороны чехла прямые (без скруглений), полосу шириной 3,5–4 см не обязательно кроить под 45° — достаточно выкроить прямую полосу из ткани карманов. Цвет совпадёт на 100%, а расход ткани будет минимальным.',
+      step5CornerTip:
+        '<strong>Уголки и стык:</strong> на углах складывайте бейку «конвертиком» под углом <strong>45°</strong>, а концы соединяйте внахлёст с подгибом <strong>1 см</strong> (лучше по нижнему краю спинки).',
       tipsTitle: 'Советы для новичков',
       tipQuilt:
         '<strong>Разметка для ровной стёжки:</strong> перед стёжкой прочертите полосы по линейке тонким кусочком мыла, мелком или исчезающей/терморучкой по ткани (проверьте на обрезке). Мыло и мелок легко счищаются щёткой или паром, а терморучка исчезает от утюга — так даже первая стёжка получится идеально ровной.',
       tipBinding:
-        '<strong>Контрастный кант по бокам как на фото:</strong> в инструкции край обработан выворотным способом на подкладке без косой бейки; чтобы получить такой же кант, окантуйте бока косой бейкой в тон карманов.',
+        '<strong>Вариант без бейки (выворотный способ):</strong> при желании чехол можно сшить и без окантовки — сложить простёганную основу с подкладкой лицом к лицу, стачать по периметру с припуском 1 см, оставив отверстие 12–15 см на спинке, и вывернуть на лицо.',
       tipBackRuffle:
-        '<strong>Рюша и сзади (по желанию):</strong> расчёт дан на перед (×1). Если хотите рюшу и сзади, выкроите полосу ×2 и укоротите длину основы ещё на 7 см под заднюю рюшу.',
+        '<strong>Двойная рюша и сзади (по желанию):</strong> расчёт дан на перед (×1). Если хотите такую же двойную рюшу и сзади, выкроите полосу ×2 и укоротите длину основы ещё на 7 см под заднюю рюшу.',
       tip1:
         '<strong>Если шьёте из старых джинсов:</strong> возьмите иглу для денима № 90–100 и стежок 3–3,5 мм. На толстых швах и уголках обязательно <strong>срезайте припуски «лесенкой»</strong> (один слой чуть короче другого) — так машинка не застопорится, а уголки лягут аккуратно.',
       tip2:
@@ -117,7 +125,7 @@
       htmlLang: 'en',
       pageTitle: 'Sewing Machine Cover Organizer — Free A4 PDF Guide & Tutorial | CraftyNook Home',
       pageDescription:
-        'Sew a quilted sewing machine cover organizer with pockets, a hemmed ruffle, and side bows in one evening. Includes a live W×H×D cutting calculator, free RU & EN A4 PDF guides, and beginner-friendly steps.',
+        'Sew a quilted sewing machine cover organizer with pockets, a double ruffle, side bows, and neat edge binding in one evening. Includes a live W×H×D cutting calculator, free RU & EN A4 PDF guides, and beginner-friendly steps.',
       brandSub: '← All PDF Patterns',
       heroImgAlt: 'Quilted linen sewing machine cover organizer with sage pockets, a ruffle, and side bow ties',
       heroTitle: 'Sewing Machine Cover Organizer with Pockets, Ruffle & Side Bows',
@@ -133,50 +141,58 @@
       labelD: 'Depth D (cm)',
       cutMainName: 'Main panel + lining + batting (×1)',
       cutPocketName: 'Front pocket (×2 + interfacing ×1)',
-      cutRuffleName: 'Front ruffle with hemmed bottom (×1)',
+      cutRuffleName: 'Double front ruffle (×1, folded)',
       cutTiesName: 'Side bow ties (×4)',
+      cutBindingName: 'Edge binding / Tape (×1)',
       calcNote: '1 cm (⅜") seam allowance included; front panel is shortened by 7 cm for the ruffle.',
       materialsTitle: 'Materials',
       matOuter: '<strong>Main fabric:</strong> 50–60 cm (⅔ yd) linen or medium cotton',
       matLining: '<strong>Lining:</strong> 50–60 cm (⅔ yd) lightweight cotton or poplin',
       matBatting: '<strong>Thin batting (100 g/m²):</strong> cut to match main panel',
-      matTrim: '<strong>Pocket, ruffle &amp; bows:</strong> 40–50 cm (½ yd) contrast fabric + light interfacing',
+      matTrim: '<strong>Pocket, double ruffle &amp; bows:</strong> 40–50 cm (½ yd) contrast fabric + light interfacing',
+      matBinding: '<strong>Edge binding:</strong> ready-made 18–20 mm (3/4") double-fold cotton bias tape matching the pocket OR a 3.5–4 cm (1.5") strip from the pocket fabric (approx. 2.5–3 m / 2.75–3.25 yd depending on machine size)',
       pdfKicker: 'Free 1-Page A4 Cutting Sheet',
       pdfTitle: 'Download Printable Cutting Sheet (1 A4 Page)',
       pdfPieces:
-        'One handy sheet: cutting diagram for all 4 rectangles with W×H×D formulas, size chart (S / M / L), and materials checklist. Follow the 5-step tutorial & beginner tips right below on this page.',
+        'One handy sheet: cutting diagram for all 5 pieces (including edge binding and double ruffle) with W×H×D formulas, size chart (S / M / L), and materials checklist. Follow the 5-step tutorial & beginner tips right below on this page.',
       pdfAltPrefix: 'Also available in another language:',
       pdfAltLink: 'Русский PDF (A4)',
-      pdfHref: 'patterns/sewing-machine-cover-guide-en.pdf?v=1.0.3',
+      pdfHref: 'patterns/sewing-machine-cover-guide-en.pdf?v=1.0.5',
       pdfFile: 'sewing-machine-cover-guide-en.pdf',
-      pdfAltHref: 'patterns/sewing-machine-cover-guide-ru.pdf?v=1.0.3',
+      pdfAltHref: 'patterns/sewing-machine-cover-guide-ru.pdf?v=1.0.5',
       pdfAltFile: 'sewing-machine-cover-guide-ru.pdf',
       downloadBtn: '↓ Download PDF Guide (EN, A4)',
       stepsTitle: 'How to Sew: 5 Easy Steps',
       stepsLead:
         'Every piece is a plain straight rectangle with no complicated templates. Even if this is your first home sewing project, you can easily finish it in one evening.',
-      step1Title: 'Quilt the main panel & interface the pocket',
+      step1Title: 'Layer & quilt the 3-layer sandwich',
       step1Text:
-        'Place the outer main panel wrong side down onto thin batting (<strong>100 g/m² / low-loft</strong>) and pin smoothly. Before quilting, <strong>draw straight lines with a ruler</strong> (a 6×6 cm grid or diagonals) using a thin sliver of dry soap, tailor\'s chalk, or a disappearing/heat-erasable fabric pen — always test on a scrap first. Quilt <strong>from the center outward</strong> and trim excess batting flush with the fabric edges. Fuse lightweight interfacing to the wrong side of one front pocket layer so it stays crisp when holding scissors and thread spools.',
-      step2Title: 'Attach & divide the front pocket into 2–3 sections',
+        'Stack the lining (right side down), thin <strong>100 g/m²</strong> batting, and outer main fabric (right side up), then pin or clip smoothly. Mark quilting lines with a ruler (dry soap, tailor\'s chalk, or a heat-erasable pen — test on a scrap first) and quilt <strong>all 3 layers together from the center outward</strong>. Trim excess batting strictly flush with the fabric edges. Fuse lightweight interfacing to the top edge of the pocket piece.',
+      step2Title: 'Attach & divide the front pocket',
       step2Text:
-        'Place the outer and lining pocket pieces right sides together and stitch along the top long edge only (1 cm seam). Turn right side out, press the fold flat, and topstitch <strong>5 mm from the top edge</strong>. Align the pocket <strong>flush with the bottom and side raw edges of the front panel</strong> and baste around the edges. Mark 1–2 vertical divider lines (for 2–3 sections) and sew them down with a <strong>double backstitch at the top opening</strong> so the dividers hold up to daily use.',
-      step3Title: 'Hem & gather the front ruffle, then baste to the front edge',
+        'Finish the top edge of the pocket, press flat, and topstitch at <strong>5 mm</strong>. Pin the pocket <strong>flush with the side and bottom raw edges of the front panel</strong>, stitch along the sides and bottom within a <strong>5 mm</strong> allowance, and divide into <strong>3 sections</strong> with vertical stitching, reinforcing the top of each divider with a <strong>double backstitch</strong>.',
+      step3Title: 'Gather & attach the double ruffle',
       step3Text:
-        'Finish the bottom long edge of the ruffle strip (10 cm tall) with a double-folded narrow hem (<strong>1 + 1 cm</strong>) and press flat. Sew two parallel gathering rows (4–5 mm stitch length, no backstitching) along the top raw edge at 5 mm and 9 mm from the edge. Gently pull the bobbin threads to gather evenly to the width of the main panel. Pin and baste the ruffle to the bottom edge of the front <strong>right side against the pocket, hemmed edge pointing up onto the pocket, raw edges aligned</strong>.',
-      step4Title: 'Make & baste the 4 side bow ties',
+        'Prepare a <strong>double ruffle</strong>: fold the strip (16 cm / 6.3" tall) in half lengthwise wrong sides together, press, and sew 2 parallel gathering rows along the raw edge to match the front width. Place the ruffle onto the bottom front edge over the pocket (<strong>folded edge up onto the pocket, raw edges aligned at the bottom</strong>) and stitch with a <strong>1 cm (⅜")</strong> seam. Flip the ruffle down, press, and topstitch on the right side <strong>2–3 mm above the seam</strong> (finish the inner seam allowance with a zigzag/serger stitch or enclose it with a strip of binding on the wrong side).',
+      step4Title: 'Make the 4 side bow ties',
       step4Text:
-        'Fold each of the 4 tie strips in half lengthwise right sides together. Stitch along the long edge and one short end (angling that tip slightly at 45° makes a cute ribbon tail) using a 1 cm seam. Turn right side out with a chopstick, gently shape the corners, and press flat. Mark two matching spots on the left and right edges of the main panel (about 10–14 cm up from the bottom). Pin and baste the ties 5 mm from the raw edge with the <strong>tails tucked inside the panel</strong> so they never get caught in the wrong seam.',
-      step5Title: 'Join with the lining & add 5 mm topstitching',
-      step5Text:
-        'Double-check that the hemmed ruffle edge is tucked up onto the pocket clear of the side seams, and all 4 ties are tucked inside the panel. Lay the lining on top <strong>right sides together</strong> and pin all around — all front bottom raw edges (<strong>main panel + pocket + ruffle</strong>) stitch into one clean seam (1 cm allowance). Leave a <strong>12–15 cm (5–6") turning opening</strong> along the bottom back edge. Clip the corners diagonally (stopping 2 mm from the stitches), turn right side out, close the opening with a ladder stitch, and press well. Flip the ruffle down and run a <strong>5 mm topstitching line</strong> on the right side along the seam (over the bottom edge of the pocket).',
+        'Stitch and turn the 4 ties right side out (angle the ends at <strong>45°</strong>), then press flat. Mark two attachment points on the left and right side edges (about <strong>20–24 cm / 8–9.5" up from the bottom</strong>). Attach the ties during edge binding (tucking the raw end under the binding) or topstitch them onto the wrong side over the finished binding with a neat <strong>box-X stitch</strong> — that way they never get stitched inside and tie freely to the sides.',
+      step5Title: 'Bind the perimeter (3 ways to choose from)',
+      step5Method1:
+        '<strong>Classic (2-step — neatest finish):</strong> stitch the unfolded binding to the wrong side (0.7–1 cm / ¼–⅜" seam), wrap it over the raw edge to the right side covering the first stitch line by 1–2 mm, clip in place, and edge-stitch 1–2 mm from the fold.',
+      step5Method2:
+        '<strong>Quick (1-step — beginner-friendly):</strong> press the binding in half so the bottom side is 1–2 mm wider than the top (ensuring it catches cleanly in the seam), slip the cover edge inside, clip, and stitch in one pass from the right side (a binding foot works great too).',
+      step5Method3:
+        '<strong>Straight-grain binding from pocket fabric (as in the photo):</strong> because all edges of the cover are straight (no curves), you don\'t have to cut the 3.5–4 cm (1.5") strip on a 45° bias — a straight-grain strip from the pocket fabric matches the color 100% and uses minimal fabric.',
+      step5CornerTip:
+        '<strong>Corners &amp; join:</strong> fold <strong>45° mitered corners</strong> and join the binding ends by overlapping them with a <strong>1 cm (⅜")</strong> folded edge (best hidden along the bottom back edge).',
       tipsTitle: 'Beginner Tips',
       tipQuilt:
         '<strong>Easy marking for straight quilting:</strong> draw straight lines with a ruler using dry soap, tailor\'s chalk, or a disappearing/heat-erasable pen (test on a scrap first). Soap and chalk brush or steam right off, while heat-erasable marks vanish under an iron — even your very first quilting will look super neat.',
       tipBinding:
-        '<strong>Contrast side piping look:</strong> this tutorial finishes the edges with the easy bagged lining method (no bias tape). To get the contrast edging shown in the photo, bind both sides with bias tape matching the pockets.',
+        '<strong>No-binding option (bagged lining):</strong> if you prefer to sew without binding, place the quilted outer panel and lining right sides together, stitch around with a 1 cm (⅜") seam leaving a 12–15 cm (5–6") opening on the back edge, and turn right side out.',
       tipBackRuffle:
-        '<strong>Optional back ruffle:</strong> the calculator counts one front ruffle (×1). If you also want a ruffle on the back, cut ×2 and shorten the main panel by another 7 cm.',
+        '<strong>Optional back double ruffle:</strong> the calculator counts one front double ruffle (×1). If you also want a double ruffle on the back, cut ×2 and shorten the main panel by another 7 cm.',
       tip1:
         '<strong>Sewing from upcycled denim:</strong> use a denim needle (#90–100) and a 3–3.5 mm stitch length. At thick corners and layered seams, always <strong>grade (layer-trim) the seam allowances</strong> so one layer sits slightly shorter than the other — your machine glides smoothly and corners turn crisp.',
       tip2:
@@ -270,19 +286,27 @@
     const lCut = 2 * h + d - 7 + 4;
     const pH = Math.max(15, Math.min(21, Math.round(h * 0.5) + 2));
     const rLen = Math.round(wCut * 1.6);
-    const rH = 10;
+    const rH = 16;
     const tLen = Math.round(d * 1.5 + 11);
     const tH = 9;
+    const bLen = 2 * (wCut + lCut) + 20;
 
     const mainEl = document.getElementById('cut-main');
     const pocketEl = document.getElementById('cut-pocket');
     const ruffleEl = document.getElementById('cut-ruffle');
     const tiesEl = document.getElementById('cut-ties');
+    const bindingEl = document.getElementById('cut-binding');
 
     if (mainEl) mainEl.textContent = fmtDim(wCut, lCut);
     if (pocketEl) pocketEl.textContent = fmtDim(wCut, pH);
     if (ruffleEl) ruffleEl.textContent = fmtDim(rLen, rH);
     if (tiesEl) tiesEl.textContent = fmtDim(tLen, tH);
+    if (bindingEl) {
+      bindingEl.textContent =
+        currentLang === 'en'
+          ? `${bLen} cm (${(bLen / 2.54).toFixed(1)}") × 3.5–4 cm (1.5" strip or 3/4" double-fold bias tape)`
+          : `${bLen} × 3,5–4 см (или бейка 18–20 мм)`;
+    }
 
     // Highlight matching preset if exact match
     let matched = '';
@@ -404,6 +428,9 @@
         if (hEl) hEl.value = String(p.h);
         if (dEl) dEl.value = String(p.d);
         updateCalculator();
+        if (typeof ym === 'function') {
+          ym(YM_COUNTER_ID, 'reachGoal', 'builder_interact', { page: 'sewing-machine-cover' });
+        }
       });
     });
 
@@ -416,6 +443,9 @@
           const max = Number(el.max);
           el.value = String(clampNum(el.value, min, max, Number(el.defaultValue)));
           updateCalculator();
+          if (typeof ym === 'function') {
+            ym(YM_COUNTER_ID, 'reachGoal', 'builder_interact', { page: 'sewing-machine-cover' });
+          }
         });
       }
     });
