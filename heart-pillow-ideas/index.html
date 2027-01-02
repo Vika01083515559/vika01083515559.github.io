@@ -79,7 +79,14 @@
   data-desc-ru="Подборка из 10 уютных идей винтажных подушек-сердечек из льна, лоскутного пэчворка, клетки виши и кружева — с практическими советами швеи для каждой модели."
   data-desc-en="A curated lookbook of 10 vintage DIY heart pillow ideas in linen, pastel patchwork, gingham, lace, and hand embroidery — complete with practical sewing tips."
 >
-  <!-- Шапка сайта -->
+  <!-- Тонкая верхняя шалфейная полоска -->
+  <div
+    class="top-announce-bar"
+    data-ru="Бесплатные выкройки PDF A4 · Шьём для дома"
+    data-en="Free A4 PDF Patterns · Handmade for Home"
+  >Бесплатные выкройки PDF A4 · Шьём для дома</div>
+
+  <!-- Шапка сайта: логотип слева, меню по центру, RU | EN и Pinterest справа -->
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a class="brand" data-base-href="../" href="../?lang=ru" aria-label="CraftyNook Home">
@@ -92,18 +99,51 @@
         />
       </a>
 
+      <nav class="header-nav" aria-label="Разделы сайта / Site sections">
+        <a
+          class="header-nav-link"
+          data-base-href="../#patterns"
+          href="../?lang=ru#patterns"
+          data-ru="Выкройки"
+          data-en="Patterns"
+        >Выкройки</a>
+        <a
+          class="header-nav-link"
+          data-base-href="../sewing-machine-cover/"
+          href="../sewing-machine-cover/?lang=ru"
+          data-ru="Калькулятор"
+          data-en="Calculator"
+        >Калькулятор</a>
+        <a
+          class="header-nav-link"
+          data-base-href="../#tips"
+          href="../?lang=ru#tips"
+          data-ru="Швы"
+          data-en="Sewing Tips"
+        >Швы</a>
+        <a
+          class="header-nav-link is-active"
+          data-base-href="./"
+          href="./?lang=ru"
+          aria-current="page"
+          data-ru="Идеи"
+          data-en="Ideas"
+        >Идеи</a>
+      </nav>
+
       <div class="header-controls">
-        <div class="lang-switcher lang-select-wrap">
-          <span class="lang-select-globe" aria-hidden="true">🌐</span>
-          <select class="lang-select" id="lang-select" aria-label="Выбор языка / Language">
-            <option value="ru">RU (Русский)</option>
-            <option value="en">EN (English)</option>
-            <option value="fr">FR (Français)</option>
-            <option value="es">ES (Español)</option>
-            <option value="de">DE (Deutsch)</option>
-          </select>
-          <span class="lang-select-arrow" aria-hidden="true">▾</span>
+        <div class="lang-toggle" role="group" aria-label="Выбор языка / Language">
+          <button type="button" class="lang-toggle-btn is-active" data-lang-switch="ru" aria-pressed="true">RU</button>
+          <span class="lang-toggle-sep" aria-hidden="true">|</span>
+          <button type="button" class="lang-toggle-btn" data-lang-switch="en" aria-pressed="false">EN</button>
         </div>
+        <select class="sr-only" id="lang-select" aria-hidden="true" tabindex="-1">
+          <option value="ru">RU</option>
+          <option value="en">EN</option>
+          <option value="fr">FR</option>
+          <option value="es">ES</option>
+          <option value="de">DE</option>
+        </select>
 
         <a
           class="pinterest-header-btn"
@@ -114,7 +154,7 @@
           data-i18n-aria="pinterestAria"
           aria-label="Открыть профиль CraftyNook Home в Pinterest"
         >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12.02 2C6.49 2 2 6.49 2 12.02c0 4.24 2.63 7.86 6.35 9.32-.09-.79-.17-2.01.03-2.88.18-.78 1.2-5.08 1.2-5.08s-.31-.61-.31-1.52c0-1.42.82-2.49 1.85-2.49.87 0 1.29.65 1.29 1.44 0 .88-.56 2.19-.85 3.41-.24 1.02.51 1.85 1.52 1.85 1.82 0 3.22-1.92 3.22-4.69 0-2.45-1.76-4.17-4.28-4.17-2.92 0-4.63 2.19-4.63 4.45 0 .88.34 1.83.76 2.34.08.1.1.19.07.29-.08.32-.25 1.02-.29 1.16-.05.19-.15.23-.35.14-1.31-.61-2.13-2.52-2.13-4.06 0-3.31 2.4-6.34 6.93-6.34 3.64 0 6.47 2.59 6.47 6.06 0 3.62-2.28 6.53-5.44 6.53-1.06 0-2.06-.55-2.4-1.2l-.65 2.49c-.24.91-.88 2.05-1.31 2.75.99.31 2.04.47 3.12.47 5.53 0 10.02-4.49 10.02-10.02C22.04 6.49 17.55 2 12.02 2z" />
           </svg>
           <span data-i18n="pinterestHeader">Pinterest</span>
@@ -124,39 +164,58 @@
   </header>
 
   <main class="ideas-shell">
-    <div class="container">
-      <div class="ideas-back-row">
-        <a
-          class="back-link"
-          data-base-href="../"
-          href="../?lang=ru"
-          data-ru="← Все выкройки"
-          data-en="← All Patterns"
-        >← Все выкройки</a>
+    <!-- Полоса 1: Выразительный Hero во всю ширину (#E8EFE5) -->
+    <section class="band band-hero" aria-labelledby="ideas-heading">
+      <div class="container">
+        <div class="ideas-back-row">
+          <a
+            class="back-link"
+            data-base-href="../"
+            href="../?lang=ru"
+            data-ru="← Все выкройки"
+            data-en="← All Patterns"
+          >← Все выкройки</a>
+        </div>
+
+        <div class="hero-layout">
+          <header class="hero-copy">
+            <p
+              class="ideas-kicker"
+              data-ru="Вдохновение · Подборка"
+              data-en="Inspiration · Lookbook"
+            >Вдохновение · Подборка</p>
+            <h1 class="ideas-title" id="ideas-heading">
+              <span class="hero-num-accent">10</span><span
+                data-ru=" идей винтажных подушек-сердечек своими руками"
+                data-en=" Vintage DIY Heart Pillow Ideas"
+              > идей винтажных подушек-сердечек своими руками</span>
+            </h1>
+            <p
+              class="ideas-lead"
+              data-ru="Одно базовое лекало сердца открывает десятки вариантов оформления: от нежного кремового льна с кружевом до пастельного пэчворка и клетки виши. Листайте подборку, выбирайте настроение для дома или подарка и заглядывайте в короткие советы швеи под каждой фотографией."
+              data-en="A single classic heart template unlocks endless styling possibilities—from cream linen and heirloom lace to pastel patchwork and gingham check. Browse all ten ideas for your home or a thoughtful gift, paired with practical sewing tips beneath every photo."
+            >Одно базовое лекало сердца открывает десятки вариантов оформления: от нежного кремового льна с кружевом до пастельного пэчворка и клетки виши. Листайте подборку, выбирайте настроение для дома или подарка и заглядывайте в короткие советы швеи под каждой фотографией.</p>
+          </header>
+
+          <div class="hero-collage" aria-hidden="true">
+            <figure class="hero-postcard hero-postcard-1">
+              <img src="images/02-patchwork-ruffle.webp" width="671" height="1000" loading="eager" alt="" />
+            </figure>
+            <figure class="hero-postcard hero-postcard-2">
+              <img src="images/01-linen-ribbon.webp" width="671" height="1000" loading="eager" alt="" />
+            </figure>
+            <figure class="hero-postcard hero-postcard-3">
+              <img src="images/03-rose-wreath.webp" width="671" height="1000" loading="eager" alt="" />
+            </figure>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <!-- Заголовок подборки -->
-      <header class="ideas-hero">
-        <p
-          class="ideas-kicker"
-          data-ru="Вдохновение · 10 идей"
-          data-en="Inspiration · 10 Ideas"
-        >Вдохновение · 10 идей</p>
-        <h1
-          class="ideas-title"
-          id="ideas-heading"
-          data-ru="10 идей винтажных подушек-сердечек своими руками"
-          data-en="10 Vintage DIY Heart Pillow Ideas"
-        >10 идей винтажных подушек-сердечек своими руками</h1>
-        <p
-          class="ideas-lead"
-          data-ru="Одно базовое лекало сердца открывает десятки вариантов оформления: от нежного кремового льна с кружевом до пастельного пэчворка и клетки виши. Листайте подборку, выбирайте настроение для дома или подарка и заглядывайте в короткие советы швеи под каждой фотографией."
-          data-en="A single classic heart template unlocks endless styling possibilities—from cream linen and heirloom lace to pastel patchwork and gingham check. Browse all ten ideas for your home or a thoughtful gift, paired with practical sewing tips beneath every photo."
-        >Одно базовое лекало сердца открывает десятки вариантов оформления: от нежного кремового льна с кружевом до пастельного пэчворка и клетки виши. Листайте подборку, выбирайте настроение для дома или подарка и заглядывайте в короткие советы швеи под каждой фотографией.</p>
-      </header>
-
-      <!-- Галерея: 1 колонка на мобильном, 2×5 на десктопе -->
-      <section class="ideas-grid" aria-labelledby="ideas-heading">
+    <!-- Полоса 2: Галерея 10 идей на тёплом молочном (#FAF8F4) -->
+    <section class="band band-gallery" aria-labelledby="ideas-heading">
+      <div class="container">
+        <div class="ideas-grid">
         <!-- Идея 01 -->
         <article class="idea-card">
           <figure class="idea-media">
@@ -536,10 +595,13 @@
             </div>
           </div>
         </article>
-      </section>
+        </div>
+      </div>
+    </section>
 
-      <!-- Памятка: 3 базовых правила для любого сердца -->
-      <section class="rules-section" aria-labelledby="rules-heading">
+    <!-- Полоса 3: Памятка «3 базовых правила» на пастельно-шалфейном (#E8EFE5) -->
+    <section class="band band-rules" aria-labelledby="rules-heading">
+      <div class="container">
         <h2
           class="rules-title"
           id="rules-heading"
@@ -586,105 +648,114 @@
             >Выполняйте всю вышивку, пришивайте ленты, бусины и кружевные полосы строго на лицевой детали до соединения со спинкой — все узелки останутся внутри, а набивка не помешает.</p>
           </li>
         </ol>
-      </section>
+      </div>
+    </section>
 
-      <!-- Приглашение в Дзен (строго только для RU) -->
-      <aside class="dzen-cta" id="dzen-cta" data-ru-only hidden aria-labelledby="dzen-cta-title">
-        <div class="dzen-cta-content">
-          <span class="dzen-cta-badge">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 1.5C12.2 7.8 16.2 11.8 22.5 12C16.2 12.2 12.2 16.2 12 22.5C11.8 16.2 7.8 12.2 1.5 12C7.8 11.8 11.8 7.8 12 1.5Z" />
-            </svg>
-            <span>Дзен · CraftyNook Home</span>
-          </span>
-          <h3 class="dzen-cta-title" id="dzen-cta-title">Больше винтажных идей и бесплатных выкроек — в нашем Дзене</h3>
-          <p class="dzen-cta-text">Подпишитесь на канал CraftyNook Home, чтобы не пропустить новые подборки декора, пошаговые мастер-классы и PDF-выкройки для уютного дома.</p>
-        </div>
-        <a
-          class="dzen-cta-btn"
-          data-dzen-link
-          href="https://dzen.ru/id/6b1dd7db43a3a02f49623752"
-          target="_blank"
-          rel="noopener noreferrer"
-        >Перейти в Дзен →</a>
-      </aside>
-
-      <!-- Перелинковка на проекты каталога -->
-      <section class="ideas-related" aria-labelledby="related-heading">
-        <h2
-          class="ideas-related-title"
-          id="related-heading"
-          data-ru="Готовые выкройки, с которых удобно начать"
-          data-en="Ready-to-Print Patterns to Try Next"
-        >Готовые выкройки, с которых удобно начать</h2>
-        <div class="ideas-related-grid">
+    <!-- Полоса 4: Приглашение в Дзен на пудрово-персиковом (#F5E6DF), строго только для RU -->
+    <section class="band band-dzen" id="dzen-cta" data-ru-only hidden aria-labelledby="dzen-cta-title">
+      <div class="container">
+        <div class="dzen-band-inner">
+          <div class="dzen-cta-content">
+            <span class="dzen-cta-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 1.5C12.2 7.8 16.2 11.8 22.5 12C16.2 12.2 12.2 16.2 12 22.5C11.8 16.2 7.8 12.2 1.5 12C7.8 11.8 11.8 7.8 12 1.5Z" />
+              </svg>
+              <span>Дзен · CraftyNook Home</span>
+            </span>
+            <h2 class="dzen-cta-title" id="dzen-cta-title">Больше винтажных идей и бесплатных выкроек — в нашем Дзене</h2>
+            <p class="dzen-cta-text">Подпишитесь на канал CraftyNook Home, чтобы не пропустить новые подборки декора, пошаговые мастер-классы и PDF-выкройки для уютного дома.</p>
+          </div>
           <a
-            class="related-link-card"
-            data-base-href="../hearts-pillow/"
-            href="../hearts-pillow/?lang=ru"
-          >
-            <span
-              class="related-link-tag"
-              data-ru="Выкройка PDF A4 · С расчётом"
-              data-en="A4 PDF Pattern · Custom Size"
-            >Выкройка PDF A4 · С расчётом</span>
-            <span
-              class="related-link-title"
-              data-ru="Подушка-сердце с оборкой →"
-              data-en="Ruffled Heart Pillow Pattern →"
-            >Подушка-сердце с оборкой →</span>
-          </a>
-
-          <a
-            class="related-link-card"
-            data-base-href="../felt-hearts/"
-            href="../felt-hearts/?lang=ru"
-          >
-            <span
-              class="related-link-tag"
-              data-ru="Выкройка PDF A4 · Мини-проект"
-              data-en="A4 PDF Pattern · Quick Project"
-            >Выкройка PDF A4 · Мини-проект</span>
-            <span
-              class="related-link-title"
-              data-ru="Сердечки из фетра (подвески и саше) →"
-              data-en="Felt Heart Ornaments &amp; Sachets →"
-            >Сердечки из фетра (подвески и саше) →</span>
-          </a>
-
-          <a
-            class="related-link-card"
-            data-base-href="../square-sheep-pillow/"
-            href="../square-sheep-pillow/?lang=ru"
-          >
-            <span
-              class="related-link-tag"
-              data-ru="Выкройка PDF A4 · 3 размера"
-              data-en="A4 PDF Pattern · 3 Sizes"
-            >Выкройка PDF A4 · 3 размера</span>
-            <span
-              class="related-link-title"
-              data-ru="Квадратная подушка-овечка из букле и вельвета →"
-              data-en="Square Sheep Pillow (Bouclé &amp; Corduroy) →"
-            >Квадратная подушка-овечка из букле и вельвета →</span>
-          </a>
-        </div>
-      </section>
-      <!-- Тканевая бирка с пунктирной строчкой -->
-      <div class="atelier-tag-wrap">
-        <div class="atelier-tag" tabindex="0">
-          <p class="atelier-tag-kicker" data-ru="CraftyNook Home · Заметка" data-en="CraftyNook Home · Note">CraftyNook Home · Заметка</p>
-          <p
-            class="atelier-tag-text"
-            data-ru="Сшито не спеша — из того, что есть дома: кусочков льна, кружева и любимых ниток."
-            data-en="Made slowly from what you already have on hand: linen scraps, vintage lace, and favorite thread."
-          >Сшито не спеша — из того, что есть дома: кусочков льна, кружева и любимых ниток.</p>
+            class="dzen-cta-btn"
+            data-dzen-link
+            href="https://dzen.ru/id/6b1dd7db43a3a02f49623752"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Перейти в Дзен →</a>
         </div>
       </div>
-    </div>
+    </section>
+
+    <!-- Полоса 5: Перелинковка и бирка со строчкой на молочном (#FAF8F4) -->
+    <section class="band band-related" aria-labelledby="related-heading">
+      <div class="container">
+        <div class="ideas-related">
+          <h2
+            class="ideas-related-title"
+            id="related-heading"
+            data-ru="Готовые выкройки, с которых удобно начать"
+            data-en="Ready-to-Print Patterns to Try Next"
+          >Готовые выкройки, с которых удобно начать</h2>
+          <div class="ideas-related-grid">
+            <a
+              class="related-link-card"
+              data-base-href="../hearts-pillow/"
+              href="../hearts-pillow/?lang=ru"
+            >
+              <span
+                class="related-link-tag"
+                data-ru="Выкройка PDF A4 · С расчётом"
+                data-en="A4 PDF Pattern · Custom Size"
+              >Выкройка PDF A4 · С расчётом</span>
+              <span
+                class="related-link-title"
+                data-ru="Подушка-сердце с оборкой →"
+                data-en="Ruffled Heart Pillow Pattern →"
+              >Подушка-сердце с оборкой →</span>
+            </a>
+
+            <a
+              class="related-link-card"
+              data-base-href="../felt-hearts/"
+              href="../felt-hearts/?lang=ru"
+            >
+              <span
+                class="related-link-tag"
+                data-ru="Выкройка PDF A4 · Мини-проект"
+                data-en="A4 PDF Pattern · Quick Project"
+              >Выкройка PDF A4 · Мини-проект</span>
+              <span
+                class="related-link-title"
+                data-ru="Сердечки из фетра (подвески и саше) →"
+                data-en="Felt Heart Ornaments &amp; Sachets →"
+              >Сердечки из фетра (подвески и саше) →</span>
+            </a>
+
+            <a
+              class="related-link-card"
+              data-base-href="../square-sheep-pillow/"
+              href="../square-sheep-pillow/?lang=ru"
+            >
+              <span
+                class="related-link-tag"
+                data-ru="Выкройка PDF A4 · 3 размера"
+                data-en="A4 PDF Pattern · 3 Sizes"
+              >Выкройка PDF A4 · 3 размера</span>
+              <span
+                class="related-link-title"
+                data-ru="Квадратная подушка-овечка из букле и вельвета →"
+                data-en="Square Sheep Pillow (Bouclé &amp; Corduroy) →"
+              >Квадратная подушка-овечка из букле и вельвета →</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Тканевая бирка с пунктирной строчкой -->
+        <div class="atelier-tag-wrap">
+          <div class="atelier-tag" tabindex="0">
+            <p class="atelier-tag-kicker" data-ru="CraftyNook Home · Заметка" data-en="CraftyNook Home · Note">CraftyNook Home · Заметка</p>
+            <p
+              class="atelier-tag-text"
+              data-ru="Сшито не спеша — из того, что есть дома: кусочков льна, кружева и любимых ниток."
+              data-en="Made slowly from what you already have on hand: linen scraps, vintage lace, and favorite thread."
+            >Сшито не спеша — из того, что есть дома: кусочков льна, кружева и любимых ниток.</p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- Подвал сайта -->
+  <!-- Подвал сайта: глубокий приглушённый шалфей (#4E5D46) -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-main">
@@ -727,12 +798,43 @@
           href="../privacy.html?lang=ru"
           data-i18n="footerPrivacy"
         >Политика конфиденциальности</a>
-        <span class="footer-version" id="app-version" title="Версия сайта">v1.1.22</span>
+        <span class="footer-version" id="app-version" title="Версия сайта">v1.1.23</span>
       </div>
     </div>
   </footer>
 
   <script src="../app.js"></script>
+  <script>
+    (function () {
+      function syncLangToggle() {
+        var select = document.getElementById('lang-select');
+        if (!select) return;
+        var active = select.value === 'ru' ? 'ru' : 'en';
+        document.querySelectorAll('[data-lang-switch]').forEach(function (btn) {
+          var isOn = btn.getAttribute('data-lang-switch') === active;
+          btn.classList.toggle('is-active', isOn);
+          btn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+        });
+      }
+
+      document.querySelectorAll('[data-lang-switch]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var select = document.getElementById('lang-select');
+          if (!select) return;
+          select.value = btn.getAttribute('data-lang-switch');
+          select.dispatchEvent(new Event('change', { bubbles: true }));
+          syncLangToggle();
+        });
+      });
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', syncLangToggle);
+      } else {
+        syncLangToggle();
+      }
+      window.addEventListener('load', syncLangToggle);
+    })();
+  </script>
   <script src="../cookie-banner.js" data-privacy-href="../privacy.html"></script>
 </body>
 </html>

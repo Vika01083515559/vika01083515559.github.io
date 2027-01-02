@@ -1,29 +1,32 @@
 /* ==========================================================================
    CraftyNook Home — Журнальный редизайн «10 идей винтажных подушек-сердечек»
-   Пастельно-шалфейная палитра под логотип: чистый фон, воздух, тонкие линии,
-   без белых коробок, теней, овальных бейджей и «нейросетевых» кружочков.
-   Версия: v1.1.22
+   Чередование полноширинных пастельных полос (#E8EFE5 / #FAF8F4 / #F5E6DF / #4E5D46),
+   шалфейная верхняя полоска, 3-колоночная шапка, Hero с коллажом из 3 открыток.
+   Версия: v1.1.23
    ========================================================================== */
 
 :root {
   --bg-page: #FAF8F4;
   --bg-surface: #FAF8F4;
-  --bg-tint: #EDF2EB;
-  --bg-sage: #EDF2EB;
-  --bg-peach: #F7ECE7;
+  --bg-tint: #E8EFE5;
+  --bg-sage: #E8EFE5;
+  --bg-peach: #F5E6DF;
+  --bg-footer: #4E5D46;
 
   --accent-btn: #6F7E62;
-  --accent-btn-hover: #5A684E;
+  --accent-btn-hover: #5B694F;
   --accent-primary: #6F7E62;
-  --accent-primary-hover: #5A684E;
+  --accent-primary-hover: #5B694F;
   --accent-warm: #BA6349;
   --accent-line: #E4DDD4;
 
   --ink-primary: #3F291E;
-  --ink-secondary: #634E42;
+  --ink-secondary: #624D41;
   --ink-muted: #847065;
 
   --line-subtle: #E4DDD4;
+  --line-sage: #D5E0D0;
+  --line-peach: #E5D4CB;
   --border-subtle: #E4DDD4;
   --border-strong: #D4CABD;
 
@@ -42,11 +45,30 @@ body.editorial-page {
 }
 
 /* ==========================================================================
-   Шапка с прозрачным логотипом
+   Тонкая верхняя шалфейная полоска (#6F7E62)
+   ========================================================================== */
+
+.top-announce-bar {
+  background: var(--accent-btn);
+  color: #FAF8F4;
+  text-align: center;
+  padding: 7px 16px;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1.35;
+}
+
+/* ==========================================================================
+   Шапка: логотип слева, меню по центру, RU | EN и Pinterest справа
    ========================================================================== */
 
 body.editorial-page .site-header {
-  background: rgba(250, 248, 244, 0.94);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(250, 248, 244, 0.96);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line-subtle);
@@ -54,14 +76,29 @@ body.editorial-page .site-header {
 }
 
 body.editorial-page .header-inner {
-  padding-top: 12px;
-  padding-bottom: 12px;
-  gap: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+@media (min-width: 900px) {
+  body.editorial-page .header-inner {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: nowrap;
+  }
 }
 
 body.editorial-page .brand {
   display: inline-flex;
   align-items: center;
+  justify-self: start;
   flex: 0 1 auto;
   min-width: 0;
   gap: 0;
@@ -69,50 +106,124 @@ body.editorial-page .brand {
 
 .brand-logo {
   display: block;
-  height: 64px;
+  height: 60px;
   width: auto;
   max-width: 100%;
   object-fit: contain;
 }
 
-body.editorial-page .lang-switcher.lang-select-wrap {
-  background: transparent;
-  border: 1px solid var(--line-subtle);
-  border-radius: 3px;
-  min-height: 40px;
-  box-shadow: none;
-  transition: background-color 0.22s ease, border-color 0.22s ease;
+/* Центральное меню */
+.header-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  order: 3;
+  width: 100%;
+  padding-top: 8px;
+  border-top: 1px solid var(--line-subtle);
 }
 
-body.editorial-page .lang-switcher.lang-select-wrap:hover,
-body.editorial-page .lang-switcher.lang-select-wrap:focus-within {
-  background: var(--bg-sage);
-  border-color: var(--accent-btn);
+@media (min-width: 900px) {
+  .header-nav {
+    order: 0;
+    width: auto;
+    padding-top: 0;
+    border-top: none;
+    justify-self: center;
+    gap: 26px;
+  }
 }
 
-body.editorial-page .lang-select {
+.header-nav-link {
+  position: relative;
   font-family: var(--font-body);
   font-size: 13.5px;
   font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  padding: 4px 0;
+  border-bottom: 1.5px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.header-nav-link:hover {
+  color: var(--accent-warm);
+  border-bottom-color: var(--accent-warm);
+}
+
+.header-nav-link.is-active {
   color: var(--ink-primary);
-  min-height: 38px;
-  padding: 8px 26px 8px 32px;
+  border-bottom-color: var(--accent-btn);
+}
+
+body.editorial-page .header-controls {
+  display: inline-flex;
+  align-items: center;
+  justify-self: end;
+  gap: 12px;
+  flex-shrink: 0;
+  flex-wrap: nowrap;
+}
+
+/* Аккуратный переключатель RU | EN */
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border: 1px solid var(--line-subtle);
   border-radius: 3px;
+  background: transparent;
+  min-height: 36px;
+}
+
+.lang-toggle-btn {
+  padding: 1px 3px;
+  border: none;
+  border-bottom: 1.5px solid transparent;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.lang-toggle-btn:hover {
+  color: var(--accent-warm);
+}
+
+.lang-toggle-btn.is-active {
+  color: var(--ink-primary);
+  font-weight: 700;
+  border-bottom-color: var(--accent-warm);
+}
+
+.lang-toggle-sep {
+  color: var(--line-subtle);
+  font-size: 12px;
+  line-height: 1;
+  user-select: none;
 }
 
 body.editorial-page .pinterest-header-btn {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  min-height: 40px;
-  padding: 0 14px;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
   background: transparent;
   color: var(--ink-primary);
   border: 1px solid var(--line-subtle);
   border-radius: 3px;
   box-shadow: none;
   font-family: var(--font-body);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
   transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
 }
@@ -124,22 +235,33 @@ body.editorial-page .pinterest-header-btn:hover {
 }
 
 /* ==========================================================================
-   Основа страницы и навигация назад
+   Полноширинные полосы (чередование пастельных фонов)
    ========================================================================== */
 
 .ideas-shell {
-  padding: 32px 0 64px;
+  padding: 0;
+}
+
+.band {
+  width: 100%;
+}
+
+/* Полоса 1: Hero во всю ширину (#E8EFE5) */
+.band-hero {
+  background: var(--bg-sage);
+  border-bottom: 1px solid var(--line-sage);
+  padding: 26px 0 56px;
 }
 
 .ideas-back-row {
-  margin-bottom: 28px;
+  margin-bottom: 24px;
 }
 
 body.editorial-page .back-link {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 0;
+  padding: 3px 0;
   background: transparent;
   border: none;
   border-bottom: 1px solid transparent;
@@ -147,7 +269,7 @@ body.editorial-page .back-link {
   box-shadow: none;
   color: var(--accent-btn);
   font-family: var(--font-body);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
   letter-spacing: 0.02em;
   transition: color 0.22s ease, border-color 0.22s ease;
@@ -159,18 +281,22 @@ body.editorial-page .back-link:hover {
   border-bottom-color: var(--accent-warm);
 }
 
-/* ==========================================================================
-   Hero — чистый фон, типографика и воздух (без карточки и овала)
-   ========================================================================== */
+.hero-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: center;
+}
 
-.ideas-hero {
-  background: transparent;
-  border: none;
-  border-bottom: 1px solid var(--line-subtle);
-  border-radius: 0;
-  box-shadow: none;
-  padding: 8px 0 38px;
-  margin-bottom: 50px;
+@media (min-width: 960px) {
+  .hero-layout {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: 44px;
+  }
+}
+
+.hero-copy {
+  min-width: 0;
 }
 
 .ideas-kicker {
@@ -178,7 +304,6 @@ body.editorial-page .back-link:hover {
   padding: 0;
   background: none;
   border: none;
-  border-radius: 0;
   color: var(--accent-warm);
   font-family: var(--font-body);
   font-size: 12px;
@@ -189,35 +314,125 @@ body.editorial-page .back-link:hover {
 }
 
 .ideas-title {
-  margin: 0 0 16px;
-  max-width: 820px;
+  margin: 0 0 18px;
+  max-width: 680px;
   font-family: var(--font-display);
-  font-size: clamp(36px, 5vw, 56px);
+  font-size: clamp(36px, 4.6vw, 54px);
   font-weight: 600;
   line-height: 1.08;
   letter-spacing: -0.01em;
   color: var(--ink-primary);
+  font-variant-numeric: lining-nums;
+  font-feature-settings: "lnum" 1;
+}
+
+/* Чёткая полноразмерная цифра «10» в терракотовом цвете #BA6349 */
+.hero-num-accent {
+  color: var(--accent-warm);
+  font-weight: 700;
+  font-size: 1.12em;
+  line-height: 0.9;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1, "tnum" 1;
+  letter-spacing: -0.01em;
 }
 
 .ideas-lead {
   margin: 0;
-  max-width: 680px;
+  max-width: 580px;
   font-family: var(--font-body);
-  font-size: 16.5px;
+  font-size: 16px;
   font-weight: 400;
   line-height: 1.72;
   color: var(--ink-secondary);
 }
 
+/* Мини-коллаж из 3 фото-открыток (на десктопе справа) */
+.hero-collage {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .hero-collage {
+    position: relative;
+    display: block;
+    height: 318px;
+    width: 100%;
+    max-width: 440px;
+    justify-self: end;
+  }
+}
+
+.hero-postcard {
+  position: absolute;
+  margin: 0;
+  width: 172px;
+  padding: 5px;
+  background: #FAF8F4;
+  border: 1px solid #DCD4C8;
+  border-radius: 3px;
+  box-shadow: 0 14px 28px -16px rgba(63, 41, 30, 0.30);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+}
+
+.hero-postcard img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 48%;
+  border-radius: 2px;
+}
+
+.hero-postcard-1 {
+  left: 0;
+  top: 30px;
+  transform: rotate(-7deg);
+  z-index: 1;
+}
+
+.hero-postcard-2 {
+  left: 30%;
+  top: 4px;
+  width: 184px;
+  transform: rotate(2deg);
+  z-index: 3;
+}
+
+.hero-postcard-3 {
+  right: 0;
+  top: 42px;
+  transform: rotate(8deg);
+  z-index: 2;
+}
+
+.hero-collage:hover .hero-postcard-1 {
+  transform: rotate(-10deg) translate(-6px, -2px);
+}
+
+.hero-collage:hover .hero-postcard-2 {
+  transform: rotate(0deg) translateY(-6px);
+  box-shadow: 0 20px 34px -16px rgba(63, 41, 30, 0.34);
+}
+
+.hero-collage:hover .hero-postcard-3 {
+  transform: rotate(11deg) translate(6px, -2px);
+}
+
 /* ==========================================================================
-   Галерея 10 идей: открытый журнальный макет 1 кол. (мобильные) / 2×5 (десктоп)
+   Полоса 2: Галерея 10 идей на тёплом молочном (#FAF8F4)
    ========================================================================== */
+
+.band-gallery {
+  background: var(--bg-page);
+  padding: 62px 0 68px;
+}
 
 .ideas-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 44px;
-  margin: 0 0 56px;
+  margin: 0;
 }
 
 @media (min-width: 768px) {
@@ -243,7 +458,7 @@ body.editorial-page .back-link:hover {
 }
 
 .idea-card:hover {
-  background-color: rgba(237, 242, 235, 0.62);
+  background-color: rgba(232, 239, 229, 0.65);
   border-bottom-color: var(--accent-btn);
   transform: translateY(-2px);
 }
@@ -283,21 +498,22 @@ body.editorial-page .back-link:hover {
   gap: 14px;
 }
 
-/* Журнальная нумерация 01–10 без кружочков */
+/* Журнальная нумерация 01–10 (полноразмерные lining-nums, без кружочков) */
 .idea-num {
   flex: 0 0 auto;
   min-width: 42px;
   padding: 0;
   background: none;
   border: none;
-  border-radius: 0;
   font-family: var(--font-display);
-  font-size: 36px;
+  font-size: 34px;
   font-weight: 600;
   font-style: italic;
   line-height: 0.9;
   letter-spacing: 0.02em;
   color: var(--accent-warm);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1, "tnum" 1;
   transition: transform 0.3s ease;
 }
 
@@ -323,7 +539,7 @@ body.editorial-page .back-link:hover {
   color: var(--ink-secondary);
 }
 
-/* «Совет швеи» курсивом под тонкой линией (без плашек и полосы слева) */
+/* «Совет швеи» курсивом под тонкой линией */
 .sewing-tip {
   margin-top: auto;
   padding: 14px 0 0;
@@ -360,18 +576,14 @@ body.editorial-page .back-link:hover {
 }
 
 /* ==========================================================================
-   «3 базовых правила» — спокойная шалфейная полоса без белых карточек и кружочков
+   Полоса 3: «3 базовых правила» во всю ширину (#E8EFE5)
    ========================================================================== */
 
-.rules-section {
+.band-rules {
   background: var(--bg-sage);
-  border: none;
-  border-top: 1px solid var(--line-subtle);
-  border-bottom: 1px solid var(--line-subtle);
-  border-radius: 3px;
-  box-shadow: none;
-  padding: 44px 40px;
-  margin: 12px 0 44px;
+  border-top: 1px solid var(--line-sage);
+  border-bottom: 1px solid var(--line-sage);
+  padding: 58px 0;
 }
 
 .rules-title {
@@ -381,10 +593,12 @@ body.editorial-page .back-link:hover {
   font-weight: 600;
   line-height: 1.15;
   color: var(--ink-primary);
+  font-variant-numeric: lining-nums;
+  font-feature-settings: "lnum" 1;
 }
 
 .rules-subtitle {
-  margin: 0 0 28px;
+  margin: 0 0 32px;
   max-width: 640px;
   font-family: var(--font-body);
   font-size: 15.5px;
@@ -416,25 +630,24 @@ body.editorial-page .back-link:hover {
   padding: 0;
   background: transparent;
   border: none;
-  border-radius: 0;
   box-shadow: none;
 }
 
 .rule-card + .rule-card {
   padding-top: 20px;
-  border-top: 1px solid var(--line-subtle);
+  border-top: 1px solid var(--line-sage);
 }
 
 @media (min-width: 768px) {
   .rule-card {
-    padding: 0 26px 0 0;
+    padding: 0 28px 0 0;
   }
 
   .rule-card + .rule-card {
     padding-top: 0;
-    padding-left: 26px;
+    padding-left: 28px;
     border-top: none;
-    border-left: 1px solid var(--line-subtle);
+    border-left: 1px solid var(--line-sage);
   }
 
   .rule-card:last-child {
@@ -444,17 +657,14 @@ body.editorial-page .back-link:hover {
 
 .rule-num {
   display: inline-block;
-  width: auto;
-  height: auto;
-  padding: 0;
-  border-radius: 0;
-  background: none;
   color: var(--accent-warm);
   font-family: var(--font-display);
   font-size: 32px;
   font-style: italic;
   font-weight: 600;
   line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1, "tnum" 1;
 }
 
 .rule-card h3 {
@@ -475,16 +685,30 @@ body.editorial-page .back-link:hover {
 }
 
 /* ==========================================================================
-   Блок Дзена (строго для RU) — пудрово-персиковый без тяжёлой тени
+   Полоса 4: Блок Дзена во всю ширину (#F5E6DF), строго только для RU
    ========================================================================== */
 
-body.editorial-page .dzen-cta {
-  margin: 0 0 44px;
-  padding: 28px 32px;
+.band-dzen {
   background: var(--bg-peach);
-  border: 1px solid var(--line-subtle);
-  border-radius: 3px;
-  box-shadow: none;
+  border-bottom: 1px solid var(--line-peach);
+  padding: 44px 0;
+}
+
+.band-dzen[hidden] {
+  display: none !important;
+}
+
+.dzen-band-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.dzen-cta-content {
+  flex: 1 1 420px;
+  min-width: 0;
 }
 
 body.editorial-page .dzen-cta-badge {
@@ -492,9 +716,9 @@ body.editorial-page .dzen-cta-badge {
   align-items: center;
   gap: 6px;
   padding: 0;
+  margin-bottom: 8px;
   background: none;
   border: none;
-  border-radius: 0;
   color: var(--accent-warm);
   font-family: var(--font-body);
   font-size: 11.5px;
@@ -504,14 +728,17 @@ body.editorial-page .dzen-cta-badge {
 }
 
 body.editorial-page .dzen-cta-title {
+  margin: 0 0 8px;
   font-family: var(--font-display);
-  font-size: clamp(24px, 2.6vw, 30px);
+  font-size: clamp(26px, 2.8vw, 34px);
   font-weight: 600;
-  line-height: 1.18;
+  line-height: 1.15;
   color: var(--ink-primary);
 }
 
 body.editorial-page .dzen-cta-text {
+  margin: 0;
+  max-width: 620px;
   font-family: var(--font-body);
   font-size: 15px;
   line-height: 1.64;
@@ -519,6 +746,9 @@ body.editorial-page .dzen-cta-text {
 }
 
 body.editorial-page .dzen-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: var(--accent-btn);
   color: #FAF8F4;
   border: 1px solid var(--accent-btn);
@@ -528,7 +758,8 @@ body.editorial-page .dzen-cta-btn {
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.02em;
-  padding: 12px 22px;
+  padding: 13px 26px;
+  white-space: nowrap;
   transition: background-color 0.22s ease, border-color 0.22s ease;
 }
 
@@ -539,15 +770,16 @@ body.editorial-page .dzen-cta-btn:hover {
 }
 
 /* ==========================================================================
-   Перелинковка на выкройки
+   Полоса 5: Перелинковка + бирка с пунктирной строчкой (#FAF8F4)
    ========================================================================== */
 
-.ideas-related {
-  padding-top: 8px;
+.band-related {
+  background: var(--bg-page);
+  padding: 58px 0 64px;
 }
 
 .ideas-related-title {
-  margin: 0 0 20px;
+  margin: 0 0 22px;
   font-family: var(--font-display);
   font-size: clamp(26px, 2.8vw, 34px);
   font-weight: 600;
@@ -602,12 +834,9 @@ body.editorial-page .related-link-title {
   color: var(--ink-primary);
 }
 
-/* ==========================================================================
-   Блок-бирка с пунктирной строчкой и мягким покачиванием при наведении
-   ========================================================================== */
-
+/* Тканевая бирка с пунктирной строчкой и мягким покачиванием */
 .atelier-tag-wrap {
-  margin: 48px auto 6px;
+  margin: 52px auto 0;
   text-align: center;
 }
 
@@ -620,14 +849,13 @@ body.editorial-page .related-link-title {
   max-width: 500px;
   padding: 28px 36px 20px;
   background: var(--bg-peach);
-  border: 1px solid var(--line-subtle);
+  border: 1px solid var(--line-peach);
   border-radius: 3px;
   transform-origin: top center;
   transition: background-color 0.35s ease, border-color 0.35s ease;
   outline-offset: 4px;
 }
 
-/* Пунктирная строчка по периметру бирки */
 .atelier-tag::before {
   content: '';
   position: absolute;
@@ -638,7 +866,6 @@ body.editorial-page .related-link-title {
   pointer-events: none;
 }
 
-/* Маленькое отверстие-люверс сверху по центру */
 .atelier-tag::after {
   content: '';
   position: absolute;
@@ -689,30 +916,49 @@ body.editorial-page .related-link-title {
 }
 
 /* ==========================================================================
-   Футер
+   Подвал: глубокий приглушённый шалфей (#4E5D46) со светлым молочным текстом
    ========================================================================== */
 
 body.editorial-page .site-footer {
-  background: var(--bg-page);
-  border-top: 1px solid var(--line-subtle);
-  color: var(--ink-secondary);
+  background: var(--bg-footer);
+  color: #FAF8F4;
+  border-top: none;
+  padding: 34px 0;
+}
+
+body.editorial-page .footer-copy {
+  color: #FAF8F4;
+}
+
+body.editorial-page .footer-note {
+  color: rgba(250, 248, 244, 0.82);
 }
 
 body.editorial-page .footer-pinterest,
 body.editorial-page .footer-dzen,
 body.editorial-page .footer-privacy {
-  color: var(--ink-secondary);
+  color: rgba(250, 248, 244, 0.92);
+  border-color: rgba(250, 248, 244, 0.30);
+  background: transparent;
+  border-radius: 3px;
+}
+
+body.editorial-page .footer-pinterest svg,
+body.editorial-page .footer-dzen svg {
+  color: rgba(250, 248, 244, 0.92);
 }
 
 body.editorial-page .footer-pinterest:hover,
 body.editorial-page .footer-dzen:hover,
 body.editorial-page .footer-privacy:hover {
-  color: var(--accent-warm);
+  color: #FFFFFF;
+  background: rgba(250, 248, 244, 0.12);
+  border-color: rgba(250, 248, 244, 0.55);
 }
 
 body.editorial-page .footer-version {
-  border-color: var(--line-subtle);
-  color: var(--ink-muted);
+  border-color: rgba(250, 248, 244, 0.32);
+  color: rgba(250, 248, 244, 0.88);
   background: transparent;
   border-radius: 3px;
 }
@@ -722,33 +968,69 @@ body.editorial-page .footer-version {
    ========================================================================== */
 
 @media (max-width: 640px) {
+  .top-announce-bar {
+    font-size: 11.5px;
+    padding: 6px 12px;
+    letter-spacing: 0.04em;
+  }
+
   .brand-logo {
-    height: 52px;
+    height: 44px;
+  }
+
+  body.editorial-page .brand {
+    flex: 0 1 auto;
+    width: auto;
   }
 
   body.editorial-page .header-inner {
-    gap: 10px;
+    gap: 8px 10px;
+    padding-top: 8px;
+    padding-bottom: 8px;
   }
 
   body.editorial-page .header-controls {
+    width: auto;
+    justify-content: flex-end;
     gap: 8px;
   }
 
-  .ideas-shell {
-    padding: 20px 0 48px;
+  .lang-toggle {
+    padding: 4px 8px;
+    min-height: 34px;
+  }
+
+  body.editorial-page .pinterest-header-btn {
+    min-height: 34px;
+    padding: 0 9px;
+    font-size: 12px;
+  }
+
+  .header-nav {
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 7px;
+  }
+
+  .header-nav-link {
+    font-size: 12.5px;
+    letter-spacing: 0.01em;
+  }
+
+  .band-hero {
+    padding: 20px 0 38px;
   }
 
   .ideas-back-row {
-    margin-bottom: 18px;
-  }
-
-  .ideas-hero {
-    padding: 4px 0 28px;
-    margin-bottom: 34px;
+    margin-bottom: 16px;
   }
 
   .ideas-lead {
-    font-size: 15.5px;
+    font-size: 15px;
+  }
+
+  .band-gallery {
+    padding: 44px 0 48px;
   }
 
   .idea-card {
@@ -757,7 +1039,7 @@ body.editorial-page .footer-version {
   }
 
   .idea-num {
-    font-size: 31px;
+    font-size: 30px;
     min-width: 36px;
   }
 
@@ -765,14 +1047,16 @@ body.editorial-page .footer-version {
     font-size: 18px;
   }
 
-  .rules-section {
-    padding: 28px 20px;
-    margin: 8px 0 32px;
+  .band-rules {
+    padding: 40px 0;
   }
 
-  body.editorial-page .dzen-cta {
-    padding: 22px 20px;
-    margin-bottom: 32px;
+  .band-dzen {
+    padding: 32px 0;
+  }
+
+  .band-related {
+    padding: 42px 0 48px;
   }
 
   .atelier-tag-wrap {
@@ -794,11 +1078,13 @@ body.editorial-page .footer-version {
   .idea-media img,
   .idea-num,
   .sewing-tip,
+  .hero-postcard,
   body.editorial-page .related-link-card,
   body.editorial-page .back-link,
-  body.editorial-page .lang-switcher.lang-select-wrap,
+  body.editorial-page .header-nav-link,
   body.editorial-page .pinterest-header-btn,
   body.editorial-page .dzen-cta-btn,
+  .lang-toggle-btn,
   .atelier-tag {
     transition: none !important;
     animation: none !important;
@@ -807,6 +1093,9 @@ body.editorial-page .footer-version {
   .idea-card:hover,
   .idea-card:hover .idea-media img,
   .idea-card:hover .idea-num,
+  .hero-collage:hover .hero-postcard-1,
+  .hero-collage:hover .hero-postcard-2,
+  .hero-collage:hover .hero-postcard-3,
   body.editorial-page .related-link-card:hover,
   .atelier-tag:hover,
   .atelier-tag:focus-visible {
