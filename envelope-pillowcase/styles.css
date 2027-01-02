@@ -1,0 +1,1535 @@
+/* ==========================================================================
+   CraftyNook Home — Пастельно-шалфейный журнальный стиль
+   Страница: Наволочка с запа́хом без молнии (калькулятор раскроя + PDF A4)
+   Палитра: #FAF7F2 / #2E2019 / #2C4A3B / #DFE8DC / #F4E2D9 / #B95D42
+   Версия: v1.0.0
+   ========================================================================== */
+
+:root {
+  --bg-page: #FAF7F2;
+  --bg-surface: #FAF7F2;
+  --bg-tint: #DFE8DC;
+  --bg-sage: #DFE8DC;
+  --bg-peach: #F4E2D9;
+
+  --anchor-deep: #2C4A3B;
+  --anchor-deep-hover: #21392D;
+  --accent-btn: #2C4A3B;
+  --accent-btn-hover: #21392D;
+  --accent-primary: #2C4A3B;
+  --accent-primary-hover: #21392D;
+  --accent-warm: #B95D42;
+  --accent-warm-hover: #9E4C34;
+  --accent-line: #E2D9CE;
+
+  --ink-primary: #2E2019;
+  --ink-secondary: #584439;
+  --ink-muted: #7B675C;
+
+  --line-subtle: #E2D9CE;
+  --line-sage: #C8D6C3;
+  --line-peach: #E2C9BD;
+  --border-subtle: #E2D9CE;
+  --border-strong: #CEC3B5;
+
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  --container-max: 1120px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 120px;
+}
+
+body.editorial-page {
+  margin: 0;
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+[hidden],
+[data-ru-only][hidden] {
+  display: none !important;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.band {
+  width: 100%;
+}
+
+/* ==========================================================================
+   Тонкая верхняя полоска глубокого эвкалипта (#2C4A3B)
+   ========================================================================== */
+
+.top-announce-bar {
+  position: relative;
+  background: var(--anchor-deep);
+  color: #FAF7F2;
+  text-align: center;
+  padding: 8px 16px 10px;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1.35;
+}
+
+.top-announce-bar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3px;
+  border-bottom: 1px dashed rgba(250, 247, 242, 0.30);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Шапка сайта (двойная строчка из ../assets/stitches.css)
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(250, 247, 242, 0.98);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line-sage);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding-top: 10px;
+  padding-bottom: 8px;
+}
+
+@media (min-width: 960px) {
+  .header-inner {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: nowrap;
+  }
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.brand-logo {
+  display: block;
+  height: 54px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  order: 3;
+  width: 100%;
+  padding-top: 8px;
+  border-top: 1px solid var(--line-subtle);
+}
+
+@media (min-width: 960px) {
+  .header-nav {
+    order: 0;
+    width: auto;
+    padding-top: 0;
+    border-top: none;
+    justify-self: center;
+    gap: 26px;
+  }
+}
+
+.header-nav-link {
+  position: relative;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  padding: 4px 0;
+  border-bottom: 1.5px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.header-nav-link:hover {
+  color: var(--accent-warm);
+  border-bottom-color: var(--accent-warm);
+}
+
+.header-nav-link.is-active {
+  color: var(--ink-primary);
+  border-bottom-color: var(--anchor-deep);
+}
+
+.header-controls {
+  display: inline-flex;
+  align-items: center;
+  justify-self: end;
+  gap: 7px;
+  flex-shrink: 0;
+  flex-wrap: nowrap;
+}
+
+.lang-switcher.lang-select-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  background: var(--bg-page);
+  border: 1px solid var(--line-subtle);
+  border-radius: 3px;
+  min-height: 36px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.lang-switcher.lang-select-wrap:hover,
+.lang-switcher.lang-select-wrap:focus-within {
+  background: var(--bg-sage);
+  border-color: var(--anchor-deep);
+}
+
+.lang-select-globe {
+  position: absolute;
+  left: 8px;
+  font-size: 12.5px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.lang-select {
+  appearance: none;
+  -webkit-appearance: none;
+  border: none;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  min-height: 34px;
+  padding: 6px 22px 6px 27px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.lang-select:focus-visible {
+  outline: 2px solid var(--anchor-deep);
+  outline-offset: 2px;
+}
+
+.lang-select-arrow {
+  position: absolute;
+  right: 7px;
+  font-size: 11px;
+  color: var(--ink-secondary);
+  pointer-events: none;
+}
+
+.dzen-header-btn,
+.pinterest-header-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 0 11px;
+  border-radius: 3px;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.dzen-header-btn {
+  background: var(--bg-sage);
+  color: var(--ink-primary);
+  border: 1px solid var(--line-sage);
+}
+
+.dzen-header-btn svg {
+  color: var(--anchor-deep);
+  flex-shrink: 0;
+}
+
+.dzen-header-btn:hover {
+  background: var(--anchor-deep);
+  border-color: var(--anchor-deep);
+  color: #FAF7F2;
+}
+
+.dzen-header-btn:hover svg {
+  color: #FAF7F2;
+}
+
+.pinterest-header-btn {
+  background: var(--bg-page);
+  color: var(--ink-primary);
+  border: 1px solid var(--line-subtle);
+}
+
+.pinterest-header-btn:hover {
+  background: var(--bg-peach);
+  border-color: var(--accent-warm);
+  color: var(--accent-warm);
+}
+
+/* ==========================================================================
+   Полоса 1: Шалфейный Hero (#DFE8DC) + выделенный калькулятор раскроя
+   ========================================================================== */
+
+.band-hero {
+  position: relative;
+  background-color: var(--bg-sage);
+  padding: 40px 0 48px;
+}
+
+.hero-intro {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 36px;
+  align-items: center;
+  margin-bottom: 34px;
+}
+
+.hero-photo-wrap {
+  margin: 0;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #EDE9E2;
+}
+
+.hero-photo-wrap img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 885 / 498;
+  object-fit: cover;
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hero-kicker {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-warm);
+}
+
+.hero-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-variant-numeric: lining-nums;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+  color: var(--ink-primary);
+}
+
+.hero-lead {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.hero-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 3px;
+  background: var(--anchor-deep);
+  color: #FAF7F2;
+  font-size: 14px;
+  font-weight: 700;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.hero-btn-primary:hover {
+  background: var(--anchor-deep-hover);
+  transform: translateY(-1px);
+}
+
+.hero-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 3px;
+  border: 1.5px solid var(--anchor-deep);
+  background: transparent;
+  color: var(--anchor-deep);
+  font-size: 14px;
+  font-weight: 700;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.hero-btn-secondary:hover {
+  background: var(--bg-page);
+  color: var(--accent-warm);
+  border-color: var(--accent-warm);
+}
+
+/* ==========================================================================
+   Контрастный калькулятор раскроя
+   ========================================================================== */
+
+.calc-panel {
+  background: var(--bg-page);
+  border: 2px solid var(--anchor-deep);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.calc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 20px;
+  background: var(--anchor-deep);
+  color: #FAF7F2;
+}
+
+.calc-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.calc-header-left svg {
+  flex-shrink: 0;
+  opacity: 0.92;
+}
+
+.calc-label {
+  margin: 0;
+  font-family: var(--font-display);
+  font-variant-numeric: lining-nums;
+  font-size: clamp(19px, 2.2vw, 23px);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #FAF7F2;
+}
+
+.unit-toggle {
+  display: inline-flex;
+  border: 1px solid rgba(250, 247, 242, 0.45);
+  border-radius: 3px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.unit-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: rgba(250, 247, 242, 0.85);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 10px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.unit-btn.is-active {
+  background: #FAF7F2;
+  color: var(--anchor-deep);
+}
+
+.calc-body {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 24px;
+  padding: 22px;
+  align-items: start;
+}
+
+.calc-left {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.preset-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.preset-tab {
+  appearance: none;
+  border: 1.5px solid var(--border-strong);
+  background: #FFFFFF;
+  color: var(--ink-primary);
+  border-radius: 3px;
+  padding: 9px 6px;
+  cursor: pointer;
+  text-align: center;
+  font-family: var(--font-body);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.preset-tab:hover {
+  border-color: var(--accent-warm);
+  color: var(--accent-warm);
+}
+
+.preset-tab.is-active {
+  background: var(--anchor-deep);
+  border-color: var(--anchor-deep);
+  color: #FAF7F2;
+}
+
+.preset-val {
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.preset-sub {
+  font-size: 11px;
+  line-height: 1.2;
+  opacity: 0.8;
+}
+
+.dim-inputs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.dim-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.dim-field span {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.dim-field input,
+.dim-field select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 11px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 3px;
+  background: #FFFFFF;
+  color: var(--ink-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 700;
+  transition: border-color 0.15s ease;
+}
+
+.dim-field input:focus,
+.dim-field select:focus {
+  outline: none;
+  border-color: var(--anchor-deep);
+}
+
+/* Переключатель оборки */
+.ruffle-toggle-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1.5px solid var(--anchor-deep);
+  border-radius: 3px;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+
+.seg-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--ink-primary);
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.seg-btn.is-active {
+  background: var(--anchor-deep);
+  color: #FAF7F2;
+}
+
+.ruffle-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  padding: 11px 14px;
+  background: var(--bg-peach);
+  border: 1px solid var(--line-peach);
+  border-radius: 3px;
+}
+
+.ruffle-opt-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ruffle-opt-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.mini-pills {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.mini-pill {
+  appearance: none;
+  border: 1px solid var(--accent-warm);
+  background: #FAF7F2;
+  color: var(--ink-primary);
+  border-radius: 3px;
+  padding: 4px 10px;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.mini-pill.is-active {
+  background: var(--accent-warm);
+  color: #FAF7F2;
+}
+
+/* Таблица результатов */
+.cut-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #FFFFFF;
+  border: 1px solid var(--line-subtle);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.cut-table th {
+  text-align: left;
+  padding: 9px 12px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  background: #F3EEE6;
+  border-bottom: 1px solid var(--line-subtle);
+}
+
+.cut-table th:last-child {
+  text-align: right;
+}
+
+.cut-table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--line-subtle);
+  vertical-align: middle;
+  font-size: 13.5px;
+}
+
+.cut-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.cut-table td strong {
+  display: block;
+  color: var(--ink-primary);
+  font-size: 14px;
+}
+
+.part-sub {
+  display: block;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.cut-val {
+  text-align: right;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--accent-warm);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.cut-val-muted {
+  color: var(--anchor-deep);
+  font-size: 16px;
+}
+
+.row-fabric td {
+  background: #FAF7F2;
+}
+
+.calc-note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+
+/* Правая колонка: живая SVG-схема */
+.calc-right {
+  min-width: 0;
+}
+
+.svg-frame {
+  background: #FFFFFF;
+  border: 1px solid var(--line-subtle);
+  border-radius: 3px;
+  padding: 16px 14px 14px;
+}
+
+.svg-caption {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--anchor-deep);
+  text-align: center;
+}
+
+.cutting-svg-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ==========================================================================
+   Полоса 2: Мягкий персик (#F4E2D9) — Блок скачивания PDF
+   ========================================================================== */
+
+.band-pdf {
+  background-color: var(--bg-peach);
+  padding: 36px 0;
+}
+
+.pdf-tag-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 26px 30px;
+  border: 1.5px dashed var(--accent-warm);
+  border-radius: 4px;
+  background: rgba(250, 247, 242, 0.52);
+}
+
+.pdf-copy {
+  max-width: 620px;
+}
+
+.pdf-eyebrow {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-warm);
+  margin-bottom: 6px;
+}
+
+.pdf-title {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-variant-numeric: lining-nums;
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink-primary);
+}
+
+.pdf-text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.pdf-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.btn-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 3px;
+  background: var(--anchor-deep);
+  color: #FAF7F2;
+  font-size: 14.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-download:hover {
+  background: var(--anchor-deep-hover);
+  transform: translateY(-1px);
+}
+
+.pdf-alt-link {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  border-bottom: 1px solid rgba(88, 68, 57, 0.35);
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.pdf-alt-link:hover {
+  color: var(--accent-warm);
+  border-bottom-color: var(--accent-warm);
+}
+
+/* ==========================================================================
+   Полоса 3: Кремовый (#FAF7F2) — Материалы и 6 шагов (без белых коробок)
+   ========================================================================== */
+
+.band-content {
+  background-color: var(--bg-page);
+  padding: 58px 0;
+}
+
+.guide-grid {
+  display: grid;
+  grid-template-columns: 0.78fr 1.22fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.section-title {
+  margin: 0 0 20px;
+  font-family: var(--font-display);
+  font-variant-numeric: lining-nums;
+  font-size: clamp(28px, 3vw, 36px);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink-primary);
+}
+
+.guide-materials {
+  border-top: 2px solid var(--anchor-deep);
+  padding-top: 18px;
+}
+
+.materials-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.materials-list li {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line-subtle);
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.materials-list li strong {
+  color: var(--ink-primary);
+}
+
+.materials-hint {
+  margin: 18px 0 0;
+  padding-left: 14px;
+  border-left: 3px solid var(--accent-warm);
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.guide-steps {
+  border-top: 2px solid var(--anchor-deep);
+  padding-top: 18px;
+}
+
+.steps-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step-item {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 14px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line-subtle);
+}
+
+.step-item:first-child {
+  padding-top: 8px;
+}
+
+.step-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.step-num {
+  font-family: var(--font-display);
+  font-variant-numeric: lining-nums;
+  font-style: italic;
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 0.92;
+  color: var(--accent-warm);
+}
+
+.step-heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-bottom: 6px;
+}
+
+.step-heading {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-variant-numeric: lining-nums;
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink-primary);
+}
+
+.step-heading-row .step-heading {
+  margin-bottom: 0;
+}
+
+.step-opt-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid var(--accent-warm);
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-warm);
+}
+
+.step-text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.62;
+  color: var(--ink-secondary);
+}
+
+.step-text strong {
+  color: var(--ink-primary);
+}
+
+/* ==========================================================================
+   Полоса 4: Шалфей (#DFE8DC) — Советы для новичков
+   ========================================================================== */
+
+.band-tips {
+  background-color: var(--bg-sage);
+  padding: 48px 0;
+}
+
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.tip-item {
+  border-top: 1.5px solid var(--anchor-deep);
+  padding-top: 14px;
+}
+
+.tip-num {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-variant-numeric: lining-nums;
+  font-style: italic;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--accent-warm);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.tip-heading {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-variant-numeric: lining-nums;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink-primary);
+}
+
+.tip-text {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.58;
+  color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+   Полоса 5: Мягкий персик (#F4E2D9) — Дзен (СТРОГО ТОЛЬКО ДЛЯ RU)
+   ========================================================================== */
+
+.band-dzen {
+  background-color: var(--bg-peach);
+  padding: 36px 0;
+}
+
+.dzen-band-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.dzen-cta-content {
+  max-width: 620px;
+}
+
+.dzen-cta-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-warm);
+  margin-bottom: 6px;
+}
+
+.dzen-cta-title {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-variant-numeric: lining-nums;
+  font-size: clamp(24px, 2.8vw, 32px);
+  font-weight: 700;
+  line-height: 1.12;
+  color: var(--ink-primary);
+}
+
+.dzen-cta-text {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--ink-secondary);
+}
+
+.dzen-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 24px;
+  border-radius: 3px;
+  background: var(--anchor-deep);
+  color: #FAF7F2;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease;
+}
+
+.dzen-cta-btn:hover {
+  background: var(--anchor-deep-hover);
+}
+
+/* ==========================================================================
+   Полоса 6: Кремовый (#FAF7F2) — FAQ (4 вопроса), виджет и перелинковка
+   ========================================================================== */
+
+.band-bottom {
+  background-color: var(--bg-page);
+  padding: 54px 0 60px;
+}
+
+.faq-section {
+  margin-bottom: 42px;
+}
+
+.faq-list {
+  border-top: 1px solid var(--border-strong);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.faq-q {
+  list-style: none;
+  cursor: pointer;
+  padding: 16px 32px 16px 0;
+  position: relative;
+  font-family: var(--font-display);
+  font-variant-numeric: lining-nums;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink-primary);
+  transition: color 0.15s ease;
+}
+
+.faq-q::-webkit-details-marker {
+  display: none;
+}
+
+.faq-q:hover {
+  color: var(--accent-warm);
+}
+
+.faq-q::after {
+  content: '+';
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-body);
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--accent-warm);
+  line-height: 1;
+}
+
+.faq-item[open] .faq-q::after {
+  content: '−';
+}
+
+.faq-a {
+  margin: 0;
+  padding: 0 24px 18px 0;
+  font-size: 15px;
+  line-height: 1.62;
+  color: var(--ink-secondary);
+  max-width: 780px;
+}
+
+#feedback-widget-root {
+  margin: 0 0 48px;
+}
+
+.more-patterns-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.more-pattern-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-bottom: 1.5px solid var(--line-subtle);
+  padding-bottom: 14px;
+  transition: border-color 0.2s ease;
+}
+
+.more-pattern-card:hover {
+  border-bottom-color: var(--accent-warm);
+}
+
+.more-pattern-thumb {
+  width: 100%;
+  height: 190px;
+  flex-shrink: 0;
+  object-fit: cover;
+  object-position: center 38%;
+  border-radius: 4px;
+  background: #EAE4DA;
+  margin-bottom: 12px;
+}
+
+.more-pattern-body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+}
+
+.more-pattern-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-warm);
+}
+
+.more-pattern-name {
+  font-family: var(--font-display);
+  font-variant-numeric: lining-nums;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.18;
+  color: var(--ink-primary);
+}
+
+.more-pattern-card:hover .more-pattern-name {
+  color: var(--accent-warm);
+}
+
+.more-pattern-desc {
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+   Подвал: глубокий эвкалипт (#2C4A3B) с молочным текстом (#FAF7F2)
+   ========================================================================== */
+
+.site-footer {
+  background-color: var(--anchor-deep);
+  color: #FAF7F2;
+  padding: 28px 0;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+
+.footer-copy {
+  margin: 0;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.footer-note {
+  margin: 3px 0 0;
+  font-size: 12.5px;
+  color: rgba(250, 247, 242, 0.78);
+}
+
+.footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 18px;
+  font-size: 13px;
+}
+
+.footer-pinterest,
+.footer-dzen {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #FAF7F2;
+  font-weight: 600;
+}
+
+.footer-privacy,
+.footer-top {
+  color: rgba(250, 247, 242, 0.86);
+  border-bottom: 1px solid rgba(250, 247, 242, 0.3);
+}
+
+.footer-pinterest:hover,
+.footer-dzen:hover,
+.footer-privacy:hover,
+.footer-top:hover {
+  color: #F4E2D9;
+  border-bottom-color: #F4E2D9;
+}
+
+.footer-version {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid rgba(250, 247, 242, 0.35);
+  border-radius: 3px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: rgba(250, 247, 242, 0.88);
+}
+
+/* ==========================================================================
+   Адаптивность (планшеты и 375px мобильный)
+   ========================================================================== */
+
+@media (max-width: 980px) {
+  .hero-intro,
+  .calc-body,
+  .guide-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .more-patterns-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tips-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .pdf-tag-card,
+  .dzen-band-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 0 14px;
+  }
+
+  .top-announce-bar {
+    font-size: 11px;
+    padding: 7px 10px 9px;
+  }
+
+  .header-inner {
+    gap: 8px 8px;
+    padding-top: 8px;
+    padding-bottom: 7px;
+  }
+
+  .brand-logo {
+    height: 40px;
+  }
+
+  .header-nav {
+    gap: 14px;
+    justify-content: space-between;
+    padding-top: 6px;
+  }
+
+  .header-nav-link {
+    font-size: 12.5px;
+  }
+
+  .header-controls {
+    gap: 5px;
+  }
+
+  .lang-select {
+    font-size: 12px;
+    padding: 5px 18px 5px 24px;
+    min-height: 32px;
+  }
+
+  .lang-switcher.lang-select-wrap {
+    min-height: 34px;
+  }
+
+  .lang-select-globe {
+    left: 6px;
+    font-size: 11.5px;
+  }
+
+  .lang-select-arrow {
+    right: 5px;
+  }
+
+  .dzen-header-btn,
+  .pinterest-header-btn {
+    min-height: 34px;
+    padding: 0 8px;
+    font-size: 12px;
+  }
+
+  .pinterest-header-btn span {
+    display: none;
+  }
+
+  .band-hero {
+    padding: 24px 0 32px;
+  }
+
+  .hero-intro {
+    gap: 18px;
+    margin-bottom: 24px;
+  }
+
+  .hero-title {
+    font-size: 30px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .calc-header {
+    padding: 12px 14px;
+    flex-wrap: wrap;
+  }
+
+  .calc-label {
+    font-size: 19px;
+  }
+
+  .calc-body {
+    padding: 14px;
+    gap: 16px;
+  }
+
+  .preset-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dim-inputs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .dim-field span {
+    font-size: 11px;
+  }
+
+  .dim-field input,
+  .dim-field select {
+    padding: 8px 7px;
+    font-size: 15px;
+  }
+
+  .seg-btn {
+    font-size: 12.5px;
+    padding: 9px 8px;
+  }
+
+  .cut-table td {
+    padding: 10px 9px;
+  }
+
+  .cut-table td strong {
+    font-size: 13px;
+  }
+
+  .cut-val {
+    font-size: 15.5px;
+  }
+
+  .pdf-tag-card {
+    padding: 20px 16px;
+  }
+
+  .btn-download,
+  .dzen-cta-btn {
+    width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .band-content {
+    padding: 38px 0;
+  }
+
+  .step-item {
+    grid-template-columns: 40px 1fr;
+    gap: 10px;
+  }
+
+  .step-num {
+    font-size: 31px;
+  }
+
+  .more-patterns-grid {
+    grid-template-columns: 1fr;
+  }
+}
