@@ -1,12 +1,12 @@
 /* ==========================================================================
    Чехол-органайзер на швейную машинку — калькулятор раскроя + 5 языков + Метрика
-   Версия: v1.0.6
+   Версия: v1.0.7
    ========================================================================== */
 
 (function () {
   'use strict';
 
-  const APP_VERSION = 'v1.0.6';
+  const APP_VERSION = 'v1.0.7';
   const YM_COUNTER_ID = 114926101;
   const STORAGE_LANG_KEY = 'craftynook_home_lang_v1';
   const SUPPORTED_LANGS = ['ru', 'en', 'fr', 'de', 'es'];
@@ -23,6 +23,11 @@
       pageTitle: 'Чехол-органайзер на швейную машинку — бесплатная памятка PDF A4 и мастер-класс | CraftyNook Home',
       pageDescription:
         'Как сшить стёганый чехол-органайзер на швейную машинку с карманами, двойной рюшей, бантами и окантовкой края. Онлайн-калькулятор раскроя под ваши мерки, 2 PDF-памятки A4 (RU и EN) и понятная инструкция для новичков.',
+      topAnnounce: 'Бесплатные выкройки PDF A4 · Шьём для дома',
+      navPatterns: 'Выкройки',
+      navCalculator: 'Калькулятор',
+      navTips: 'Швы',
+      navIdeas: 'Идеи',
       brandSub: '← Все выкройки PDF',
       heroImgAlt: 'Стёганый льняной чехол-органайзер на швейную машинку с шалфейными карманами, рюшей и бантами по бокам',
       heroTitle: 'Чехол-органайзер на швейную машинку с карманами, рюшей и бантами',
@@ -129,6 +134,11 @@
       pageTitle: 'Sewing Machine Cover Organizer — Free A4 PDF Guide & Tutorial | CraftyNook Home',
       pageDescription:
         'Sew a quilted sewing machine cover organizer with pockets, a double ruffle, side bows, and neat edge binding in one evening. Includes a live W×H×D cutting calculator, free RU & EN A4 PDF guides, and beginner-friendly steps.',
+      topAnnounce: 'Free A4 PDF Patterns · Handmade for Home',
+      navPatterns: 'Patterns',
+      navCalculator: 'Calculator',
+      navTips: 'Sewing Tips',
+      navIdeas: 'Ideas',
       brandSub: '← All PDF Patterns',
       heroImgAlt: 'Quilted linen sewing machine cover organizer with sage pockets, a ruffle, and side bow ties',
       heroTitle: 'Sewing Machine Cover Organizer with Pockets, Ruffle & Side Bows',
@@ -235,6 +245,11 @@
       pageTitle: 'Housse de machine à coudre organiseur — Guide PDF A4 gratuit & tutoriel | CraftyNook Home',
       pageDescription:
         'Cousez une housse de machine à coudre matelassée avec poches, double volant, nœuds latéraux et bordure en biais en une soirée. Calculateur de coupe L×H×P, fiches PDF A4 (RU et EN) et pas-à-pas débutant.',
+      topAnnounce: 'Patrons PDF A4 gratuits · Couture maison',
+      navPatterns: 'Patrons',
+      navCalculator: 'Calculateur',
+      navTips: 'Couture',
+      navIdeas: 'Idées',
       brandSub: '← Tous les patrons PDF',
       heroImgAlt: 'Housse de machine à coudre matelassée en lin avec poches vert sauge, double volant et nœuds sur les côtés',
       heroTitle: 'Housse organiseur pour machine à coudre avec poches, volant et nœuds',
@@ -341,6 +356,11 @@
       pageTitle: 'Nähmaschinenhülle mit Taschen — Kostenlose A4-PDF-Anleitung | CraftyNook Home',
       pageDescription:
         'Nähe eine gesteppte Nähmaschinenhülle mit Taschen, doppelter Rüsche, seitlichen Schleifen und Schrägband-Einfassung an einem Abend. Zuschnittrechner B×H×T, A4-PDF-Übersicht (RU & EN) und einfache Anleitung.',
+      topAnnounce: 'Kostenlose A4-PDF-Schnitte · Nähen fürs Zuhause',
+      navPatterns: 'Schnitte',
+      navCalculator: 'Rechner',
+      navTips: 'Nähtipps',
+      navIdeas: 'Ideen',
       brandSub: '← Alle PDF-Schnittmuster',
       heroImgAlt: 'Gesteppte Leinen-Nähmaschinenhülle mit salbeigrünen Taschen, doppelter Rüsche und Schleifen an den Seiten',
       heroTitle: 'Nähmaschinenhülle mit Taschen, Rüsche & seitlichen Schleifen',
@@ -447,6 +467,11 @@
       pageTitle: 'Funda organizadora para máquina de coser — Guía PDF A4 gratis | CraftyNook Home',
       pageDescription:
         'Cose una funda acolchada para máquina de coser con bolsillos, volante doble, lazos laterales y remate con cinta al bies en una tarde. Calculadora A×H×P, guías PDF A4 (RU y EN) y tutorial paso a paso.',
+      topAnnounce: 'Patrones PDF A4 gratis · Costura para el hogar',
+      navPatterns: 'Patrones',
+      navCalculator: 'Calculadora',
+      navTips: 'Costura',
+      navIdeas: 'Ideas',
       brandSub: '← Todos los patrones PDF',
       heroImgAlt: 'Funda acolchada de lino para máquina de coser con bolsillos verde salvia, volante doble y lazos laterales',
       heroTitle: 'Funda organizadora para máquina de coser con bolsillos, volante y lazos',
@@ -574,11 +599,13 @@
   }
 
   function buildHref(baseHref, lang) {
-    let clean = baseHref.split('#')[0];
+    const parts = baseHref.split('#');
+    let clean = parts[0];
+    const hash = parts[1] ? '#' + parts[1] : '';
     if (window.location.protocol === 'file:' && clean.endsWith('/')) {
       clean += 'index.html';
     }
-    return clean + '?lang=' + encodeURIComponent(lang);
+    return clean + '?lang=' + encodeURIComponent(lang) + hash;
   }
 
   function clampNum(val, min, max, fallback) {

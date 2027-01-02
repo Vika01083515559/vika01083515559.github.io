@@ -8,7 +8,7 @@
   <meta name="pinterest-rich-pin" content="true" />
 
   <link rel="canonical" href="https://vika01083515559.github.io/sewing-machine-cover/" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23FAF6F0' stroke='%238B623B' stroke-width='2.2'/%3E%3Cpath d='M8 12h16v11H8z' fill='%238EA07D' stroke='%233B2F2F' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M8 17h16' stroke='%23FAF6F0' stroke-width='1.3'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23FAF7F2' stroke='%232C4A3B' stroke-width='2.2'/%3E%3Cpath d='M8 12h16v11H8z' fill='%23DFE8DC' stroke='%232E2019' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M8 17h16' stroke='%23B95D42' stroke-width='1.4'/%3E%3C/svg%3E" />
 
   <!-- Open Graph / Pinterest -->
   <meta property="og:type" content="article" />
@@ -32,8 +32,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/stitches.css?v=1.0.0" />
+  <link rel="stylesheet" href="styles.css?v=1.0.7" />
 
   <!-- Yandex.Metrika counter -->
   <script type="text/javascript">
@@ -65,7 +66,7 @@
           "author": { "@type": "Organization", "name": "CraftyNook Home" },
           "publisher": { "@type": "Organization", "name": "CraftyNook Home", "url": "https://vika01083515559.github.io/" },
           "datePublished": "2026-12-26",
-          "dateModified": "2026-12-31",
+          "dateModified": "2027-01-02",
           "inLanguage": ["ru", "en", "fr", "de", "es"]
         },
         {
@@ -101,240 +102,316 @@
     }
   </script>
 </head>
-<body>
-  <!-- Шапка: бренд + кнопка Дзен (только RU) + выпадающий выбор языка -->
-  <header class="site-header" id="top">
+<body class="editorial-page">
+  <!-- Тонкая верхняя полоска глубокого эвкалипта (#2C4A3B) -->
+  <div class="top-announce-bar" data-i18n="topAnnounce">Бесплатные выкройки PDF A4 · Шьём для дома</div>
+
+  <!-- Шапка с логотипом, меню, 5 языками, Дзеном (RU) и Pinterest + двойная объёмная строчка -->
+  <header class="site-header" id="top" data-stitch="double">
     <div class="container header-inner">
       <a class="brand" data-base-href="../" href="../?lang=ru" aria-label="CraftyNook Home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-            <path d="M4 11.5L12 4.5L20 11.5V19.5C20 20.05 19.55 20.5 19 20.5H5C4.45 20.5 4 20.05 4 19.5V11.5Z" fill="currentColor" opacity="0.16" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
-            <path d="M9.5 20.5V15.5C9.5 14.12 10.62 13 12 13C13.38 13 14.5 14.12 14.5 15.5V20.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-            <circle cx="12" cy="9.5" r="1.2" fill="currentColor" />
-          </svg>
-        </span>
-        <span class="brand-text">
-          <span class="brand-name">CraftyNook Home</span>
-          <span class="brand-sub" data-i18n="brandSub">← Все выкройки PDF</span>
-        </span>
+        <img
+          class="brand-logo"
+          src="../assets/logo.webp"
+          width="640"
+          height="229"
+          alt="CraftyNook Home"
+        />
       </a>
 
-      <div class="header-controls">
+      <nav class="header-nav" aria-label="Разделы сайта / Site sections">
         <a
-          class="dzen-pill"
+          class="header-nav-link"
+          data-base-href="../#patterns"
+          href="../?lang=ru#patterns"
+          data-i18n="navPatterns"
+        >Выкройки</a>
+        <a
+          class="header-nav-link is-active"
+          href="#calculator"
+          aria-current="page"
+          data-i18n="navCalculator"
+        >Калькулятор</a>
+        <a
+          class="header-nav-link"
+          data-base-href="../#tips"
+          href="../?lang=ru#tips"
+          data-i18n="navTips"
+        >Швы</a>
+        <a
+          class="header-nav-link"
+          data-base-href="../heart-pillow-ideas/"
+          href="../heart-pillow-ideas/?lang=ru"
+          data-i18n="navIdeas"
+        >Идеи</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="lang-switcher lang-select-wrap">
+          <span class="lang-select-globe" aria-hidden="true">🌐</span>
+          <select class="lang-select" id="lang-select" aria-label="Выбор языка / Language">
+            <option value="ru">RU</option>
+            <option value="en">EN</option>
+            <option value="fr">FR</option>
+            <option value="es">ES</option>
+            <option value="de">DE</option>
+          </select>
+          <span class="lang-select-arrow" aria-hidden="true">▾</span>
+        </div>
+
+        <a
+          class="dzen-header-btn"
           data-ru-only
           data-dzen-link
+          hidden
           href="https://dzen.ru/id/6b1dd7db43a3a02f49623752"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Открыть канал CraftyNook Home в Дзене"
-        >Дзен ↗</a>
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 1.5C12.2 7.8 16.2 11.8 22.5 12C16.2 12.2 12.2 16.2 12 22.5C11.8 16.2 7.8 12.2 1.5 12C7.8 11.8 11.8 7.8 12 1.5Z" />
+          </svg>
+          <span>Дзен ↗</span>
+        </a>
 
-        <div class="lang-switcher lang-select-wrap">
-          <span class="lang-select-globe" aria-hidden="true">🌐</span>
-          <select class="lang-select" id="lang-select" aria-label="Language / Язык">
-            <option value="ru">RU</option>
-            <option value="en">EN</option>
-            <option value="fr">FR</option>
-            <option value="de">DE</option>
-            <option value="es">ES</option>
-          </select>
-          <span class="lang-select-arrow" aria-hidden="true">▾</span>
-        </div>
+        <a
+          class="pinterest-header-btn"
+          href="https://www.pinterest.com/craftynookhome/"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-i18n-aria="pinterestAria"
+          aria-label="Открыть профиль CraftyNook Home в Pinterest"
+        >
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.02 2C6.49 2 2 6.49 2 12.02c0 4.24 2.63 7.86 6.35 9.32-.09-.79-.17-2.01.03-2.88.18-.78 1.2-5.08 1.2-5.08s-.31-.61-.31-1.52c0-1.42.82-2.49 1.85-2.49.87 0 1.29.65 1.29 1.44 0 .88-.56 2.19-.85 3.41-.24 1.02.51 1.85 1.52 1.85 1.82 0 3.22-1.92 3.22-4.69 0-2.45-1.76-4.17-4.28-4.17-2.92 0-4.63 2.19-4.63 4.45 0 .88.34 1.83.76 2.34.08.1.1.19.07.29-.08.32-.25 1.02-.29 1.16-.05.19-.15.23-.35.14-1.31-.61-2.13-2.52-2.13-4.06 0-3.31 2.4-6.34 6.93-6.34 3.64 0 6.47 2.59 6.47 6.06 0 3.62-2.28 6.53-5.44 6.53-1.06 0-2.06-.55-2.4-1.2l-.65 2.49c-.24.91-.88 2.05-1.31 2.75.99.31 2.04.47 3.12.47 5.53 0 10.02-4.49 10.02-10.02C22.04 6.49 17.55 2 12.02 2z" />
+          </svg>
+          <span>Pinterest</span>
+        </a>
       </div>
     </div>
   </header>
 
-  <main class="page-main">
-    <div class="container">
-      <!-- 1. Первый экран: фото + калькулятор раскроя Ш×В×Г + материалы -->
-      <section class="hero-card" id="hero" aria-labelledby="page-title">
+  <main>
+    <!-- Полоса 1: Шалфейный Hero (#DFE8DC) с фото слева и ярко выделенным калькулятором справа -->
+    <section class="band band-hero" id="hero" data-stitch="double" aria-labelledby="page-title">
+      <div class="container hero-layout">
         <figure class="hero-media">
           <img
             src="images/hero.webp"
             width="848"
             height="1264"
+            loading="eager"
             alt="Стёганый льняной чехол-органайзер на швейную машинку с шалфейными карманами, двойной рюшей и бантами по бокам"
             data-i18n-alt="heroImgAlt"
           />
         </figure>
 
         <div class="hero-content">
+          <p class="hero-meta" data-i18n-aria="heroTagsAria" aria-label="Параметры проекта">
+            <span data-i18n="tag1">За 1 вечер</span>
+            <span class="hero-meta-sep" aria-hidden="true">·</span>
+            <span data-i18n="tag2">Прямой раскрой</span>
+            <span class="hero-meta-sep" aria-hidden="true">·</span>
+            <span data-i18n="tag3">PDF-памятка A4</span>
+          </p>
+
           <h1 class="hero-title" id="page-title" data-i18n="heroTitle">Чехол-органайзер на швейную машинку с карманами, рюшей и бантами</h1>
 
-          <ul class="hero-tags" data-i18n-aria="heroTagsAria" aria-label="Параметры проекта">
-            <li class="hero-tag" data-i18n="tag1">За 1 вечер</li>
-            <li class="hero-tag" data-i18n="tag2">Прямой раскрой</li>
-            <li class="hero-tag" data-i18n="tag3">PDF-памятка A4</li>
-          </ul>
-
-          <!-- Интерактивный калькулятор раскроя Ш×В×Г + 3 пресета -->
-          <div class="calc-panel" aria-live="polite">
-            <p class="calc-label" data-i18n="calcLabel">Калькулятор раскроя под вашу машинку</p>
-            <div class="preset-tabs" role="group" data-i18n-aria="calcLabel" aria-label="Калькулятор раскроя под вашу машинку">
-              <button type="button" class="preset-tab" data-preset="compact" aria-pressed="false">
-                <span data-i18n="presetS">Компактная</span>
-                <span class="preset-dim">36×27×16</span>
-              </button>
-              <button type="button" class="preset-tab is-active" data-preset="standard" aria-pressed="true">
-                <span data-i18n="presetM">Стандартная</span>
-                <span class="preset-dim">41×30×18</span>
-              </button>
-              <button type="button" class="preset-tab" data-preset="large" aria-pressed="false">
-                <span data-i18n="presetL">Большая</span>
-                <span class="preset-dim">46×32×21</span>
-              </button>
+          <!-- Контрастный выделенный калькулятор раскроя -->
+          <div class="calc-panel" id="calculator" aria-live="polite">
+            <div class="calc-header">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="4" y="3" width="16" height="18" rx="2" stroke="currentColor" stroke-width="1.9" />
+                <rect x="7" y="6" width="10" height="4" rx="0.8" fill="currentColor" opacity="0.22" stroke="currentColor" stroke-width="1.4" />
+                <circle cx="8.5" cy="13.5" r="1" fill="currentColor" />
+                <circle cx="12" cy="13.5" r="1" fill="currentColor" />
+                <circle cx="15.5" cy="13.5" r="1" fill="currentColor" />
+                <circle cx="8.5" cy="17" r="1" fill="currentColor" />
+                <circle cx="12" cy="17" r="1" fill="currentColor" />
+                <circle cx="15.5" cy="17" r="1" fill="currentColor" />
+              </svg>
+              <p class="calc-label" data-i18n="calcLabel">Калькулятор раскроя под вашу машинку</p>
             </div>
 
-            <div class="dim-inputs">
-              <label class="dim-field" for="dim-w">
-                <span data-i18n="labelW">Ширина Ш (см)</span>
-                <input id="dim-w" type="number" min="25" max="65" step="1" value="41" inputmode="numeric" />
-              </label>
-              <label class="dim-field" for="dim-h">
-                <span data-i18n="labelH">Высота В (см)</span>
-                <input id="dim-h" type="number" min="20" max="45" step="1" value="30" inputmode="numeric" />
-              </label>
-              <label class="dim-field" for="dim-d">
-                <span data-i18n="labelD">Глубина Г (см)</span>
-                <input id="dim-d" type="number" min="12" max="30" step="1" value="18" inputmode="numeric" />
-              </label>
-            </div>
+            <div class="calc-body">
+              <div class="preset-tabs" role="group" data-i18n-aria="calcLabel" aria-label="Калькулятор раскроя под вашу машинку">
+                <button type="button" class="preset-tab" data-preset="compact" aria-pressed="false">
+                  <span data-i18n="presetS">Компактная</span>
+                  <span class="preset-dim">36×27×16</span>
+                </button>
+                <button type="button" class="preset-tab is-active" data-preset="standard" aria-pressed="true">
+                  <span data-i18n="presetM">Стандартная</span>
+                  <span class="preset-dim">41×30×18</span>
+                </button>
+                <button type="button" class="preset-tab" data-preset="large" aria-pressed="false">
+                  <span data-i18n="presetL">Большая</span>
+                  <span class="preset-dim">46×32×21</span>
+                </button>
+              </div>
 
-            <div class="cut-results">
-              <div class="cut-row">
-                <span class="cut-name" data-i18n="cutMainName">Основа + подкладка + синтепон (×1)</span>
-                <strong class="cut-val" id="cut-main">45 × 75 см</strong>
+              <div class="dim-inputs">
+                <label class="dim-field" for="dim-w">
+                  <span data-i18n="labelW">Ширина Ш (см)</span>
+                  <input id="dim-w" type="number" min="25" max="65" step="1" value="41" inputmode="numeric" />
+                </label>
+                <label class="dim-field" for="dim-h">
+                  <span data-i18n="labelH">Высота В (см)</span>
+                  <input id="dim-h" type="number" min="20" max="45" step="1" value="30" inputmode="numeric" />
+                </label>
+                <label class="dim-field" for="dim-d">
+                  <span data-i18n="labelD">Глубина Г (см)</span>
+                  <input id="dim-d" type="number" min="12" max="30" step="1" value="18" inputmode="numeric" />
+                </label>
               </div>
-              <div class="cut-row">
-                <span class="cut-name" data-i18n="cutPocketName">Передний карман (×2 + дублерин ×1)</span>
-                <strong class="cut-val" id="cut-pocket">45 × 17 см</strong>
-              </div>
-              <div class="cut-row">
-                <span class="cut-name" data-i18n="cutRuffleName">Двойная рюша на перед (×1, со сгибом)</span>
-                <strong class="cut-val" id="cut-ruffle">72 × 16 см</strong>
-              </div>
-              <div class="cut-row">
-                <span class="cut-name" data-i18n="cutTiesName">Боковые завязки-банты (×4)</span>
-                <strong class="cut-val" id="cut-ties">38 × 9 см</strong>
-              </div>
-              <div class="cut-row cut-row-binding">
-                <span class="cut-name" data-i18n="cutBindingName">Окантовка / Бейка (×1)</span>
-                <strong class="cut-val cut-val-wrap" id="cut-binding">260 × 3,5–4 см (или бейка 18–20 мм)</strong>
-              </div>
-            </div>
-            <p class="calc-note" data-i18n="calcNote">Припуски 1 см учтены; перед основы укорочен на 7 см под рюшу.</p>
-          </div>
 
-          <div class="materials-box">
-            <h2 class="materials-heading" data-i18n="materialsTitle">Материалы</h2>
-            <ul class="materials-grid">
-              <li data-i18n-html="matOuter"><strong>Основная ткань:</strong> 50–60 см льна или плотного хлопка</li>
-              <li data-i18n-html="matLining"><strong>Подкладка:</strong> 50–60 см хлопка или бязи</li>
-              <li data-i18n-html="matBatting"><strong>Синтепон 100 г/м²:</strong> отрез размером с основу</li>
-              <li data-i18n-html="matTrim"><strong>Карман, двойная рюша и банты:</strong> 40–50 см ткани-компаньона + тонкий дублерин</li>
-              <li class="mat-full" data-i18n-html="matBinding"><strong>Окантовка края:</strong> готовая хлопковая косая бейка 18–20 мм в тон кармана ИЛИ полоса 3,5–4 см из ткани карманов (около 2,5–3 м в зависимости от размера машинки)</li>
-            </ul>
+              <div class="cut-results">
+                <div class="cut-row">
+                  <span class="cut-name" data-i18n="cutMainName">Основа + подкладка + синтепон (×1)</span>
+                  <strong class="cut-val" id="cut-main">45 × 75 см</strong>
+                </div>
+                <div class="cut-row">
+                  <span class="cut-name" data-i18n="cutPocketName">Передний карман (×2 + дублерин ×1)</span>
+                  <strong class="cut-val" id="cut-pocket">45 × 17 см</strong>
+                </div>
+                <div class="cut-row">
+                  <span class="cut-name" data-i18n="cutRuffleName">Двойная рюша на перед (×1, со сгибом)</span>
+                  <strong class="cut-val" id="cut-ruffle">72 × 16 см</strong>
+                </div>
+                <div class="cut-row">
+                  <span class="cut-name" data-i18n="cutTiesName">Боковые завязки-банты (×4)</span>
+                  <strong class="cut-val" id="cut-ties">38 × 9 см</strong>
+                </div>
+                <div class="cut-row cut-row-binding">
+                  <span class="cut-name" data-i18n="cutBindingName">Окантовка / Бейка (×1)</span>
+                  <strong class="cut-val cut-val-wrap" id="cut-binding">260 × 3,5–4 см (или бейка 18–20 мм)</strong>
+                </div>
+              </div>
+              <p class="calc-note" data-i18n="calcNote">Припуски 1 см учтены; перед основы укорочен на 7 см под рюшу.</p>
+            </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- 2. Скачать PDF-памятку раскроя (1 лист A4, RU и EN) -->
-      <section class="pdf-card" id="download-pdf" aria-labelledby="pdf-title">
-        <div>
-          <p class="pdf-kicker" data-i18n="pdfKicker">Бесплатная памятка на 1 лист A4</p>
-          <h2 class="pdf-title" id="pdf-title" data-i18n="pdfTitle">Скачать PDF-памятку раскроя (1 лист A4)</h2>
-          <p class="pdf-pieces" data-i18n="pdfPieces">На одном листе: схема раскроя 5 деталей (включая окантовку и двойную рюшу) с формулами Ш×В×Г, таблица размеров (S / M / L) и список материалов. Пошаговый пошив и советы для новичков — ниже на этой странице.</p>
-          <p class="pdf-note">
-            <span data-i18n-html="pdfAltPrefix">Также доступна версия на другом языке:</span>
-            <a id="alt-pdf-link" href="patterns/sewing-machine-cover-guide-en.pdf?v=1.0.6" download="sewing-machine-cover-guide-en.pdf" data-i18n="pdfAltLink">English PDF (A4)</a>
-          </p>
+    <!-- Полоса 2: Мягкий персик (#F4E2D9) — бирка скачивания PDF-памятки A4 -->
+    <section class="band band-pdf" id="download-pdf" aria-labelledby="pdf-title">
+      <div class="container">
+        <div class="pdf-tag-card">
+          <div class="pdf-copy">
+            <p class="pdf-kicker" data-i18n="pdfKicker">Бесплатная памятка на 1 лист A4</p>
+            <h2 class="pdf-title" id="pdf-title" data-i18n="pdfTitle">Скачать PDF-памятку раскроя (1 лист A4)</h2>
+            <p class="pdf-pieces" data-i18n="pdfPieces">На одном листе: схема раскроя 5 деталей (включая окантовку и двойную рюшу) с формулами Ш×В×Г, таблица размеров (S / M / L) и список материалов. Пошаговый пошив и советы для новичков — ниже на этой странице.</p>
+            <p class="pdf-note">
+              <span data-i18n-html="pdfAltPrefix">Также доступна версия на другом языке:</span>
+              <a id="alt-pdf-link" href="patterns/sewing-machine-cover-guide-en.pdf?v=1.0.6" download="sewing-machine-cover-guide-en.pdf" data-i18n="pdfAltLink">English PDF (A4)</a>
+            </p>
+          </div>
+
+          <a
+            class="pdf-btn"
+            id="download-pdf-btn"
+            href="patterns/sewing-machine-cover-guide-ru.pdf?v=1.0.6"
+            download="sewing-machine-cover-guide-ru.pdf"
+            data-i18n="downloadBtn"
+          >↓ Скачать PDF-памятку (RU, A4)</a>
         </div>
+      </div>
+    </section>
 
-        <a
-          class="pdf-btn"
-          id="download-pdf-btn"
-          href="patterns/sewing-machine-cover-guide-ru.pdf?v=1.0.6"
-          download="sewing-machine-cover-guide-ru.pdf"
-          data-i18n="downloadBtn"
-        >↓ Скачать PDF-памятку (RU, A4)</a>
-      </section>
-
-      <!-- 3. Подробная пошаговая инструкция «Как сшить» + рамочка «Советы для новичков» -->
-      <section class="steps-card" id="steps" aria-labelledby="steps-title">
-        <div class="steps-head">
-          <h2 class="section-title" id="steps-title" data-i18n="stepsTitle">Как сшить: 5 понятных шагов</h2>
-          <p class="steps-lead" data-i18n="stepsLead">Все детали — обычные прямоугольники без сложных лекал. Даже если это ваш первый интерьерный проект, вы спокойно сошьёте его за один вечер.</p>
-        </div>
-
-        <ol class="steps-list">
-          <li class="step-item">
-            <span class="step-num" aria-hidden="true">1</span>
-            <div class="step-body">
-              <h3 class="step-heading" data-i18n="step1Title">Сборка и стёжка 3 слоёв (сэндвич)</h3>
-              <p class="step-text" data-i18n-html="step1Text">Сложите вместе подкладку (лицом вниз), тонкий синтепон <strong>100 г/м²</strong> и основную ткань (лицом вверх), сколите булавками или клипсами. Разметьте линии стёжки по линейке (сухое мыло, мелок или терморучка — обязательно с тестом на обрезке) и простегайте <strong>все 3 слоя вместе от центра к краям</strong>. Выступающий синтепон подрежьте строго вровень с тканью. Верхний край детали кармана продублируйте тонким дублерином или флизелином.</p>
-            </div>
-          </li>
-          <li class="step-item">
-            <span class="step-num" aria-hidden="true">2</span>
-            <div class="step-body">
-              <h3 class="step-heading" data-i18n="step2Title">Пришивание и деление переднего кармана</h3>
-              <p class="step-text" data-i18n-html="step2Text">Обработайте верхний край кармана, приутюжьте и отстрочите на <strong>5 мм</strong>. Приколите карман <strong>вровень с боковыми и нижним срезами передней части основы</strong>, притачайте по бокам и низу (в пределах припуска <strong>5 мм</strong>) и разделите на <strong>3 секции</strong> вертикальными строчками с <strong>двойной закрепкой</strong> вверху каждого деления.</p>
-            </div>
-          </li>
-          <li class="step-item">
-            <span class="step-num" aria-hidden="true">3</span>
-            <div class="step-body">
-              <h3 class="step-heading" data-i18n="step3Title">Сборка и притачивание двойной рюши</h3>
-              <p class="step-text" data-i18n-html="step3Text">Подготовьте <strong>двойную рюшу</strong>: сложите полосу (высотой 16 см) вдоль пополам изнанкой внутрь, приутюжьте и стяните по открытому срезу в 2 параллельные строчки до ширины переда. Приложите рюшу к нижнему срезу переда поверх кармана (<strong>сгибом вверх на карман, открытым срезом к нижнему краю</strong>) и притачайте с припуском <strong>1 см</strong>. Отверните рюшу вниз, приутюжьте и проложите отделочную строчку по лицу на <strong>2–3 мм выше шва</strong> (внутренний срез притачивания можно обметать зигзагом/оверлоком или закрыть полоской бейки с изнанки).</p>
-            </div>
-          </li>
-          <li class="step-item">
-            <span class="step-num" aria-hidden="true">4</span>
-            <div class="step-body">
-              <h3 class="step-heading" data-i18n="step4Title">Заготовка 4 завязок-бантов</h3>
-              <p class="step-text" data-i18n-html="step4Text">Стачайте и выверните 4 завязки (срезы концов под <strong>45°</strong>), приутюжьте. Наметьте по две точки крепления на левом и правом боковых срезах (примерно в <strong>20–24 см от низа</strong>). Завязки крепятся на этапе окантовки (подгибая срез под бейку) или настрачиваются поверх готовой окантовки с изнанки аккуратным <strong>прямоугольником с крестиком</strong> — так они не окажутся зашитыми внутрь и будут свободно выходить в стороны.</p>
-            </div>
-          </li>
-          <li class="step-item">
-            <span class="step-num" aria-hidden="true">5</span>
-            <div class="step-body">
-              <h3 class="step-heading" data-i18n="step5Title">Окантовка периметра (3 способа на выбор)</h3>
-              <p class="step-text" data-i18n-html="step5Scope">Окантуйте оба боковых среза и нижний край спинки (спереди, где уже пришита рюша, окантовывать край поверх неё не нужно — внутренний шов притачивания рюши с изнанки просто закройте оставшимся отрезком бейки или обметайте зигзагом/оверлоком).</p>
-              <ol class="binding-methods">
-                <li data-i18n-html="step5Method1"><strong>Классический (в два приёма — самый аккуратный):</strong> притачайте развёрнутую бейку с изнанки (припуск 0,7–1 см), обогните срез на лицевую сторону, перекрыв первую строчку на 1–2 мм, зафиксируйте клипсами и проложите отделочную строчку в край (1–2 мм от сгиба).</li>
-                <li data-i18n-html="step5Method2"><strong>Быстрый (в один приём — удобно новичкам):</strong> заутюжьте бейку пополам так, чтобы нижняя сторона была на 1–2 мм шире верхней (тогда она точно захватится строчкой), вложите срез чехла внутрь, сколите клипсами и прострочите за один проход с лицевой стороны (можно использовать лапку для окантовки).</li>
-                <li data-i18n-html="step5Method3"><strong>Прямая бейка из ткани карманов (как на фото):</strong> поскольку все стороны чехла прямые (без скруглений), полосу шириной 3,5–4 см не обязательно кроить под 45° — достаточно выкроить прямую полосу из ткани карманов. Цвет совпадёт на 100%, а расход ткани будет минимальным.</li>
-              </ol>
-              <p class="binding-tip" data-i18n-html="step5CornerTip"><strong>Уголки и стык:</strong> на углах складывайте бейку «конвертиком» под углом <strong>45°</strong>, а концы соединяйте внахлёст с подгибом <strong>1 см</strong> (лучше по нижнему краю спинки).</p>
-            </div>
-          </li>
-        </ol>
-
-        <!-- Компактная рамочка «Советы для новичков» -->
-        <aside class="tips-callout" aria-labelledby="tips-title">
-          <h3 class="tips-title" id="tips-title" data-i18n="tipsTitle">Советы для новичков</h3>
-          <ul class="tips-list">
-            <li data-i18n-html="tipQuilt"><strong>Разметка для ровной стёжки:</strong> перед стёжкой прочертите полосы по линейке тонким кусочком мыла, мелком или исчезающей/терморучкой по ткани (проверьте на обрезке). Мыло и мелок легко счищаются щёткой или паром, а терморучка исчезает от утюга — так даже первая стёжка получится идеально ровной.</li>
-            <li data-i18n-html="tipBinding"><strong>Вариант без бейки (выворотный способ):</strong> при желании чехол можно сшить и без окантовки — сложить простёганную основу с подкладкой лицом к лицу, стачать по периметру с припуском 1 см, оставив отверстие 12–15 см на спинке, и вывернуть на лицо.</li>
-            <li data-i18n-html="tipBackRuffle"><strong>Двойная рюша и сзади (по желанию):</strong> расчёт дан на перед (×1). Если хотите такую же двойную рюшу и сзади, выкроите полосу ×2 и укоротите длину основы ещё на 7 см под заднюю рюшу.</li>
-            <li data-i18n-html="tip1"><strong>Если шьёте из старых джинсов:</strong> возьмите иглу для денима № 90–100 и стежок 3–3,5 мм. На толстых швах и уголках обязательно <strong>срезайте припуски «лесенкой»</strong> (один слой чуть короче другого) — так машинка не застопорится, а уголки лягут аккуратно.</li>
-            <li data-i18n-html="tip2"><strong>Как обойтись без рюши:</strong> для лаконичного варианта без рюши прибавьте к длине основы <strong>+7 см</strong> (чтобы перед доходил до стола) и пришейте карман вровень с нижним срезом основы.</li>
-            <li data-i18n-html="tip3"><strong>Чем заменить банты по бокам:</strong> подойдут отрезки хлопковой или репсовой ленты (25–30 см на сторону), короткие хлястики с мягкой липучкой-велкро либо паты с пуговицами и петлями.</li>
+    <!-- Полоса 3: Основной кремовый (#FAF7F2) — Материалы и 5 шагов с журнальной нумерацией 01–05 -->
+    <section class="band band-guide" id="steps" aria-labelledby="steps-title">
+      <div class="container">
+        <div class="materials-section" id="materials" aria-labelledby="materials-title">
+          <h2 class="section-title" id="materials-title" data-i18n="materialsTitle">Материалы</h2>
+          <ul class="materials-grid">
+            <li data-i18n-html="matOuter"><strong>Основная ткань:</strong> 50–60 см льна или плотного хлопка</li>
+            <li data-i18n-html="matLining"><strong>Подкладка:</strong> 50–60 см хлопка или бязи</li>
+            <li data-i18n-html="matBatting"><strong>Синтепон 100 г/м²:</strong> отрез размером с основу</li>
+            <li data-i18n-html="matTrim"><strong>Карман, двойная рюша и банты:</strong> 40–50 см ткани-компаньона + тонкий дублерин</li>
+            <li class="mat-full" data-i18n-html="matBinding"><strong>Окантовка края:</strong> готовая хлопковая косая бейка 18–20 мм в тон кармана ИЛИ полоса 3,5–4 см из ткани карманов (около 2,5–3 м в зависимости от размера машинки)</li>
           </ul>
-        </aside>
-      </section>
+        </div>
 
-      <!-- Приглашение на канал в Дзене (СТРОГО ТОЛЬКО ДЛЯ RU) -->
-      <aside class="dzen-cta" id="dzen-cta" data-ru-only hidden aria-labelledby="dzen-cta-title">
+        <div class="steps-section">
+          <div class="steps-head">
+            <h2 class="section-title" id="steps-title" data-i18n="stepsTitle">Как сшить: 5 понятных шагов</h2>
+            <p class="steps-lead" data-i18n="stepsLead">Все детали — обычные прямоугольники без сложных лекал. Даже если это ваш первый интерьерный проект, вы спокойно сошьёте его за один вечер.</p>
+          </div>
+
+          <ol class="steps-list">
+            <li class="step-item">
+              <span class="step-num" aria-hidden="true">01</span>
+              <div class="step-body">
+                <h3 class="step-heading" data-i18n="step1Title">Сборка и стёжка 3 слоёв (сэндвич)</h3>
+                <p class="step-text" data-i18n-html="step1Text">Сложите вместе подкладку (лицом вниз), тонкий синтепон <strong>100 г/м²</strong> и основную ткань (лицом вверх), сколите булавками или клипсами. Разметьте линии стёжки по линейке (сухое мыло, мелок или терморучка — обязательно с тестом на обрезке) и простегайте <strong>все 3 слоя вместе от центра к краям</strong>. Выступающий синтепон подрежьте строго вровень с тканью. Верхний край детали кармана продублируйте тонким дублерином или флизелином.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-num" aria-hidden="true">02</span>
+              <div class="step-body">
+                <h3 class="step-heading" data-i18n="step2Title">Пришивание и деление переднего кармана</h3>
+                <p class="step-text" data-i18n-html="step2Text">Обработайте верхний край кармана, приутюжьте и отстрочите на <strong>5 мм</strong>. Приколите карман <strong>вровень с боковыми и нижним срезами передней части основы</strong>, притачайте по бокам и низу (в пределах припуска <strong>5 мм</strong>) и разделите на <strong>3 секции</strong> вертикальными строчками с <strong>двойной закрепкой</strong> вверху каждого деления.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-num" aria-hidden="true">03</span>
+              <div class="step-body">
+                <h3 class="step-heading" data-i18n="step3Title">Сборка и притачивание двойной рюши</h3>
+                <p class="step-text" data-i18n-html="step3Text">Подготовьте <strong>двойную рюшу</strong>: сложите полосу (высотой 16 см) вдоль пополам изнанкой внутрь, приутюжьте и стяните по открытому срезу в 2 параллельные строчки до ширины переда. Приложите рюшу к нижнему срезу переда поверх кармана (<strong>сгибом вверх на карман, открытым срезом к нижнему краю</strong>) и притачайте с припуском <strong>1 см</strong>. Отверните рюшу вниз, приутюжьте и проложите отделочную строчку по лицу на <strong>2–3 мм выше шва</strong> (внутренний срез притачивания можно обметать зигзагом/оверлоком или закрыть полоской бейки с изнанки).</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-num" aria-hidden="true">04</span>
+              <div class="step-body">
+                <h3 class="step-heading" data-i18n="step4Title">Заготовка 4 завязок-бантов</h3>
+                <p class="step-text" data-i18n-html="step4Text">Стачайте и выверните 4 завязки (срезы концов под <strong>45°</strong>), приутюжьте. Наметьте по две точки крепления на левом и правом боковых срезах (примерно в <strong>20–24 см от низа</strong>). Завязки крепятся на этапе окантовки (подгибая срез под бейку) или настрачиваются поверх готовой окантовки с изнанки аккуратным <strong>прямоугольником с крестиком</strong> — так они не окажутся зашитыми внутрь и будут свободно выходить в стороны.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-num" aria-hidden="true">05</span>
+              <div class="step-body">
+                <h3 class="step-heading" data-i18n="step5Title">Окантовка периметра (3 способа на выбор)</h3>
+                <p class="step-text" data-i18n-html="step5Scope">Окантуйте оба боковых среза и нижний край спинки (спереди, где уже пришита рюша, окантовывать край поверх неё не нужно — внутренний шов притачивания рюши с изнанки просто закройте оставшимся отрезком бейки или обметайте зигзагом/оверлоком).</p>
+                <ol class="binding-methods">
+                  <li data-i18n-html="step5Method1"><strong>Классический (в два приёма — самый аккуратный):</strong> притачайте развёрнутую бейку с изнанки (припуск 0,7–1 см), обогните срез на лицевую сторону, перекрыв первую строчку на 1–2 мм, зафиксируйте клипсами и проложите отделочную строчку в край (1–2 мм от сгиба).</li>
+                  <li data-i18n-html="step5Method2"><strong>Быстрый (в один приём — удобно новичкам):</strong> заутюжьте бейку пополам так, чтобы нижняя сторона была на 1–2 мм шире верхней (тогда она точно захватится строчкой), вложите срез чехла внутрь, сколите клипсами и прострочите за один проход с лицевой стороны (можно использовать лапку для окантовки).</li>
+                  <li data-i18n-html="step5Method3"><strong>Прямая бейка из ткани карманов (как на фото):</strong> поскольку все стороны чехла прямые (без скруглений), полосу шириной 3,5–4 см не обязательно кроить под 45° — достаточно выкроить прямую полосу из ткани карманов. Цвет совпадёт на 100%, а расход ткани будет минимальным.</li>
+                </ol>
+                <p class="binding-tip" data-i18n-html="step5CornerTip"><strong>Уголки и стык:</strong> на углах складывайте бейку «конвертиком» под углом <strong>45°</strong>, а концы соединяйте внахлёст с подгибом <strong>1 см</strong> (лучше по нижнему краю спинки).</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Полоса 4: Шалфей (#DFE8DC) — Советы для новичков -->
+    <section class="band band-tips" id="tips" aria-labelledby="tips-title">
+      <div class="container">
+        <h2 class="section-title" id="tips-title" data-i18n="tipsTitle">Советы для новичков</h2>
+        <ul class="tips-list">
+          <li data-i18n-html="tipQuilt"><strong>Разметка для ровной стёжки:</strong> перед стёжкой прочертите полосы по линейке тонким кусочком мыла, мелком или исчезающей/терморучкой по ткани (проверьте на обрезке). Мыло и мелок легко счищаются щёткой или паром, а терморучка исчезает от утюга — так даже первая стёжка получится идеально ровной.</li>
+          <li data-i18n-html="tipBinding"><strong>Вариант без бейки (выворотный способ):</strong> при желании чехол можно сшить и без окантовки — сложить простёганную основу с подкладкой лицом к лицу, стачать по периметру с припуском 1 см, оставив отверстие 12–15 см на спинке, и вывернуть на лицо.</li>
+          <li data-i18n-html="tipBackRuffle"><strong>Двойная рюша и сзади (по желанию):</strong> расчёт дан на перед (×1). Если хотите такую же двойную рюшу и сзади, выкроите полосу ×2 и укоротите длину основы ещё на 7 см под заднюю рюшу.</li>
+          <li data-i18n-html="tip1"><strong>Если шьёте из старых джинсов:</strong> возьмите иглу для денима № 90–100 и стежок 3–3,5 мм. На толстых швах и уголках обязательно <strong>срезайте припуски «лесенкой»</strong> (один слой чуть короче другого) — так машинка не застопорится, а уголки лягут аккуратно.</li>
+          <li data-i18n-html="tip2"><strong>Как обойтись без рюши:</strong> для лаконичного варианта без рюши прибавьте к длине основы <strong>+7 см</strong> (чтобы перед доходил до стола) и пришейте карман вровень с нижним срезом основы.</li>
+          <li data-i18n-html="tip3"><strong>Чем заменить банты по бокам:</strong> подойдут отрезки хлопковой или репсовой ленты (25–30 см на сторону), короткие хлястики с мягкой липучкой-велкро либо паты с пуговицами и петлями.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Полоса 5: Мягкий персик (#F4E2D9) — Приглашение в Дзен (СТРОГО ТОЛЬКО ДЛЯ RU) -->
+    <section class="band band-dzen" id="dzen-cta" data-ru-only hidden aria-labelledby="dzen-cta-title">
+      <div class="container dzen-band-inner">
         <div class="dzen-cta-content">
           <span class="dzen-cta-badge">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 1.5C12.2 7.8 16.2 11.8 22.5 12C16.2 12.2 12.2 16.2 12 22.5C11.8 16.2 7.8 12.2 1.5 12C7.8 11.8 11.8 7.8 12 1.5Z" />
             </svg>
             <span>Дзен · CraftyNook Home</span>
           </span>
-          <h3 class="dzen-cta-title" id="dzen-cta-title">Новые бесплатные выкройки PDF — в нашем Дзене</h3>
+          <h2 class="dzen-cta-title" id="dzen-cta-title">Новые бесплатные выкройки PDF — в нашем Дзене</h2>
           <p class="dzen-cta-text">Подпишитесь на канал CraftyNook Home, чтобы не пропустить новые выкройки игрушек, подушек и полезные швейные хитрости.</p>
         </div>
         <a
@@ -344,101 +421,110 @@
           target="_blank"
           rel="noopener noreferrer"
         >Перейти в Дзен →</a>
-      </aside>
+      </div>
+    </section>
 
-      <!-- 4. Свёрнутый аккордеон: FAQ -->
-      <details class="faq-accordion" id="faq">
-        <summary class="faq-summary" data-i18n="faqSummary">Частые вопросы (FAQ)</summary>
-        <div class="faq-body">
-          <div class="faq-qa">
-            <h3 class="faq-q" data-i18n="faq1Q">Какую ткань и синтепон лучше выбрать?</h3>
-            <p class="faq-a" data-i18n="faq1A">Лучше всего держат форму лён, плотный хлопок, бязь или переработанные джинсы. Внутрь выбирайте тонкий синтепон 100 г/м²: он защищает машинку от пыли и легко проходит под обычной лапкой.</p>
+    <!-- Полоса 6: Кремовый (#FAF7F2) — FAQ, Обратная связь и Другие бесплатные выкройки -->
+    <section class="band band-bottom">
+      <div class="container">
+        <details class="faq-accordion" id="faq">
+          <summary class="faq-summary" data-i18n="faqSummary">Частые вопросы (FAQ)</summary>
+          <div class="faq-body">
+            <div class="faq-qa">
+              <h3 class="faq-q" data-i18n="faq1Q">Какую ткань и синтепон лучше выбрать?</h3>
+              <p class="faq-a" data-i18n="faq1A">Лучше всего держат форму лён, плотный хлопок, бязь или переработанные джинсы. Внутрь выбирайте тонкий синтепон 100 г/м²: он защищает машинку от пыли и легко проходит под обычной лапкой.</p>
+            </div>
+            <div class="faq-qa">
+              <h3 class="faq-q" data-i18n="faq2Q">Как правильно снять мерки со своей машинки?</h3>
+              <p class="faq-a" data-i18n="faq2A">Измерьте ширину корпуса (Ш), высоту от стола до ручки (В) и глубину вместе с маховиком (Г). Если у машинки объёмный столик или держатель ниток, добавьте 1–2 см запаса к ширине или высоте.</p>
+            </div>
+            <div class="faq-qa">
+              <h3 class="faq-q" data-i18n="faq3Q">Как стирать и гладить готовый чехол?</h3>
+              <p class="faq-a" data-i18n="faq3A">Стирайте на бережном режиме при 30 °C без сильного отжима и сушите в расправленном виде. Гладить лучше с лёгким паром, не задерживая горячую подошву долго на стёжке с синтепоном.</p>
+            </div>
           </div>
-          <div class="faq-qa">
-            <h3 class="faq-q" data-i18n="faq2Q">Как правильно снять мерки со своей машинки?</h3>
-            <p class="faq-a" data-i18n="faq2A">Измерьте ширину корпуса (Ш), высоту от стола до ручки (В) и глубину вместе с маховиком (Г). Если у машинки объёмный столик или держатель ниток, добавьте 1–2 см запаса к ширине или высоте.</p>
+        </details>
+
+        <div id="feedback-widget-root" data-page="sewing-machine-cover"></div>
+
+        <section class="more-patterns" aria-labelledby="more-patterns-title">
+          <h2 class="section-title" id="more-patterns-title" data-i18n="moreTitle">Другие бесплатные выкройки</h2>
+          <div class="more-patterns-grid">
+            <a class="more-pattern-card" data-base-href="../felt-elephant/" href="../felt-elephant/?lang=ru">
+              <img class="more-pattern-thumb" src="../images/felt-elephant.webp" width="1103" height="1200" loading="lazy" alt="Слонёнок из фетра: 3 образа" data-i18n-alt="more1Alt" />
+              <span class="more-pattern-body">
+                <span class="more-pattern-tag" data-i18n="more1Tag">PDF A4 · 1 лист</span>
+                <span class="more-pattern-name" data-i18n="more1Name">Слонёнок из фетра: 3 образа →</span>
+                <span class="more-pattern-desc" data-i18n="more1Desc">Молочный с бантиком, серый в шляпке или розовый в короне на одном листе.</span>
+              </span>
+            </a>
+            <a class="more-pattern-card" data-base-href="../square-sheep-pillow/" href="../square-sheep-pillow/?lang=ru">
+              <img class="more-pattern-thumb" src="../images/square-sheep-pillow.jpg" width="1200" height="1082" loading="lazy" alt="Квадратная подушка-овечка из букле и вельвета" data-i18n-alt="more2Alt" />
+              <span class="more-pattern-body">
+                <span class="more-pattern-tag" data-i18n="more2Tag">PDF A4 · 3 размера</span>
+                <span class="more-pattern-name" data-i18n="more2Name">Квадратная подушка-овечка →</span>
+                <span class="more-pattern-desc" data-i18n="more2Desc">Уютная подушка из букле и вельвета: 30, 40 и 45 см в масштабе 1:1.</span>
+              </span>
+            </a>
+            <a class="more-pattern-card" data-base-href="../ovechka-podushka/" href="../ovechka-podushka/?lang=ru">
+              <img class="more-pattern-thumb" src="../images/ovechka-podushka.jpg" width="682" height="587" loading="lazy" alt="Овечка-подушка из букле" data-i18n-alt="more3Alt" />
+              <span class="more-pattern-body">
+                <span class="more-pattern-tag" data-i18n="more3Tag">PDF A4 · 4 размера</span>
+                <span class="more-pattern-name" data-i18n="more3Name">Овечка-подушка из букле →</span>
+                <span class="more-pattern-desc" data-i18n="more3Desc">Фигурная пушистая овечка от игольницы 8 см до подушки 46 см.</span>
+              </span>
+            </a>
           </div>
-          <div class="faq-qa">
-            <h3 class="faq-q" data-i18n="faq3Q">Как стирать и гладить готовый чехол?</h3>
-            <p class="faq-a" data-i18n="faq3A">Стирайте на бережном режиме при 30 °C без сильного отжима и сушите в расправленном виде. Гладить лучше с лёгким паром, не задерживая горячую подошву долго на стёжке с синтепоном.</p>
-          </div>
-        </div>
-      </details>
-    </div>
+        </section>
+      </div>
+    </section>
   </main>
 
-  <!-- 5. Обратная связь, перелинковка и подвал -->
+  <!-- Подвал: глубокий эвкалипт (#2C4A3B) с молочным текстом (#FAF7F2) -->
   <footer class="site-footer">
-    <div class="container">
-      <div id="feedback-widget-root" data-page="sewing-machine-cover"></div>
-
-      <section class="more-patterns" aria-labelledby="more-patterns-title">
-        <h2 class="more-patterns-title" id="more-patterns-title" data-i18n="moreTitle">Другие бесплатные выкройки</h2>
-        <div class="more-patterns-grid">
-          <a class="more-pattern-card" data-base-href="../felt-elephant/" href="../felt-elephant/?lang=ru">
-            <img class="more-pattern-thumb" src="../images/felt-elephant.webp" width="1103" height="1200" loading="lazy" alt="Слонёнок из фетра: 3 образа" data-i18n-alt="more1Alt" />
-            <span class="more-pattern-body">
-              <span class="more-pattern-tag" data-i18n="more1Tag">PDF A4 · 1 лист</span>
-              <span class="more-pattern-name" data-i18n="more1Name">Слонёнок из фетра: 3 образа →</span>
-              <span class="more-pattern-desc" data-i18n="more1Desc">Молочный с бантиком, серый в шляпке или розовый в короне на одном листе.</span>
-            </span>
-          </a>
-          <a class="more-pattern-card" data-base-href="../square-sheep-pillow/" href="../square-sheep-pillow/?lang=ru">
-            <img class="more-pattern-thumb" src="../images/square-sheep-pillow.jpg" width="1200" height="1082" loading="lazy" alt="Квадратная подушка-овечка из букле и вельвета" data-i18n-alt="more2Alt" />
-            <span class="more-pattern-body">
-              <span class="more-pattern-tag" data-i18n="more2Tag">PDF A4 · 3 размера</span>
-              <span class="more-pattern-name" data-i18n="more2Name">Квадратная подушка-овечка →</span>
-              <span class="more-pattern-desc" data-i18n="more2Desc">Уютная подушка из букле и вельвета: 30, 40 и 45 см в масштабе 1:1.</span>
-            </span>
-          </a>
-          <a class="more-pattern-card" data-base-href="../ovechka-podushka/" href="../ovechka-podushka/?lang=ru">
-            <img class="more-pattern-thumb" src="../images/ovechka-podushka.jpg" width="682" height="587" loading="lazy" alt="Овечка-подушка из букле" data-i18n-alt="more3Alt" />
-            <span class="more-pattern-body">
-              <span class="more-pattern-tag" data-i18n="more3Tag">PDF A4 · 4 размера</span>
-              <span class="more-pattern-name" data-i18n="more3Name">Овечка-подушка из букле →</span>
-              <span class="more-pattern-desc" data-i18n="more3Desc">Фигурная пушистая овечка от игольницы 8 см до подушки 46 см.</span>
-            </span>
-          </a>
-        </div>
-      </section>
-
-      <div class="footer-inner">
-        <div>
-          <span class="footer-brand">© 2026 CraftyNook Home</span> · <span data-i18n="footerNote">Бесплатные выкройки для личного творчества</span>
-        </div>
-        <div class="footer-links">
-          <a
-            class="footer-pinterest"
-            href="https://www.pinterest.com/craftynookhome/"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-i18n-aria="pinterestAria"
-            aria-label="Открыть профиль CraftyNook Home в Pinterest"
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12.02 2C6.49 2 2 6.49 2 12.02c0 4.24 2.63 7.86 6.35 9.32-.09-.79-.17-2.01.03-2.88.18-.78 1.2-5.08 1.2-5.08s-.31-.61-.31-1.52c0-1.42.82-2.49 1.85-2.49.87 0 1.29.65 1.29 1.44 0 .88-.56 2.19-.85 3.41-.24 1.02.51 1.85 1.52 1.85 1.82 0 3.22-1.92 3.22-4.69 0-2.45-1.76-4.17-4.28-4.17-2.92 0-4.63 2.19-4.63 4.45 0 .88.34 1.83.76 2.34.08.1.1.19.07.29-.08.32-.25 1.02-.29 1.16-.05.19-.15.23-.35.14-1.31-.61-2.13-2.52-2.13-4.06 0-3.31 2.4-6.34 6.93-6.34 3.64 0 6.47 2.59 6.47 6.06 0 3.62-2.28 6.53-5.44 6.53-1.06 0-2.06-.55-2.4-1.2l-.65 2.49c-.24.91-.88 2.05-1.31 2.75.99.31 2.04.47 3.12.47 5.53 0 10.02-4.49 10.02-10.02C22.04 6.49 17.55 2 12.02 2z" />
-            </svg>
-            <span>Pinterest</span>
-          </a>
-          <a
-            class="dzen-pill"
-            data-ru-only
-            data-dzen-link
-            href="https://dzen.ru/id/6b1dd7db43a3a02f49623752"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Открыть канал CraftyNook Home в Дзене"
-          >Дзен ↗</a>
-          <a class="footer-privacy" data-base-href="../privacy.html" href="../privacy.html?lang=ru" data-i18n="footerPrivacy">Политика конфиденциальности</a>
-          <a class="footer-top" href="#top" data-i18n="backToTop">Наверх ↑</a>
-          <span class="footer-version" id="app-version" title="Версия страницы">v1.0.6</span>
-        </div>
+    <div class="container footer-inner">
+      <div class="footer-main">
+        <p class="footer-copy">© 2026–2027 CraftyNook Home</p>
+        <p class="footer-note" data-i18n="footerNote">Бесплатные выкройки для личного творчества</p>
+      </div>
+      <div class="footer-actions">
+        <a
+          class="footer-pinterest"
+          href="https://www.pinterest.com/craftynookhome/"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-i18n-aria="pinterestAria"
+          aria-label="Открыть профиль CraftyNook Home в Pinterest"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.02 2C6.49 2 2 6.49 2 12.02c0 4.24 2.63 7.86 6.35 9.32-.09-.79-.17-2.01.03-2.88.18-.78 1.2-5.08 1.2-5.08s-.31-.61-.31-1.52c0-1.42.82-2.49 1.85-2.49.87 0 1.29.65 1.29 1.44 0 .88-.56 2.19-.85 3.41-.24 1.02.51 1.85 1.52 1.85 1.82 0 3.22-1.92 3.22-4.69 0-2.45-1.76-4.17-4.28-4.17-2.92 0-4.63 2.19-4.63 4.45 0 .88.34 1.83.76 2.34.08.1.1.19.07.29-.08.32-.25 1.02-.29 1.16-.05.19-.15.23-.35.14-1.31-.61-2.13-2.52-2.13-4.06 0-3.31 2.4-6.34 6.93-6.34 3.64 0 6.47 2.59 6.47 6.06 0 3.62-2.28 6.53-5.44 6.53-1.06 0-2.06-.55-2.4-1.2l-.65 2.49c-.24.91-.88 2.05-1.31 2.75.99.31 2.04.47 3.12.47 5.53 0 10.02-4.49 10.02-10.02C22.04 6.49 17.55 2 12.02 2z" />
+          </svg>
+          <span>Pinterest</span>
+        </a>
+        <a
+          class="footer-dzen"
+          data-ru-only
+          data-dzen-link
+          hidden
+          href="https://dzen.ru/id/6b1dd7db43a3a02f49623752"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Открыть канал CraftyNook Home в Дзене"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 1.5C12.2 7.8 16.2 11.8 22.5 12C16.2 12.2 12.2 16.2 12 22.5C11.8 16.2 7.8 12.2 1.5 12C7.8 11.8 11.8 7.8 12 1.5Z" />
+          </svg>
+          <span>Дзен</span>
+        </a>
+        <a class="footer-privacy" data-base-href="../privacy.html" href="../privacy.html?lang=ru" data-i18n="footerPrivacy">Политика конфиденциальности</a>
+        <a class="footer-top" href="#top" data-i18n="backToTop">Наверх ↑</a>
+        <span class="footer-version" id="app-version" title="Версия страницы">v1.0.7</span>
       </div>
     </div>
   </footer>
 
-  <script src="app.js?v=1.0.6"></script>
+  <script src="app.js?v=1.0.7"></script>
   <script src="../assets/feedback-widget.js?v=1.1.1" defer></script>
-  <script src="../cookie-banner.js" data-privacy-href="../privacy.html"></script>
+  <script src="../cookie-banner.js?v=1.1.25" data-privacy-href="../privacy.html"></script>
 </body>
 </html>
